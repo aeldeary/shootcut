@@ -3,7 +3,10 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { I18nProvider } from '../i18n';
 import SheetLight from './SheetLight';
 
-beforeEach(() => localStorage.clear());
+beforeEach(() => {
+  localStorage.clear();
+  localStorage.setItem('shootcut:lang', 'en');
+});
 afterEach(cleanup);
 
 const type = (cell: string, text: string) => {

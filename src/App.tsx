@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import { useI18n } from './i18n';
-import { Header, PrivacyBadge } from './components/Shell';
+import { Header } from './components/Shell';
 import { GROUPS, SECTIONS, TOOLS, WHATS_NEW, findTool, sectionOfRoute, type SectionId } from './lib/tools';
 import { FeaturesPage } from './components/FeaturesPage';
 import { NoticesPage } from './components/NoticesPage';
@@ -10,7 +9,7 @@ import { holdFile } from './lib/handoff';
 import { saveFile } from './lib/persist';
 import { notify, useToast } from './lib/toast';
 import { SectionStudios, StudioPage, StudioLauncher } from './components/Studios';
-import { ToolSearch } from './components/ToolSearch';
+import { Landing } from './landing/Landing';
 import { parseStudioRoute } from './lib/studios';
 
 const COMPONENTS: Record<string, ReturnType<typeof lazy>> = {
@@ -137,64 +136,14 @@ function ToolGrid({ section }: { section: SectionId }) {
   );
 }
 
-/** The home page: a search box and the five sections, nothing else. New tools are marked with a badge on their cards. */
 function readyCount(section: SectionId): number {
   const groups = new Set(GROUPS.filter((g) => g.section === section).map((g) => g.id));
   return TOOLS.filter((x) => x.status === 'ready' && groups.has(x.group)).length;
 }
 
+/** The home page: the Shootcut landing (hero, every tool, studios, privacy, questions). */
 function Home() {
-  const { t, lang } = useI18n();
-  return (
-    <>
-      <section className="hero">
-        <div className="container hero-inner">
-          <div className="hero-copy">
-            <PrivacyBadge />
-            <h1 className="hero-headline">
-              {t('tagline')
-                .split(lang === 'ar' ? /(?<=،)\s+/ : /$^/)
-                .map((line, i) => (
-                  <span key={i} className="hero-line">
-                    {line}
-                  </span>
-                ))}
-            </h1>
-            <h2 dir="ltr" className="sr-only">
-              {t('appName')}
-            </h2>
-          </div>
-          <div className="hero-aurora" aria-hidden />
-          <div className="hero-logo">
-            <img src="./logo.svg" alt={t('appName')} width={554} height={586} />
-          </div>
-        </div>
-      </section>
-      <div className="container home-body">
-        <ToolSearch />
-        <nav className="sections" aria-label={t('sectionsNav')}>
-          {SECTIONS.map((sec) => {
-            const Icon = sec.icon;
-            return (
-              <a key={sec.id} className="section-card" href={`#/${sec.id}`}>
-                <span className="section-top">
-                  <span className="section-count">
-                    {readyCount(sec.id)} {t('toolsUnit')}
-                  </span>
-                  <span className="section-icon">
-                    <Icon size={30} aria-hidden />
-                  </span>
-                </span>
-                <span className="section-name">{t(sec.title)}</span>
-                <span className="muted">{t(sec.desc)}</span>
-                <ArrowUpRight className="section-arrow dir-flip" size={22} aria-hidden />
-              </a>
-            );
-          })}
-        </nav>
-      </div>
-    </>
-  );
+  return <Landing />;
 }
 
 function SectionPage({ section }: { section: SectionId }) {
