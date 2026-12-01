@@ -13,6 +13,13 @@ import './styles.css';
 import App from './App';
 import { I18nProvider } from './i18n';
 
+// Arabic is the default language until the person picks one with the switch in the header
+try {
+  if (!localStorage.getItem('shootcut:lang')) localStorage.setItem('shootcut:lang', 'ar');
+} catch {
+  /* storage can be blocked; the language then follows the browser */
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <I18nProvider>
