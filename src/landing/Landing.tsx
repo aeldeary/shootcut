@@ -104,6 +104,6 @@ export function Landing() {
         </section>
 
         <section className="sc-end"><img src={logo} alt="" /><h2>{L.endH}</h2><button type="button" className="sc-btn sc-btn-lg" onClick={() => scrollToId('tools')}>{L.cta2}</button></section>
-        <footer className="sc-foot">{L.foot}</footer>
+
     </div>;
 }
