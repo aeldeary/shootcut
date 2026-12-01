@@ -8,6 +8,8 @@ import { beforeEach } from 'vitest';
 beforeEach(() => {
   try {
     localStorage.setItem('shootcut:keep', '1');
+    // the app opens in Arabic by default; the tests were written against English unless they choose otherwise
+    if (!localStorage.getItem('shootcut:lang')) localStorage.setItem('shootcut:lang', 'en');
   } catch {
     /* no storage in this environment */
   }
