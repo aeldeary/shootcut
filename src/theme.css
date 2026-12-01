@@ -250,3 +250,89 @@ textarea:focus {
   color: var(--hard);
   border-color: transparent;
 }
+
+/* Tool settings: the old behavior and layout, with calmer controls and clearer grouping */
+.panel {
+  gap: 20px;
+  padding: 22px;
+  border-width: 2.5px;
+  box-shadow: var(--sx) 4px 0 var(--hard);
+}
+.panel .input,
+.panel select,
+.panel textarea {
+  border: 1.5px solid var(--border, #d4d4d8);
+  background: #fff;
+  min-height: 44px;
+  border-radius: 12px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.panel .input:hover,
+.panel select:hover,
+.panel textarea:hover {
+  border-color: var(--hard);
+}
+.panel .input:focus,
+.panel .input:focus-visible,
+.panel select:focus,
+.panel textarea:focus {
+  border-color: var(--hard);
+  outline: 0;
+  box-shadow: 0 0 0 3px #fdeaea, 0 0 0 5px var(--primary);
+}
+.panel input[type='range'].input {
+  border: 0;
+  box-shadow: none;
+  min-height: 32px;
+  accent-color: var(--primary);
+}
+.panel .field {
+  gap: 8px;
+}
+.panel .field > label,
+.panel .field > .label {
+  font-weight: 700;
+}
+.panel .hint {
+  line-height: 1.7;
+}
+.panel .actions {
+  margin-block-start: 4px;
+  padding-block-start: 16px;
+  border-block-start: 1.5px dashed #d4d4d8;
+}
+.panel .btn {
+  min-height: 44px;
+}
+.panel .img-files .btn {
+  min-height: 36px;
+  font-size: 0.85rem;
+}
+@media (max-width: 720px) {
+  .panel {
+    padding: 16px;
+  }
+  .panel .actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    background: #fff;
+    margin-inline: -16px;
+    padding: 12px 16px;
+    margin-block-end: -16px;
+    border-radius: 0 0 17px 17px;
+  }
+  .panel .actions .btn-primary {
+    flex: 1;
+  }
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 420px) {
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
