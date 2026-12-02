@@ -33,7 +33,7 @@ export function Landing() {
                     <span className="sc-pill"><i />{L.pill}</span>
                     <h1><span>{L.h1a}</span><em>{L.h1b}</em></h1>
                     <p>{L.sub}</p>
-                    <div className="sc-ctas"><button type="button" className="sc-btn" onClick={() => scrollToId('tools')}>{L.cta2}</button><button type="button" className="sc-btn sc-white" onClick={() => scrollToId('privacy')}>{L.privH}</button></div>
+                    <div className="sc-ctas"><button type="button" className="sc-btn" onClick={() => scrollToId('tools')}>{L.cta2}</button><a className="sc-btn sc-btn-ai" href="#/shootcut-ai">✦ {L.aiCta}</a><button type="button" className="sc-btn sc-white" onClick={() => scrollToId('privacy')}>{L.privH}</button></div>
                 </div>
                 <div className="sc-stage" aria-hidden="true">
                     <div className="sc-sticker st1"><b>{ar ? 'مجاني' : 'FREE'}</b><small>{ar ? 'دائماً' : 'always'}</small></div>
@@ -56,6 +56,19 @@ export function Landing() {
         </section>
 
         <div className="sc-marq" dir="ltr" aria-hidden="true"><div>{[...ticker, ...ticker].map((x, i) => <span key={i}>{x}<i>✦</i></span>)}</div></div>
+
+        <section className="sc-sec sc-ai" id="ai">
+            <a href="#/shootcut-ai" className="sc-ai-card">
+                <div className="sc-ai-txt">
+                    <span className="sc-ai-tag">{L.aiTag}</span>
+                    <h2>{L.aiH}</h2>
+                    <p>{L.aiS}</p>
+                    <ul>{L.aiPts.map((p) => <li key={p}><i>✦</i>{p}</li>)}</ul>
+                    <span className="sc-btn sc-btn-lg sc-btn-ai">{L.aiCta} {ar ? '←' : '→'}</span>
+                </div>
+                <div className="sc-ai-art" aria-hidden="true"><b>✦</b><i /><i /><i /><span dir="ltr">AI</span></div>
+            </a>
+        </section>
 
         <section className="sc-sec" id="tools">
             <div className="sc-head"><h2>{L.toolsH}</h2><p>{L.toolsS}</p></div>
