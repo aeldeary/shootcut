@@ -33,7 +33,7 @@ describe('the catalogue of tools', () => {
 
   it('gives every visible studio exactly one section, and lists it there', () => {
     const shown = STUDIOS.filter((s) => !s.hidden);
-    expect(shown.length).toBe(5);
+    expect(shown.length).toBe(7);
     const listed = SECTIONS.flatMap((s) => studiosOfSection(s.id).map((x) => x.id));
     expect(listed.sort()).toEqual(shown.map((s) => s.id).sort());
   });
