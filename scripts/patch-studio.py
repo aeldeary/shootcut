@@ -812,6 +812,14 @@ def cmd_source(src, repo):
                 c += 1
     add_font_bridge(src, repo)
     add_arabic_ui(src, repo)
+    # the web page's loading bar: Shootcut red instead of the app's own teal / blue
+    for d_, _, fs_ in os.walk(os.path.join(src, 'apps')):
+        for f_ in fs_:
+            if f_ == 'index.html' and repo in ('texturecraft', 'materialcraft'):
+                q = os.path.join(d_, f_); h = open(q, encoding='utf-8').read()
+                h2 = h.replace('#178a9c', '#e30613').replace('#2f86eb', '#e30613')
+                if h2 != h:
+                    open(q, 'w', encoding='utf-8').write(h2)
     copy_files(src, repo)
     add_ui_deps(src, repo)
     add_deck_arabic(src, repo)
