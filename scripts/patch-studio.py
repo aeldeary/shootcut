@@ -14,8 +14,13 @@ import json, os, re, shutil, sys
 PRODUCT = {
     'Word': 'Docs', 'Grid': 'Sheets', 'Deck': 'Slides', 'Photo': 'Photo', 'Light': 'Photo Editor', 'Vector': 'Vector',
     'Design': 'Design', 'Fig': 'UI Design', 'Film': 'Film', 'Effect': 'Effects', 'Sound': 'Sound', 'CAD': 'CAD', 'Cad': 'CAD', 'PDF': 'PDF', 'Pdf': 'PDF',
+    'Ani': 'Motion', 'Texture': 'Paint', 'Material': 'Material',
 }
-NAME_RE = re.compile(r'(?:(?<=\\n)|\b)(Word|Grid|Deck|Photo|Light|Vector|Design|Fig|Film|Effect|Sound|CAD|Cad|PDF|Pdf)[Cc]raft(?![A-Za-z_])')
+# the three programs added later are named "Shoot Motion", "Shoot Paint", "Shoot Material" (not "Shootcut ...")
+SHOOT_NAMED = ('Ani', 'Texture', 'Material')
+# these apps come with their own Arabic interface (catalog and font), so the Arabic font bridge below is not added
+NATIVE_AR = ('anicraft', 'texturecraft', 'materialcraft')
+NAME_RE = re.compile(r'(?:(?<=\\n)|\b)(Word|Grid|Deck|Photo|Light|Vector|Design|Fig|Film|Effect|Sound|CAD|Cad|PDF|Pdf|Ani|Texture|Material)[Cc]raft(?![A-Za-z_])')
 ART_RE = re.compile(r'(?:(?<=\\n)|\b)Art[Cc]raft(?![A-Za-z_])')
 LITERAL = re.compile(r'"(?:[^"\\\n]|\\.)*"')
 
@@ -36,7 +41,7 @@ def clean_text(s: str) -> str:
     for p in DROP_PHRASES:
         s = re.sub(p, '', s)
     s = COPYRIGHT_RE.sub('Part of Shootcut. See the open-source notices.', s)
-    s = NAME_RE.sub(lambda m: 'Shootcut ' + PRODUCT[m.group(1)], s)
+    s = NAME_RE.sub(lambda m: ('Shoot ' if m.group(1) in SHOOT_NAMED else 'Shootcut ') + PRODUCT[m.group(1)], s)
     s = ART_RE.sub('Shootcut', s)
     s = GETART_RE.sub('the Shootcut site', s)
     return s
@@ -82,6 +87,9 @@ ENTRY_DROP = [
 
 # (file suffix, regex, replacement): each must match, or the build stops instead of leaving a Discord button behind
 EDITS = {
+    'materialcraft': [
+        ('src/home_screen.rs', r'const LINKS: \[\(&str, &\[\(&str, &str\)\]\); 2\] = \[.*?\n\];', 'const LINKS: [(&str, &[(&str, &str)]); 0] = [];'),
+    ],
     'deckcraft': [
         ('fonts/build.rs', r'if wasm && !matches!\(', 'if wasm && !scripts.split(\',\').any(|s| s.trim() == "Arab") && !matches!('),
         # Arabic interface: labels go through crate::ar (table, COPIES), widgets translate their own labels
@@ -334,6 +342,16 @@ def clean_rust_strings(src):
     return ''.join(out)
 
 
+# Shoot Paint / Shoot Material: Help entries that open the upstream web pages (wiki, community, website, release notes) are
+# removed, and the Home screen's link lists are emptied, so no button opens an empty or foreign page.
+_HELP_IDS = r'(?:discord|bug|feedback|apps|website|news|releaseNotes|automation|tutorials|requirements|docs|troubleshooting)'
+NATIVE_LINE_DROP = [
+    re.compile(r'^\s*it\("Help", "[^"]*", "ui\.help\.' + _HELP_IDS + r'", None\),\s*$'),
+    re.compile(r'^\s*"ui\.help\.' + _HELP_IDS + r'" => ctx\.open_url\(egui::OpenUrl::new_tab\("[^"]*"\)\),\s*$'),
+    re.compile(r'^\s*\("ui\.help\.' + _HELP_IDS + r'", "[^"]*"\),\s*$'),
+]
+
+
 def patch_rs(path, repo):
     try:
         txt = open(path, encoding='utf-8').read()
@@ -346,6 +364,8 @@ def patch_rs(path, repo):
     for line in txt.split('\n'):
         st = line.lstrip()
         if not skip_literals and any(r.match(line) for r in LINE_DROP):
+            continue
+        if not skip_literals and repo in NATIVE_AR and any(r.match(line) for r in NATIVE_LINE_DROP):
             continue
         if st.startswith('//'):
             out.append(line)
@@ -696,8 +716,10 @@ def add_font_bridge(src, repo):
 SET_FONTS = re.compile(r'(?<![\w:])(\w+(?:\.\w+)*)\.set_fonts\(([^;\n]*)\);')
 
 
-def add_arabic_ui(src):
+def add_arabic_ui(src, repo=''):
     """Gives every app's interface an Arabic face: each `ctx.set_fonts(X)` becomes set_fonts(X + the Arabic face)."""
+    if repo in NATIVE_AR:
+        return 0
     ui = os.path.join(src, 'crates', 'ui-egui', 'src')
     lib = os.path.join(ui, 'lib.rs')
     if not os.path.isfile(lib):
@@ -782,7 +804,7 @@ def cmd_source(src, repo):
             if recolor_file(p):
                 c += 1
     add_font_bridge(src, repo)
-    add_arabic_ui(src)
+    add_arabic_ui(src, repo)
     copy_files(src, repo)
     add_ui_deps(src, repo)
     add_deck_arabic(src, repo)
@@ -893,9 +915,9 @@ def cmd_dist(dist, repo, lang=None):
         h = h.replace('</head>', '  <style>[id$="_loading"]{flex-direction:column;align-items:center;text-align:center}'
                       '[id$="_loading"] img.sc-mark{display:block;width:88px;height:88px;margin:0 auto 14px}</style>\n</head>', 1)
     h = re.sub(r'Loading [A-Za-z]*Craft(?:…|&hellip;|\.\.\.)', 'Loading Shootcut Program\u2026', h)
-    h = re.sub(r'If (?:Photo|Film|Effect|Light|Design|Word|Deck|Vector|Grid|Sound|CAD|Fig)Craft doesn', 'If Shootcut Program doesn', h)
+    h = re.sub(r'If (?:Photo|Film|Effect|Light|Design|Word|Deck|Vector|Grid|Sound|CAD|Fig|Ani|Texture|Material)Craft doesn', 'If Shootcut Program doesn', h)
     # whatever visible name is left in the page (stopped-working, stalled and failed-to-load messages, the description)
-    h = re.sub(r'\b(?:Photo|Film|Effect|Light|Design|Word|Deck|Vector|Grid|Sound|CAD|Fig|Pdf|PDF)Craft\b', 'Shootcut Program', h)
+    h = re.sub(r'\b(?:Photo|Film|Effect|Light|Design|Word|Deck|Vector|Grid|Sound|CAD|Fig|Pdf|PDF|Ani|Texture|Material)Craft\b', 'Shootcut Program', h)
     h = re.sub(r'<title>[^<]*</title>', '<title>Shootcut</title>', h)
     if repo == 'filmcraft':
         # the sample: four short clips and the script that puts them on a timeline (the page is opened with ?empty)

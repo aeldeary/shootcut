@@ -36,11 +36,18 @@ else
   else
     cargo install wasm-bindgen-cli --version "$V" --locked
   fi
-  cargo xtask web
   DIST=""
-  for c in target/web/dist target/web-site; do
-    [ -f "$c/index.html" ] && DIST="$SRC/$c" && break
-  done
+  if [ "$REPO" = "anicraft" ]; then
+    # AniCraft has no xtask: its own script builds web/ (the native guide generator needs system audio libraries, so it is skipped)
+    sed -i '/anicraft-cli -- guide/d' scripts/build-web.sh
+    bash scripts/build-web.sh
+    [ -f web/index.html ] && DIST="$SRC/web"
+  else
+    cargo xtask web
+    for c in target/web/dist target/web-site; do
+      [ -f "$c/index.html" ] && DIST="$SRC/$c" && break
+    done
+  fi
 fi
 
 [ -n "${DIST:-}" ] && [ -f "$DIST/index.html" ] || { echo "no index.html found after the build" >&2; exit 1; }
