@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { ArrowLeft, ChevronDown, Languages, Redo2, ShieldCheck, Sparkles, Undo2, type LucideIcon } from 'lucide-react';
+import { ArrowLeft, ChevronDown, Languages, Redo2, ShieldCheck, Sparkles, Undo2, WandSparkles, type LucideIcon } from 'lucide-react';
 import { historyStore } from '../lib/history';
 import { useI18n } from '../i18n';
 import { GROUPS, SECTIONS, TOOLS, sectionOfRoute, type SectionId } from '../lib/tools';
@@ -43,6 +43,11 @@ export function Header({ showBack, activeId, section }: { showBack: boolean; act
               </a>
             );
           })}
+          <a href="#/shootcut-ai" className={`main-tab main-tab-ai${activeId === 'shootcut-ai' ? ' is-active' : ''}`} aria-current={activeId === 'shootcut-ai' ? 'page' : undefined}>
+            <WandSparkles size={17} aria-hidden />
+            <span>{t('toolShootAi')}</span>
+            <em className="ai-pill">{t('aiNew')}</em>
+          </a>
         </div>
       </nav>
       {section && <ToolNav activeId={activeId ?? null} section={section} />}
