@@ -108,6 +108,8 @@ EDITS = {
         # Arabic: the bundled Arabic face goes into the base font set ...
         ('src/theme.rs', r'    ctx\.set_fonts\(defs\);', '    crate::shootcut_arabic::add(&mut defs);\n    ctx.set_fonts(defs);'),
         ('src/main.rs', r'mod i18n;\n', 'mod i18n;\nmod bidi;\nmod shootcut_arabic;\n'),
+        # the fork's IME descriptor has more fields: build it with its constructor
+        ('src/test_movie.rs', r'egui::output::IMEOutput \{ purpose, rect: r, cursor_rect: (egui::Rect::from_min_size\(r\.left_bottom\(\), egui::vec2\(1\.0, 1\.0\)\)), should_interrupt_composition: false \}', r'egui::output::IMEOutput::new(resp.id, 1, purpose, r, \1)'),
         # ... Arabic is offered as an interface language ...
         ('src/i18n/mod.rs', r'"az", "bg", "bs",', '"ar", "az", "bg", "bs",'),
         # ... and its labels are put in display order (letters join, words run right to left; plural rows are left alone)
