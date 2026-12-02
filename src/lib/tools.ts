@@ -29,6 +29,7 @@ import {
   Repeat2,
   Droplets,
   Smile,
+  WandSparkles,
   Eraser,
   Smartphone,
   FileVideo,
@@ -82,9 +83,9 @@ export interface ToolDef {
 
 /** Tools to point out on the home page and in the tool cards. Keep it short: drop ids when they stop being news. */
 export const WHATS_NEW: { id: string; kind: 'new' | 'updated'; note: Key }[] = [
+  { id: 'shootcut-ai', kind: 'new', note: 'newShootAi' },
   { id: 'cad', kind: 'new', note: 'newCad' },
   { id: 'sheet', kind: 'new', note: 'newSheet' },
-  { id: 'slides', kind: 'new', note: 'newSlides' },
 ];
 
 export const GROUPS: { id: GroupId; title: Key; section: SectionId }[] = [
@@ -151,6 +152,7 @@ export const TOOLS: ToolDef[] = [
   { id: 'img-adjust', group: 'imgEdit', icon: SlidersHorizontal, name: 'toolImgAdjust', desc: 'toolImgAdjustDesc', status: 'ready' },
   { id: 'img-transparent', group: 'imgEdit', icon: Eraser, name: 'toolImgTransparent', desc: 'toolImgTransparentDesc', status: 'ready' },
   { id: 'img-convert', group: 'imgOptimize', icon: Repeat2, name: 'toolImgConvert', desc: 'toolImgConvertDesc', status: 'ready' },
+  { id: 'shootcut-ai', group: 'imgCreate', icon: WandSparkles, name: 'toolShootAi', desc: 'toolShootAiDesc', status: 'ready' },
   { id: 'img-social', group: 'imgCreate', icon: Smartphone, name: 'toolImgSocial', desc: 'toolImgSocialDesc', status: 'ready' },
   { id: 'img-meme', group: 'imgCreate', icon: Smile, name: 'toolImgMeme', desc: 'toolImgMemeDesc', status: 'ready' },
   { id: 'img-watermark', group: 'imgPrivacy', icon: Droplets, name: 'toolImgWatermark', desc: 'toolImgWatermarkDesc', status: 'ready' },
