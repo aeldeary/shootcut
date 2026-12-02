@@ -20,6 +20,13 @@ FONTS=$(mktemp -d)
 git clone --quiet --depth 1 https://github.com/storytold/craft-fonts "$FONTS" && export CRAFT_FONTS_DIR="$FONTS" \
   || echo "warning: craft-fonts not available; the app will have no Arabic font" >&2
 
+# TextureCraft takes its UI translations (including Arabic) from the shared craft-i18n catalogs, a build input only
+if [ "$REPO" = "texturecraft" ]; then
+  I18N=$(mktemp -d)
+  git clone --quiet --depth 1 https://github.com/storytold/craft-i18n "$I18N" && export CRAFT_I18N_DIR="$I18N" \
+    || echo "warning: craft-i18n not available; the app will be English only" >&2
+fi
+
 if [ -f "apps/$REPO-web/Trunk.toml" ]; then
   echo "== $REPO: trunk"
   curl -fsSL https://github.com/trunk-rs/trunk/releases/latest/download/trunk-x86_64-unknown-linux-gnu.tar.gz \
