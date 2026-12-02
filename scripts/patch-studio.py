@@ -108,6 +108,8 @@ EDITS = {
         # Arabic: the bundled Arabic face goes into the base font set ...
         ('src/theme.rs', r'    ctx\.set_fonts\(defs\);', '    crate::shootcut_arabic::add(&mut defs);\n    ctx.set_fonts(defs);'),
         ('src/main.rs', r'mod i18n;\n', 'mod i18n;\nmod bidi;\nmod shootcut_arabic;\n'),
+        # the fork's IME descriptor has more fields: build it with its constructor
+        ('src/test_movie.rs', r'egui::output::IMEOutput \{ purpose, rect: r, cursor_rect: (egui::Rect::from_min_size\(r\.left_bottom\(\), egui::vec2\(1\.0, 1\.0\)\)), should_interrupt_composition: false \}', r'egui::output::IMEOutput::new(resp.id, 1, purpose, r, \1)'),
         # ... Arabic is offered as an interface language ...
         ('src/i18n/mod.rs', r'"az", "bg", "bs",', '"ar", "az", "bg", "bs",'),
         # ... and its labels are put in display order (letters join, words run right to left; plural rows are left alone)
@@ -1058,6 +1060,13 @@ def scrub_dist(dist):
     return removed, changed
 
 
+# Keys the browser would act on while a program has focus. The listener only cancels the browser's default; it does not stop the
+# program from getting the key. F5 and Ctrl/Cmd+R (reload) are left alone on purpose. Ctrl/Cmd + W, T, N and Tab are reserved by browsers and cannot be cancelled by any page.
+KEYGUARD = ('<script>(function(){var L="sopfghdujke",F={F1:1,F3:1,F6:1,F7:1};'
+            'addEventListener("keydown",function(e){var k=e.key||"",m=(e.ctrlKey||e.metaKey)&&!e.altKey;'
+            'if(m&&!e.shiftKey&&k.length===1&&L.indexOf(k.toLowerCase())>=0||F[k]&&!m)e.preventDefault()},true)})()</script>')
+
+
 def cmd_dist(dist, repo, lang=None):
     print('scrub: left %d licence/notice files untouched, changed %d files' % scrub_dist(dist))
     idx = os.path.join(dist, 'index.html')
@@ -1086,6 +1095,8 @@ def cmd_dist(dist, repo, lang=None):
     # a program that cannot start says so in Shootcut's name, with a way out, and keeps the technical lines below
     h = re.sub(r'"[A-Za-z]*Craft failed to start:\\n"',
                lambda m: '"Shootcut Program could not start.\\nIt needs a browser with graphics acceleration. Tick \\u201cCompatibility mode (WebGL)\\u201d above the program and reload the page.\\n\\nDetails:\\n"', h)
+    # the program takes its own shortcuts: the browser's reaction (save page, print, find, reload...) is stopped, the program still sees the key
+    h = h.replace('<head>', '<head>\n  ' + KEYGUARD, 1)
     h = re.sub(r'<link rel="icon"[^>]*>\s*', '', h)
     h = h.replace('<head>', '<head>\n  <link rel="icon" type="image/svg+xml" href="./shootcut-icon.svg">\n'
                   '  <script>try{var q=new URLSearchParams(location.search).get("lang");if(q){var l=[q];'
