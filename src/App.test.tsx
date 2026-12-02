@@ -21,7 +21,7 @@ afterEach(() => {
 });
 
 describe('the home page', () => {
-  it('is the landing: a search box, 8 featured tools, five collapsible sections, six studios', () => {
+  it('is the landing: a search box, 8 featured tools, five collapsible sections, eight studios', () => {
     render(
       <I18nProvider>
         <App />
@@ -30,7 +30,7 @@ describe('the home page', () => {
     expect(document.querySelector('#tool-search')).toBeTruthy();
     expect(document.querySelectorAll('.sc-ft').length).toBe(8);
     expect(document.querySelectorAll('.sc-ac').length).toBe(5);
-    expect(document.querySelectorAll('.sc-studio').length).toBe(6);
+    expect(document.querySelectorAll('.sc-studio').length).toBe(8);
     expect(document.querySelector('.sc-ft')?.getAttribute('href')).toMatch(/^#\//);
     expect(document.querySelector('.features-banner')).toBeNull();
     // the Features page stays one click away in the header
