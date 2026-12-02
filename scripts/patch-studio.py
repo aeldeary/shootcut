@@ -23,6 +23,8 @@ SHOOT_NAMED = ('Ani', 'Texture', 'Material')
 FORK_OWNER = 'sto' + 'rytold'  # the suite's egui fork is hosted under the upstream organisation
 NATIVE_AR = ('anicraft', 'texturecraft', 'materialcraft')
 NAME_RE = re.compile(r'(?:(?<=\\n)|\b)(Word|Grid|Deck|Photo|Light|Vector|Design|Fig|Film|Effect|Sound|CAD|Cad|PDF|Pdf|Ani|Texture|Material)[Cc]raft(?![A-Za-z_])')
+# the name with a grammatical ending in another language (Czech "WordCraftu", Hungarian "PdfCraftban"): the ending stays
+INFL_RE = re.compile(r'\b(Word|Grid|Deck|Photo|Light|Vector|Design|Fig|Film|Effect|Sound|CAD|Cad|PDF|Pdf|Ani|Texture|Material|Art)[Cc]raft([a-z\u00e0-\u017f]{1,6})\b')
 ART_RE = re.compile(r'(?:(?<=\\n)|\b)Art[Cc]raft(?![A-Za-z_])')
 LITERAL = re.compile(r'"(?:[^"\\\n]|\\.)*"')
 
@@ -44,6 +46,7 @@ def clean_text(s: str) -> str:
         s = re.sub(p, '', s)
     s = COPYRIGHT_RE.sub('Part of Shootcut. See the open-source notices.', s)
     s = NAME_RE.sub(lambda m: ('Shoot ' if m.group(1) in SHOOT_NAMED else 'Shootcut ') + PRODUCT[m.group(1)], s)
+    s = INFL_RE.sub(lambda m: ('Shootcut' if m.group(1) == 'Art' else ('Shoot ' if m.group(1) in SHOOT_NAMED else 'Shootcut ') + PRODUCT[m.group(1)]) + m.group(2), s)
     s = ART_RE.sub('Shootcut', s)
     s = GETART_RE.sub('the Shootcut site', s)
     return s
@@ -1173,6 +1176,16 @@ if __name__ == '__main__':
         cmd_source(sys.argv[2], sys.argv[3])
     elif mode == 'dist':
         cmd_dist(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None)
+    elif mode == 'catalogs':
+        # translation catalogs that are cloned after the source patch (shared i18n repo): same scrub, same rules
+        n = 0
+        for d, dirs, files in os.walk(sys.argv[2]):
+            if '.git' in d.split(os.sep):
+                continue
+            for f in files:
+                if f.endswith('.tsv') and patch_tsv(os.path.join(d, f)):
+                    n += 1
+        print(f'patched {n} shared catalogs')
     elif mode == 'report':
         cmd_report(sys.argv[2])
     else:
