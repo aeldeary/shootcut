@@ -1,0 +1,7 @@
+name = "shootcut-ai"
+main = "index.js"
+compatibility_date = "2026-01-01"
+
+# Free plan only. Workers AI binding; no paid features.
+[ai]
+binding = "AI"
