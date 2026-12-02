@@ -42,7 +42,8 @@ export function FeaturesPage({ scrollTo }: { scrollTo?: 'shortcuts' }) {
     else window.scrollTo?.(0, 0);
   }, [scrollTo]);
 
-  const sections = SECTIONS.filter((sec) => tab === 'all' || sec.id === tab);
+  const withTools = SECTIONS.filter((sec) => GROUPS.some((g) => g.section === sec.id));
+  const sections = withTools.filter((sec) => tab === 'all' || sec.id === tab);
 
   return (
     <>
@@ -85,7 +86,7 @@ export function FeaturesPage({ scrollTo }: { scrollTo?: 'shortcuts' }) {
           {t('featuresTools')}
         </h2>
         <div className="group-tabs" role="tablist" aria-label={t('featuresTools')}>
-          {[{ id: 'all', title: 'tabAll' as const }, ...SECTIONS].map((sec) => (
+          {[{ id: 'all', title: 'tabAll' as const }, ...withTools].map((sec) => (
             <button key={sec.id} type="button" role="tab" aria-selected={tab === sec.id} className={`group-tab${tab === sec.id ? ' is-active' : ''}`} onClick={() => setTab(sec.id)}>
               {t(sec.title)}
             </button>
