@@ -96,10 +96,10 @@ describe('tool bar', () => {
     expect(menu.querySelector('[aria-current="page"]')?.textContent).toContain('Organize');
     expect(menu.querySelector('a[href="#/merge"]')?.textContent).toContain('Merge');
   });
-  it('the main bar shows the five sections (and the ShootCut AI link) at all times and marks the current one', () => {
+  it('the main bar shows the seven sections (and the ShootCut AI link) at all times and marks the current one', () => {
     wrap(<Header showBack activeId="img-resize" section="image" />);
     const bar = screen.getByRole('navigation', { name: 'Section tabs' });
-    expect(bar.querySelectorAll('a:not(.main-tab-ai)')).toHaveLength(5);
+    expect(bar.querySelectorAll('a:not(.main-tab-ai)')).toHaveLength(7);
     expect(bar.querySelector('a.main-tab-ai')?.getAttribute('href')).toBe('#/shootcut-ai');
     expect(bar.querySelector('[aria-current="page"]')?.getAttribute('href')).toBe('#/image');
   });
