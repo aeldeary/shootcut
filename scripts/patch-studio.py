@@ -88,7 +88,14 @@ ENTRY_DROP = [
 # (file suffix, regex, replacement): each must match, or the build stops instead of leaving a Discord button behind
 EDITS = {
     'materialcraft': [
+        # the default accent (the upstream teal) becomes Shootcut's red, in the dark and light interface
+        ('ui-egui/src/theme.rs', r'\(Accent::Cyan, true\) => \(0x4cc6de, 0x178a9c\),', '(Accent::Cyan, true) => (0xf2545b, 0xe30613),'),
+        ('ui-egui/src/theme.rs', r'\(Accent::Cyan, false\) => \(0x0e7489, 0x13788f\),', '(Accent::Cyan, false) => (0xc8102e, 0xd0021b),'),
         ('src/home_screen.rs', r'const LINKS: \[\(&str, &\[\(&str, &str\)\]\); 2\] = \[.*?\n\];', 'const LINKS: [(&str, &[(&str, &str)]); 0] = [];'),
+    ],
+    'texturecraft': [
+        ('ui-egui/src/theme.rs', r'\(Accent::Copper, true\) => \(0xe58a4e, 0xc2672b\),', '(Accent::Copper, true) => (0xf2545b, 0xe30613),'),
+        ('ui-egui/src/theme.rs', r'\(Accent::Copper, false\) => \(0xae5419, 0xb85c22\),', '(Accent::Copper, false) => (0xc8102e, 0xd0021b),'),
     ],
     'deckcraft': [
         ('fonts/build.rs', r'if wasm && !matches!\(', 'if wasm && !scripts.split(\',\').any(|s| s.trim() == "Arab") && !matches!('),
