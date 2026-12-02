@@ -275,6 +275,9 @@ export default function App() {
         <p>
           <strong>{t('footerCredit')}</strong>
         </p>
+        <p className="muted">
+          <a href="#/noticesssssshotcuts">{t('noticesLink')}</a>
+        </p>
       </footer>
       {toastText && <div className="toast" role="status">{toastText}</div>}
     </>
