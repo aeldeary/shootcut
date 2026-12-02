@@ -1050,7 +1050,7 @@ input[type='range'].input {
 }
 
 .swatch.is-active {
-  border-color: var(--text);
+  border-color: var(--line, #58595b);
 }
 
 .swatch.is-small {

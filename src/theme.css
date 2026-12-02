@@ -1,7 +1,8 @@
 /* Inner pages share the homepage look: ink outlines, hard offset shadows, pink bands, springy hover motion. */
 :root {
-  --ink-line: #010101;
+  --ink-line: #58595b;
   --hard: #010101;
+  --line: #58595b; /* the gray of the Shootcut logo: borders and hard shadows */
   --sx: 5px;
   --radius: 18px;
 }
@@ -19,15 +20,15 @@ html:lang(ar) {
 /* header and section tabs */
 .header {
   background: #fff;
-  border-bottom: 3px solid var(--hard);
+  border-bottom: 3px solid var(--line);
   box-shadow: none;
 }
 .main-tabs {
-  border-block-start: 3px solid var(--hard);
+  border-block-start: 3px solid var(--line);
   background: #fff;
 }
 .main-tab {
-  border: 3px solid var(--hard);
+  border: 3px solid var(--line);
   background: #fff;
   color: var(--hard);
   padding: 6px 16px;
@@ -40,10 +41,10 @@ html:lang(ar) {
 .main-tab.is-active {
   background: var(--sec);
   color: #fff;
-  box-shadow: 3px 3px 0 var(--hard);
+  box-shadow: 3px 3px 0 var(--line);
 }
 .btn {
-  border: 2.5px solid var(--hard);
+  border: 2.5px solid var(--line);
   border-radius: 999px;
   font-weight: 700;
   transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
@@ -59,23 +60,23 @@ html:lang(ar) {
 .btn-primary {
   background: var(--primary);
   color: #fff;
-  border: 3px solid var(--hard);
-  box-shadow: var(--sx) 4px 0 var(--hard);
+  border: 3px solid var(--line);
+  box-shadow: var(--sx) 4px 0 var(--line);
 }
 .btn-primary:hover:not(:disabled) {
   background: var(--primary);
   transform: translate(calc(var(--sx) / -3), -2px) rotate(-1.5deg);
-  box-shadow: calc(var(--sx) * 1.5) 6px 0 var(--hard);
+  box-shadow: calc(var(--sx) * 1.5) 6px 0 var(--line);
 }
 
 /* page heads: pink band with dots instead of the dark one */
 .page-head,
 .section-head {
   background-color: #fdeaea;
-  background-image: radial-gradient(#01010122 1.4px, transparent 1.6px);
+  background-image: radial-gradient(#58595b33 1.4px, transparent 1.6px);
   background-size: 22px 22px;
   color: var(--hard);
-  border-bottom: 3px solid var(--hard);
+  border-bottom: 3px solid var(--line);
   position: relative;
   overflow: hidden;
 }
@@ -91,8 +92,8 @@ html:lang(ar) {
   font-weight: 700;
 }
 .section-head-icon {
-  border: 3px solid var(--hard);
-  box-shadow: var(--sx) 5px 0 var(--hard);
+  border: 3px solid var(--line);
+  box-shadow: var(--sx) 5px 0 var(--line);
   animation: sc-wig 4s ease-in-out infinite;
 }
 @keyframes sc-wig {
@@ -103,36 +104,36 @@ html:lang(ar) {
 .section-head-count {
   background: #fff;
   color: var(--hard);
-  border: 2.5px solid var(--hard);
+  border: 2.5px solid var(--line);
   font-weight: 700;
 }
 .crumb {
   background: #fff;
-  border: 2.5px solid var(--hard);
+  border: 2.5px solid var(--line);
   color: var(--hard);
 }
 
 /* group tabs, tool cards, studio strip */
 .group-tab {
-  border: 3px solid var(--hard);
+  border: 3px solid var(--line);
   border-radius: 999px;
   background: #fff;
   color: var(--hard);
 }
 .group-tab:hover {
-  border-color: var(--hard);
+  border-color: var(--line);
   transform: translateY(-3px) rotate(-2deg);
 }
 .group-tab.is-active {
   background: var(--sec);
-  border-color: var(--hard);
+  border-color: var(--line);
   color: #fff;
-  box-shadow: 3px 3px 0 var(--hard);
+  box-shadow: 3px 3px 0 var(--line);
 }
 .group-tab-n {
   background: #fdeaea;
   color: var(--hard);
-  border: 2px solid var(--hard);
+  border: 2px solid var(--line);
 }
 .group-tab.is-active .group-tab-n {
   background: #fff;
@@ -143,31 +144,31 @@ html:lang(ar) {
 }
 .card {
   background: #fff;
-  border: 3px solid var(--hard);
+  border: 3px solid var(--line);
   border-radius: 20px;
   box-shadow: var(--sx) 5px 0 var(--sec, var(--primary));
   transition: transform 0.15s, box-shadow 0.15s;
 }
 .card:hover:not(.is-disabled) {
   transform: translateY(-5px) rotate(-1deg);
-  border-color: var(--hard);
+  border-color: var(--line);
   box-shadow: calc(var(--sx) * 1.5) 10px 0 var(--sec, var(--primary));
 }
 .card-icon {
   background: var(--sec, var(--primary));
   color: #fff;
-  border: 3px solid var(--hard);
+  border: 3px solid var(--line);
   border-radius: 14px;
 }
 .studio-chip,
 .panel,
 .history-bar {
-  border: 3px solid var(--hard);
+  border: 3px solid var(--line);
   border-radius: 20px;
   background: #fff;
 }
 .panel {
-  box-shadow: var(--sx) 5px 0 var(--hard);
+  box-shadow: var(--sx) 5px 0 var(--line);
 }
 .studio-chip {
   transition: transform 0.15s;
@@ -177,10 +178,10 @@ html:lang(ar) {
   background: #fdeaea;
 }
 .dropzone {
-  border: 3px dashed var(--hard);
+  border: 3px dashed var(--line);
   border-radius: 24px;
   background: #fff;
-  box-shadow: var(--sx) 6px 0 var(--hard);
+  box-shadow: var(--sx) 6px 0 var(--line);
 }
 .dropzone.is-active {
   background: #fdeaea;
@@ -189,7 +190,7 @@ html:lang(ar) {
 .input,
 select,
 textarea {
-  border: 2.5px solid var(--hard);
+  border: 2.5px solid var(--line);
   border-radius: 12px;
 }
 .input:focus,
@@ -199,14 +200,14 @@ textarea:focus {
   box-shadow: var(--sx) 3px 0 var(--primary);
 }
 .tag {
-  border: 2px solid var(--hard);
+  border: 2px solid var(--line);
   font-weight: 700;
 }
 
 /* tool bar under the header */
 .toolbar {
   background: #fff;
-  border-bottom: 3px solid var(--hard);
+  border-bottom: 3px solid var(--line);
 }
 .tool-page {
   animation: sc-rise 0.35s ease both;
@@ -220,7 +221,7 @@ textarea:focus {
 
 /* footer matches the homepage */
 .footer {
-  border-top: 3px solid var(--hard);
+  border-top: 3px solid var(--line);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -256,7 +257,7 @@ textarea:focus {
   gap: 20px;
   padding: 22px;
   border-width: 2.5px;
-  box-shadow: var(--sx) 4px 0 var(--hard);
+  box-shadow: var(--sx) 4px 0 var(--line);
 }
 .panel .input,
 .panel select,
@@ -270,13 +271,13 @@ textarea:focus {
 .panel .input:hover,
 .panel select:hover,
 .panel textarea:hover {
-  border-color: var(--hard);
+  border-color: var(--line);
 }
 .panel .input:focus,
 .panel .input:focus-visible,
 .panel select:focus,
 .panel textarea:focus {
-  border-color: var(--hard);
+  border-color: var(--line);
   outline: 0;
   box-shadow: 0 0 0 3px #fdeaea, 0 0 0 5px var(--primary);
 }
@@ -341,13 +342,17 @@ textarea:focus {
 .main-tab-ai {
   background: linear-gradient(135deg, #d71920, #7048e8);
   color: #fff !important;
-  border-color: var(--hard);
+  border-color: var(--line);
+}
+.main-tab-ai svg,
+.main-tab-ai.is-active svg {
+  color: #fff;
 }
 .main-tab-ai:hover {
   background: linear-gradient(135deg, #b5141a, #5f3dc4);
 }
 .main-tab-ai.is-active {
-  box-shadow: var(--sx) 3px 0 var(--hard);
+  box-shadow: var(--sx) 3px 0 var(--line);
 }
 .main-tab-ai .ai-pill {
   font-style: normal;
@@ -357,4 +362,13 @@ textarea:focus {
   color: var(--hard);
   background: #ffe066;
   border-radius: 999px;
+}
+
+/* The section tabs wrap on wide screens instead of being cut off at the edge (the ShootCut AI tab was clipped) */
+@media (min-width: 721px) {
+  .main-tabs-row {
+    flex-wrap: wrap;
+    overflow: visible;
+    justify-content: center;
+  }
 }
