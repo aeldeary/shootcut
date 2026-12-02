@@ -1,9 +1,7 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useI18n } from './i18n';
 import { Header } from './components/Shell';
 import { GROUPS, SECTIONS, TOOLS, WHATS_NEW, findTool, sectionOfRoute, type SectionId } from './lib/tools';
-import { FeaturesPage } from './components/FeaturesPage';
-import { NoticesPage } from './components/NoticesPage';
 import { useShortcuts } from './hooks/useShortcuts';
 import { holdFile } from './lib/handoff';
 import { saveFile } from './lib/persist';
@@ -11,6 +9,33 @@ import { notify, useToast } from './lib/toast';
 import { SectionStudios, StudioPage, StudioLauncher } from './components/Studios';
 import { Landing } from './landing/Landing';
 import { parseStudioRoute } from './lib/studios';
+
+// pages few people open are loaded on demand
+const FeaturesPage = lazy(() => import('./components/FeaturesPage').then((m) => ({ default: m.FeaturesPage })));
+const NoticesPage = lazy(() => import('./components/NoticesPage').then((m) => ({ default: m.NoticesPage })));
+
+/** After a new release an open tab can fail to load a page's code: show a message with a reload button, not a blank page. */
+class RouteBoundary extends Component<{ children: ReactNode; resetKey: string; message: string; retry: string }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidUpdate(prev: { resetKey: string }) {
+    if (prev.resetKey !== this.props.resetKey && this.state.failed) this.setState({ failed: false });
+  }
+  render() {
+    return this.state.failed ? (
+      <div className="container" role="alert">
+        <p>{this.props.message}</p>
+        <button type="button" className="btn btn-primary" onClick={() => window.location.reload()}>
+          {this.props.retry}
+        </button>
+      </div>
+    ) : (
+      this.props.children
+    );
+  }
+}
 
 const COMPONENTS: Record<string, ReturnType<typeof lazy>> = {
   'img-compress': lazy(() => import('./tools/ImageBatchTools').then((m) => ({ default: m.ImgCompressTool }))),
@@ -92,9 +117,9 @@ function ToolGrid({ section }: { section: SectionId }) {
   return (
     <>
       {groups.length > 1 && (
-        <div className="group-tabs" role="tablist" aria-label={t('navTools')}>
+        <div className="group-tabs" role="group" aria-label={t('navTools')}>
           {[{ id: 'all', title: 'tabAll' as const }, ...groups].map((g) => (
-            <button key={g.id} type="button" role="tab" id={`gtab-${g.id}`} aria-selected={tab === g.id} className={`group-tab${tab === g.id ? ' is-active' : ''}`} onClick={() => setTab(g.id)}>
+            <button key={g.id} type="button" id={`gtab-${g.id}`} aria-pressed={tab === g.id} className={`group-tab${tab === g.id ? ' is-active' : ''}`} onClick={() => setTab(g.id)}>
               {t(g.title)}
               <span className="group-tab-n">{g.id === 'all' ? TOOLS.filter((x) => x.status === 'ready' && groups.some((gg) => gg.id === x.group)).length : TOOLS.filter((x) => x.group === g.id && x.status === 'ready').length}</span>
             </button>
@@ -102,7 +127,7 @@ function ToolGrid({ section }: { section: SectionId }) {
         </div>
       )}
       {shown.map((g) => (
-        <section key={g.id} className="group" aria-labelledby={`g-${g.id}`}>
+        <section key={g.id} className="group" aria-label={t(g.title)}>
           {(tab === 'all' || groups.length === 1) && <h2 id={`g-${g.id}`}>{t(g.title)}</h2>}
           <div className="grid">
             {TOOLS.filter((x) => x.group === g.id).map((tool) => {
@@ -228,8 +253,13 @@ export default function App() {
     0,
   );
   // a new page starts at the top (the shortcuts page scrolls itself to its table)
+  const mainRef = useRef<HTMLElement>(null);
+  const firstRoute = useRef(true);
   useEffect(() => {
     if (route !== 'shortcuts') window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    // keyboard and screen-reader users start at the new page, not on the link they used
+    if (firstRoute.current) firstRoute.current = false;
+    else mainRef.current?.focus({ preventScroll: true });
   }, [route]);
   const tool = findTool(route);
   const page = route === 'features' || route === 'shortcuts';
@@ -244,7 +274,8 @@ export default function App() {
   return (
     <>
       <Header showBack={active !== null || page || sectionPage !== null || studioRoute !== null} activeId={active} section={section} />
-      <main data-section={section ?? ''}>
+      <main ref={mainRef} id="main" tabIndex={-1} data-section={section ?? ''}>
+        <RouteBoundary resetKey={route} message={t('routeFailed')} retry={t('routeRetry')}>
         <Suspense fallback={<div className="route-loading" role="progressbar" aria-label={t('loading')} />}>
           <div key={route} className="route">
           {studioRoute ? (
@@ -270,6 +301,7 @@ export default function App() {
           )}
           </div>
         </Suspense>
+        </RouteBoundary>
       </main>
       <footer className="site-footer">
         <p>
@@ -279,7 +311,9 @@ export default function App() {
           <a href="#/noticesssssshotcuts">{t('noticesLink')}</a>
         </p>
       </footer>
-      {toastText && <div className="toast" role="status">{toastText}</div>}
+      <div role="status" aria-live="polite">
+        {toastText && <div className="toast">{toastText}</div>}
+      </div>
     </>
   );
 }
