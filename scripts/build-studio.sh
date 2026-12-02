@@ -29,6 +29,8 @@ if [ "$REPO" = "texturecraft" ] || [ "$REPO" = "anicraft" ]; then
   if [ "$REPO" = "anicraft" ] && [ -f "$HERE/studio-patches/anicraft/ar.tsv" ] && [ -d "$I18N/locales/ar" ]; then
     cp "$HERE/studio-patches/anicraft/ar.tsv" "$I18N/locales/ar/anicraft.tsv"
   fi
+  # the shared catalogs name the old apps too: same scrub as the sources, so labels match and no old name shows in any language
+  python3 "$HERE/patch-studio.py" catalogs "$I18N"
 fi
 
 if [ -f "apps/$REPO-web/Trunk.toml" ]; then

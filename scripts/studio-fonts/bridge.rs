@@ -6,6 +6,9 @@ use wasm_bindgen::{JsCast as _, JsValue};
 
 pub fn watch() {
     wasm_bindgen_futures::spawn_local(async {
+        // The Arabic face goes into the document font list at start, so Arabic typed in a frame with a Latin-only font is drawn by glyph fallback instead of vanishing
+        let added = add(include_bytes!("shootcut_arabic_face.ttf").to_vec());
+        log::info!("shootcut fonts: {added} Arabic face(s) added");
         loop {
             for bytes in take() {
                 let added = add(bytes);
