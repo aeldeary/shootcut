@@ -336,3 +336,25 @@ textarea:focus {
     grid-template-columns: 1fr;
   }
 }
+
+/* ShootCut AI: the featured link beside the section tabs */
+.main-tab-ai {
+  background: linear-gradient(135deg, #d71920, #7048e8);
+  color: #fff !important;
+  border-color: var(--hard);
+}
+.main-tab-ai:hover {
+  background: linear-gradient(135deg, #b5141a, #5f3dc4);
+}
+.main-tab-ai.is-active {
+  box-shadow: var(--sx) 3px 0 var(--hard);
+}
+.main-tab-ai .ai-pill {
+  font-style: normal;
+  font-size: 0.7rem;
+  padding: 1px 8px;
+  margin-inline-start: 4px;
+  color: var(--hard);
+  background: #ffe066;
+  border-radius: 999px;
+}
