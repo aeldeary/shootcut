@@ -22,7 +22,7 @@ const haystack = tools.map((x) => ({ x, h: norm([x.en, x.ar, x.d, x.da].join(' '
 
 const col: Record<Cat, string> = { pdf: '#d71920', img: '#e8590c', vid: '#7048e8', aud: '#7048e8', doc: '#1c7ed6', eng: '#0ca678' };
 const icon: Record<Cat, string> = { pdf: '▤', img: '◩', vid: '▶', aud: '♪', doc: '▦', eng: '△' };
-const sCol = ['#7048e8', '#d71920', '#e8590c', '#1c7ed6', '#d71920', '#0ca678'];
+const sCol = ['#7048e8', '#d71920', '#e8590c', '#c2255c', '#1c7ed6', '#d71920', '#0ca678', '#f08c00'];
 const FEATURED = ['optimize', 'merge', 'fill-sign', 'img-compress', 'img-transparent', 'vid-compress', 'vid-trim', 'vid-gif'];
 const PREVIEW = 4;
 const catOf = (c: Cat): Cat => (c === 'aud' ? 'vid' : c);

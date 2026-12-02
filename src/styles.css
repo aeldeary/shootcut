@@ -3280,6 +3280,8 @@ a.card:hover {
 main[data-section='pdf'], .main-tab[data-section='pdf'] { --sec: #d71920; }
 main[data-section='image'], .main-tab[data-section='image'] { --sec: #e8590c; }
 main[data-section='video'], .main-tab[data-section='video'] { --sec: #7048e8; }
+main[data-section='motion'], .main-tab[data-section='motion'] { --sec: #c2255c; }
+main[data-section='paint'], .main-tab[data-section='paint'] { --sec: #f08c00; }
 main[data-section='office'], .main-tab[data-section='office'] { --sec: #1c7ed6; }
 main[data-section='eng'], .main-tab[data-section='eng'] { --sec: #0ca678; }
 main { --sec: var(--primary); }

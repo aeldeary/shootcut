@@ -1,8 +1,8 @@
-import { FileText, FileType2, Palette, Clapperboard, AudioLines, DraftingCompass, type LucideIcon } from 'lucide-react';
+import { FileText, FileType2, Palette, Clapperboard, Shapes, Layers, AudioLines, DraftingCompass, type LucideIcon } from 'lucide-react';
 import type { Key } from '../i18n';
 import type { SectionId } from './tools';
 
-export type StudioId = 'docs' | 'design' | 'film' | 'audio' | 'cad' | 'pdf';
+export type StudioId = 'docs' | 'design' | 'film' | 'motion' | 'paint' | 'audio' | 'cad' | 'pdf';
 
 /** One embedded web app. `id` is the folder under public/studio and the id in .github/workflows/studios.yml. */
 export interface StudioApp {
@@ -53,8 +53,6 @@ export const STUDIOS: Studio[] = [
       { id: 'vector', repo: 'vectorcraft', name: 'appVector', desc: 'appVectorDesc' },
       { id: 'design', repo: 'designcraft', name: 'appDesign', desc: 'appDesignDesc' },
       { id: 'ui', repo: 'figcraft', name: 'appUi', desc: 'appUiDesc' },
-      { id: 'paint', repo: 'texturecraft', name: 'appPaint', desc: 'appPaintDesc' },
-      { id: 'material', repo: 'materialcraft', name: 'appMaterial', desc: 'appMaterialDesc' },
     ],
     light: ['img-crop', 'img-resize', 'img-adjust', 'img-transparent', 'img-convert', 'img-social', 'img-watermark', 'img-blur'],
   },
@@ -67,9 +65,29 @@ export const STUDIOS: Studio[] = [
     apps: [
       { id: 'film', repo: 'filmcraft', name: 'appFilm', desc: 'appFilmDesc' },
       { id: 'effect', repo: 'effectcraft', name: 'appEffect', desc: 'appEffectDesc' },
-      { id: 'motion', repo: 'anicraft', name: 'appMotion', desc: 'appMotionDesc' },
     ],
     light: ['vid-trim', 'vid-merge', 'vid-crop', 'vid-speed', 'vid-compress', 'vid-convert', 'vid-gif'],
+  },
+  {
+    id: 'motion',
+    section: 'motion',
+    name: 'studioMotion',
+    desc: 'studioMotionDesc',
+    icon: Shapes,
+    apps: [{ id: 'motion', repo: 'anicraft', name: 'appMotion', desc: 'appMotionDesc' }],
+    light: [],
+  },
+  {
+    id: 'paint',
+    section: 'paint',
+    name: 'studioPaint',
+    desc: 'studioPaintDesc',
+    icon: Layers,
+    apps: [
+      { id: 'paint', repo: 'texturecraft', name: 'appPaint', desc: 'appPaintDesc' },
+      { id: 'material', repo: 'materialcraft', name: 'appMaterial', desc: 'appMaterialDesc' },
+    ],
+    light: [],
   },
   {
     id: 'audio',

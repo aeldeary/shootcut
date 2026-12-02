@@ -56,11 +56,13 @@ import {
   Presentation as PresentationIcon,
   DraftingCompass,
   BriefcaseBusiness,
+  Shapes,
+  Layers,
   type LucideIcon,
 } from 'lucide-react';
 import type { Key } from '../i18n';
 
-export type SectionId = 'pdf' | 'image' | 'video' | 'office' | 'eng';
+export type SectionId = 'pdf' | 'image' | 'video' | 'motion' | 'paint' | 'office' | 'eng';
 export type GroupId = 'view' | 'create' | 'pages' | 'review' | 'protect' | 'imgOptimize' | 'imgEdit' | 'imgCreate' | 'imgPrivacy' | 'vidFormat' | 'vidEdit' | 'vidExtract' | 'audio' | 'sheets' | 'cad';
 
 /** The three parts of the site, chosen first on the home page. */
@@ -68,6 +70,8 @@ export const SECTIONS: { id: SectionId; title: Key; desc: Key; icon: LucideIcon 
   { id: 'pdf', title: 'sectionPdf', desc: 'sectionPdfDesc', icon: FileText },
   { id: 'image', title: 'sectionImage', desc: 'sectionImageDesc', icon: ImageIcon },
   { id: 'video', title: 'sectionVideo', desc: 'sectionVideoDesc', icon: VideoIcon },
+  { id: 'motion', title: 'sectionMotion', desc: 'sectionMotionDesc', icon: Shapes },
+  { id: 'paint', title: 'sectionPaint', desc: 'sectionPaintDesc', icon: Layers },
   { id: 'office', title: 'sectionOffice', desc: 'sectionOfficeDesc', icon: BriefcaseBusiness },
   { id: 'eng', title: 'sectionEng', desc: 'sectionEngDesc', icon: DraftingCompass },
 ];
@@ -112,7 +116,7 @@ export function sectionOfGroup(g: GroupId): SectionId {
 
 /** The section a route belongs to: a tool's section, or a section page itself. */
 export function sectionOfRoute(route: string): SectionId | null {
-  if (route === 'pdf' || route === 'image' || route === 'video' || route === 'office' || route === 'eng') return route;
+  if (route === 'pdf' || route === 'image' || route === 'video' || route === 'motion' || route === 'paint' || route === 'office' || route === 'eng') return route;
   const tool = TOOLS.find((t) => t.id === route);
   return tool ? sectionOfGroup(tool.group) : null;
 }
