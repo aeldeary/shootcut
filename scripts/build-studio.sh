@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds one of the storytold web apps (WebAssembly) into a static folder.
+# Builds one of the open-source web apps (WebAssembly) into a static folder.
 #   usage: scripts/build-studio.sh <source-dir> <repo-name> <out-dir>
 # Used by .github/workflows/studios.yml. The apps use either Trunk (apps/<repo>-web/Trunk.toml)
 # or their own `cargo xtask web`; both end in a plain static folder.
@@ -21,10 +21,14 @@ git clone --quiet --depth 1 https://github.com/storytold/craft-fonts "$FONTS" &&
   || echo "warning: craft-fonts not available; the app will have no Arabic font" >&2
 
 # TextureCraft takes its UI translations (including Arabic) from the shared craft-i18n catalogs, a build input only
-if [ "$REPO" = "texturecraft" ]; then
+if [ "$REPO" = "texturecraft" ] || [ "$REPO" = "anicraft" ]; then
   I18N=$(mktemp -d)
   git clone --quiet --depth 1 https://github.com/storytold/craft-i18n "$I18N" && export CRAFT_I18N_DIR="$I18N" \
     || echo "warning: craft-i18n not available; the app will be English only" >&2
+  # Shoot Motion has no Arabic catalog upstream: Shootcut's own (scripts/studio-patches/anicraft/ar.tsv) goes in beside the shared one
+  if [ "$REPO" = "anicraft" ] && [ -f "$HERE/studio-patches/anicraft/ar.tsv" ] && [ -d "$I18N/locales/ar" ]; then
+    cp "$HERE/studio-patches/anicraft/ar.tsv" "$I18N/locales/ar/anicraft.tsv"
+  fi
 fi
 
 if [ -f "apps/$REPO-web/Trunk.toml" ]; then
@@ -66,7 +70,7 @@ if [ "$REPO" = "photocraft" ] && [ -n "${CRAFT_FONTS_DIR:-}" ]; then
   cp "$CRAFT_FONTS_DIR"/fonts/noto-sans-arabic/* "$OUT/fonts/noto-sans-arabic/"
   grep -E '^Noto Sans Arabic \|' "$CRAFT_FONTS_DIR/fonts/manifest.txt" > "$OUT/fonts/manifest.txt"
 fi
-cp LICENSE-MIT LICENSE-APACHE "$OUT"/
+for f in LICENSE LICENSE-MIT LICENSE-APACHE; do if [ -f "$f" ]; then cp "$f" "$OUT/$f"; fi; done
 [ -f NOTICE ] && cp NOTICE "$OUT/NOTICE"
 [ -f ATTRIBUTION.md ] && cp ATTRIBUTION.md "$OUT/ATTRIBUTION.md"
 WASM=$(find "$OUT" -maxdepth 1 -name '*.wasm' -printf '%s\n' | sort -n | tail -1)

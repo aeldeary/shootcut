@@ -1,0 +1,1741 @@
+# Shoot Motion: Arabic interface catalog (machine translated, to be reviewed by a native speaker).
+# Columns, separated by a TAB:  context <TAB> English source text <TAB> translation
+	(missing)	(مفقود)
+	1 minute	دقيقة واحدة
+	10 minutes	10 دقائق
+	2 minutes	دقيقتان
+	30 seconds	30 ثانية
+	32-bit float	عشري 32 بت
+	5 minutes	5 دقائق
+	? Help for {panel}	؟ مساعدة حول {panel}
+	A black stroke and a white fill	حد أسود وتعبئة بيضاء
+	A light touch already paints wide	لمسة خفيفة ترسم عريضاً بالفعل
+	A list of actions, in order	قائمة إجراءات بالترتيب
+	A round eraser	ممحاة مستديرة
+	A round or oval tip	رأس مستدير أو بيضاوي
+	A sound keeps at least one point	يحتفظ الصوت بنقطة واحدة على الأقل
+	A square eraser	ممحاة مربعة
+	A square or flat tip	رأس مربع أو مسطح
+	A whole, closed oval with no hole.	شكل بيضاوي كامل ومغلق بلا فجوة.
+	About Shoot Motion	حول Shoot Motion
+	About Shoot Motion Nightly	حول Shoot Motion Nightly
+	Actions Panel	لوحة الإجراءات
+	Actions…	الإجراءات…
+	Actual size (100%)	الحجم الفعلي (100%)
+	Add Camera	إضافة كاميرا
+	Add Colour Effect	إضافة تأثير لوني
+	Add Corner Point	إضافة نقطة زاوية
+	Add Envelope Point	إضافة نقطة مغلّف
+	Add Reference Layer	إضافة طبقة مرجعية
+	Add Swatch	إضافة عينة لون
+	Add Warp Pin	إضافة دبوس التواء
+	Add a saved command (a .json file)	إضافة أمر محفوظ (ملف .json)
+	Add a set of characters to embed	إضافة مجموعة أحرف للتضمين
+	Add a shortcut	إضافة اختصار
+	Add a shortcut for {action}	إضافة اختصار لـ {action}
+	Add action	إضافة إجراء
+	Add another shortcut	إضافة اختصار آخر
+	Add another shortcut for {action}	إضافة اختصار آخر لـ {action}
+	Add camera	إضافة كاميرا
+	Add change event	إضافة حدث تغيير
+	Add colour stop	إضافة محطة لون
+	Add event	إضافة حدث
+	Add filter	إضافة تصفية
+	Add from File…	إضافة من ملف…
+	Add guide	إضافة دليل
+	Add the copied filters after these	إضافة التصفيات المنسوخة بعد هذه
+	Add the fill as a swatch	إضافة التعبئة كعينة لون
+	Add the stroke colour as a swatch	إضافة لون الحد كعينة لون
+	Add to / remove from selection	إضافة إلى التحديد / إزالة منه
+	Add to Menu	إضافة إلى القائمة
+	Add {what} to the Library	إضافة {what} إلى المكتبة
+	Add {what} to “{folder}”	إضافة {what} إلى “{folder}”
+	Added a point. {undo} to undo.	أُضيفت نقطة. {undo} للتراجع.
+	Added “{name}” to your commands	أُضيف “{name}” إلى أوامرك
+	Adjust colour	ضبط اللون
+	Advanced Smooth	تنعيم متقدم
+	Advanced Straighten	تقويم متقدم
+	Advertising	إعلانات
+	After	بعد
+	After colour	اللون بعد
+	Agent / contributor guide	دليل الوكيل / المساهم
+	Align Panel	لوحة المحاذاة
+	Align centre	محاذاة للوسط
+	Align to Stage On / Off	المحاذاة إلى المسرح تشغيل / إيقاف
+	Align: to stage	المحاذاة: إلى المسرح
+	Align: to the selection	المحاذاة: إلى التحديد
+	All frames	كل الإطارات
+	All of it	كله
+	All scenes	كل المشاهد
+	Allow smoothing	السماح بالتنعيم
+	Alpha	ألفا
+	Alpha multiplier	مضاعف ألفا
+	Alpha offset	إزاحة ألفا
+	Alpha: 0 % is clear, 100 % opaque	ألفا: 0 % شفاف، 100 % معتم
+	Also morphs one shape into another	يحوّل أيضاً شكلاً إلى آخر
+	Always Show Markers	إظهار العلامات دائماً
+	Always snap	الالتقاط دائماً
+	Anchor Markers	علامات الارتكاز
+	Shoot Motion	Shoot Motion
+	Shoot Motion Nightly	Shoot Motion Nightly
+	Shoot Motion couldn't start	تعذّر تشغيل Shoot Motion
+	Shoot Motion document	مستند Shoot Motion
+	Shoot Motion {version}	Shoot Motion {version}
+	Shoot Motion: Apache License 2.0	Shoot Motion: ترخيص Apache 2.0
+	Shoot Motion: MIT License	Shoot Motion: ترخيص MIT
+	Animate	تحريك
+	Animated GIF	GIF متحرك
+	Animated PNG	PNG متحرك
+	Animated WebP	WebP متحرك
+	Animator	المحرّك
+	Applications menu	قائمة التطبيقات
+	Apply a preset	تطبيق إعداد مسبق
+	Apply to	تطبيق على
+	Apply to Fill	تطبيق على التعبئة
+	Apply to Stroke	تطبيق على الحد
+	Architecture philosophy	فلسفة البنية
+	Armature	هيكل
+	Armature layer	طبقة الهيكل
+	Arrange	ترتيب
+	Arrow keys	مفاتيح الأسهم
+	Ascending: click for descending	تصاعدي: انقر للترتيب التنازلي
+	Asset Warp	التواء الأصل
+	At the loudest	عند أعلى صوت
+	Attach	إرفاق
+	Attach layer to camera	إرفاق الطبقة بالكاميرا
+	Attach to Path	إرفاق بالمسار
+	Attach to Path cancelled.	أُلغي الإرفاق بالمسار.
+	Attach {layer} to camera	إرفاق {layer} بالكاميرا
+	Attach {name} to camera	إرفاق {name} بالكاميرا
+	Audio	الصوت
+	Audio Scrubbing	تمرير الصوت
+	Audio scrubbing	تمرير الصوت
+	Auto Lip-Sync	مزامنة الشفاه تلقائياً
+	Auto lip-sync	مزامنة الشفاه تلقائياً
+	Automatic	تلقائي
+	Autosave	حفظ تلقائي
+	Autosave after this many changes	حفظ تلقائي بعد هذا العدد من التغييرات
+	Autosave every	حفظ تلقائي كل
+	Autosave is off: {error}	الحفظ التلقائي متوقف: {error}
+	Back to the default ({keys})	العودة إلى الافتراضي ({keys})
+	Back to the document	العودة إلى المستند
+	Back to the theme's colours	العودة إلى ألوان السمة
+	Back to this symbol	العودة إلى هذا الرمز
+	Bake to Keyframes	تثبيت إلى إطارات مفتاحية
+	Before	قبل
+	Before colour	اللون قبل
+	Bend	انحناء
+	Between	بين
+	Between rows	بين الصفوف
+	Bevel highlight colour	لون إبراز الحافة المشطوفة
+	Bevel offset	إزاحة الحافة المشطوفة
+	Bevel shadow colour	لون ظل الحافة المشطوفة
+	Bind	ربط
+	Bind Tool	أداة الربط
+	Bind to Data	ربط بالبيانات
+	Bind tool	أداة الربط
+	Bit depth	عمق البت
+	Bitmap	صورة نقطية
+	Bitmap fill	تعبئة نقطية
+	Bitmap fill: a Library image, tiled	تعبئة نقطية: صورة من المكتبة، مكررة
+	Bitmap · {width}×{height}	صورة نقطية · {width}×{height}
+	Black and White	أبيض وأسود
+	Blending	المزج
+	Blue multiplier	مضاعف الأزرق
+	Blue offset	إزاحة الأزرق
+	Blur	تمويه
+	Bone	عظمة
+	Bone Spring	نابض العظمة
+	Bone angle	زاوية العظمة
+	Bone weight at the point	وزن العظمة عند النقطة
+	Bone: {name}	عظمة: {name}
+	Both channels	القناتان معاً
+	Bottom 9-slice guide	دليل التقطيع التساعي السفلي
+	Bottom corners	الزاويتان السفليتان
+	Bottom-left corner radius	نصف قطر الزاوية السفلية اليسرى
+	Bottom-right corner radius	نصف قطر الزاوية السفلية اليمنى
+	Box	صندوق
+	Break Apart	تفكيك
+	Brightness	السطوع
+	Brush	فرشاة
+	Brush Library	مكتبة الفُرش
+	Brush Size Down	تصغير حجم الفرشاة
+	Brush Size Up	تكبير حجم الفرشاة
+	Brush angle	زاوية الفرشاة
+	Brush name	اسم الفرشاة
+	Brush preset	إعداد الفرشاة المسبق
+	Brush roundness	استدارة الفرشاة
+	Brush set	مجموعة فُرش
+	Brush size	حجم الفرشاة
+	Brush size ({keys})	حجم الفرشاة ({keys})
+	Brush size {size} px	حجم الفرشاة {size} px
+	Brush smoothing	تنعيم الفرشاة
+	Built from commit {commit}	مبني من الإيداع {commit}
+	Built-in	مدمج
+	Built-in Presets	إعدادات مسبقة مدمجة
+	Button	زر
+	Button (unnamed)	زر (بلا اسم)
+	Button “{name}”	الزر “{name}”
+	Button: {name}	زر: {name}
+	Buttons, movie clips and graphics	أزرار ومقاطع فيلم ورسومات
+	CPU (GPU stopped)	CPU (GPU متوقف)
+	CPU (GPU unavailable)	CPU (GPU غير متاح)
+	CPU (reference)	CPU (مرجعي)
+	CPU for {reason}	CPU بسبب {reason}
+	Camera	الكاميرا
+	Camera Colour Effect	التأثير اللوني للكاميرا
+	Camera X	X الكاميرا
+	Camera Y	Y الكاميرا
+	Camera colour effect style	نمط التأثير اللوني للكاميرا
+	Camera layer	طبقة الكاميرا
+	Camera rotation	دوران الكاميرا
+	Camera view	عرض الكاميرا
+	Camera zoom	تكبير الكاميرا
+	Can be distant	قد تكون بعيدة
+	Can't import {file}: {why}	تعذّر استيراد {file}: {why}
+	Can't open {file}: {why}	تعذّر فتح {file}: {why}
+	Cancelled	أُلغي
+	Cap	طرف الخط
+	Category	الفئة
+	Centre	الوسط
+	Change…	تغيير…
+	Channel	قناة
+	Channel measured	القناة المقيسة
+	Character	شخصية
+	Character position	موضع الشخصية
+	Character turnaround	دورة الشخصية
+	Characters to embed	الأحرف المراد تضمينها
+	Check again	التحقق مرة أخرى
+	Check for Updates	التحقق من التحديثات
+	Check for Updates…	التحقق من التحديثات…
+	Checking for updates…	جارٍ التحقق من التحديثات…
+	Choose a Library item.	اختر عنصراً من المكتبة.
+	Choose a font	اختر خطاً
+	Choose a preset	اختر إعداداً مسبقاً
+	Choose from the Library	اختيار من المكتبة
+	Class	الصنف
+	Classic	كلاسيكي
+	Classic Ease	تسهيل كلاسيكي
+	Classic Ease {strength}	تسهيل كلاسيكي {strength}
+	Classic ease strength	قوة التسهيل الكلاسيكي
+	Classic tween	تحريك بيني كلاسيكي
+	Clear Swatches	مسح عينات الألوان
+	Cleared keyframe — {undo} to undo	مُسح الإطار المفتاحي — {undo} للتراجع
+	Click	نقر
+	Click a shape to give it this line.	انقر على شكل لتطبيق هذا الحد عليه.
+	Click a shape…	انقر على شكل…
+	Click to add a colour stop	انقر لإضافة محطة لون
+	Click to set the fill	انقر لتعيين التعبئة
+	Click to set the stroke	انقر لتعيين الحد
+	Clip Content Outside the Stage	اقتطاع المحتوى خارج المسرح
+	Clip content outside the stage	اقتطاع المحتوى خارج المسرح
+	Close All Documents	إغلاق كل المستندات
+	Close Document	إغلاق المستند
+	Close Others	إغلاق الأخرى
+	Close Tab Group	إغلاق مجموعة علامات التبويب
+	Close Window	إغلاق النافذة
+	Close folder	إغلاق المجلد
+	Close large gaps	سد الفجوات الكبيرة
+	Close medium gaps	سد الفجوات المتوسطة
+	Close path	إغلاق المسار
+	Close small gaps	سد الفجوات الصغيرة
+	Close {name}	إغلاق {name}
+	Close {panel}	إغلاق {panel}
+	Closed	مغلق
+	Collapse All Folders	طي كل المجلدات
+	Collapse the Dock to Icons	طي الحاضنة إلى أيقونات
+	Collapse to icons	طي إلى أيقونات
+	Colour Effect	التأثير اللوني
+	Colour Panel	لوحة الألوان
+	Colour effect	التأثير اللوني
+	Colour effect style	نمط التأثير اللوني
+	Colour of {name}	لون {name}
+	Colour picker	منتقي الألوان
+	Colour stop	محطة لون
+	Colour stop position	موضع محطة اللون
+	Colour swatches	عينات الألوان
+	Colour threshold	حد اللون
+	Colour to find	اللون المراد البحث عنه
+	Colour to replace with	اللون البديل
+	Colours	الألوان
+	Colours you mix or type show here	الألوان التي تمزجها أو تكتبها تظهر هنا
+	Column	عمود
+	Columns	الأعمدة
+	Combine Objects	دمج الكائنات
+	Command Palette…	لوحة الأوامر…
+	Command palette	لوحة الأوامر
+	Command {n}	أمر {n}
+	Commands	الأوامر
+	Confirmations	التأكيدات
+	Constrain	تقييد
+	Constrain rotation	تقييد الدوران
+	Constrain shape / 45° line	تقييد الشكل / خط 45°
+	Context actions	إجراءات السياق
+	Contrast	التباين
+	Control	التحكم
+	Convert Anchor Point	تحويل نقطة الارتكاز
+	Convert Audio to Keyframes	تحويل الصوت إلى إطارات مفتاحية
+	Convert Lines to Fills	تحويل الخطوط إلى تعبئات
+	Convert audio to keyframes	تحويل الصوت إلى إطارات مفتاحية
+	Convert to Symbol	تحويل إلى رمز
+	Copied from Shoot Motion	منسوخ من Shoot Motion
+	Copy All Filters	نسخ كل التصفيات
+	Copy Ease	نسخ التسهيل
+	Copy Filter	نسخ التصفية
+	Copy of {name}	نسخة من {name}
+	Corner radius	نصف قطر الزاوية
+	Corner threshold	حد الزاوية
+	Corners	الزوايا
+	Could not export the theme: {e}	تعذّر تصدير السمة: {e}
+	Could not make the archive: {e}	تعذّر إنشاء الأرشيف: {e}
+	Could not open {name}: {e}	تعذّر فتح {name}: {e}
+	Could not restore {name}: {error}	تعذّرت استعادة {name}: {error}
+	Could not save preferences: {e}	تعذّر حفظ التفضيلات: {e}
+	Couldn't check for updates: {error}	تعذّر التحقق من التحديثات: {error}
+	Create Classic Tween	إنشاء تحريك بيني كلاسيكي
+	Create Motion Tween	إنشاء تحريك بيني للحركة
+	Create New Symbol	إنشاء رمز جديد
+	Create Object	إنشاء كائن
+	Create Shape Tween	إنشاء تحريك بيني للشكل
+	Create keyframe	إنشاء إطار مفتاحي
+	Create new	إنشاء جديد
+	Create tween	إنشاء تحريك بيني
+	Current document	المستند الحالي
+	Current frame	الإطار الحالي
+	Curve	منحنى
+	Curve fit	ملاءمة المنحنى
+	Custom Ease	تسهيل مخصص
+	Custom height	ارتفاع مخصص
+	Custom size	حجم مخصص
+	Custom width	عرض مخصص
+	Dab spacing	تباعد النقرات
+	Dabs	نقرات
+	Damping	التخميد
+	Dark (Graphite)	داكن (جرافيت)
+	Dash	شرطة
+	Dash length	طول الشرطة
+	Data	البيانات
+	Data Binding	ربط البيانات
+	Data Table	جدول البيانات
+	Data font	خط البيانات
+	Data table	جدول البيانات
+	Data table (CSV, TSV or JSON)	جدول بيانات (CSV أو TSV أو JSON)
+	Data table · {rows} × {columns}	جدول بيانات · {rows} × {columns}
+	Date added	تاريخ الإضافة
+	Decision records (ADRs)	سجلات القرارات (ADRs)
+	Default (bundled: {font})	افتراضي (مضمّن: {font})
+	Default ({font})	افتراضي ({font})
+	Delete Envelope Point	حذف نقطة المغلّف
+	Delete Point	حذف النقطة
+	Delete Points	حذف النقاط
+	Delete Preset	حذف الإعداد المسبق
+	Delete Saved Ease	حذف التسهيل المحفوظ
+	Delete Swatch	حذف عينة اللون
+	Delete Unused Items…	حذف العناصر غير المستخدمة…
+	Delete for Good	حذف نهائي
+	Delete layer	حذف الطبقة
+	Delete template {name}	حذف القالب {name}
+	Delete the selected swatch	حذف عينة اللون المحددة
+	Delete this autosaved copy	حذف هذه النسخة المحفوظة تلقائياً
+	Delete this guide	حذف هذا الدليل
+	Delete this keyframe's script	حذف سكربت هذا الإطار المفتاحي
+	Delete whole fills and lines	حذف التعبئات والخطوط كاملة
+	Delete {axis} guide {n}	حذف دليل {axis} {n}
+	Delete “{name}”	حذف “{name}”
+	Deleted layer — {undo} to undo	حُذفت الطبقة — {undo} للتراجع
+	Deleted scene — {undo} to undo	حُذف المشهد — {undo} للتراجع
+	Deleted sound — {undo} to undo	حُذف الصوت — {undo} للتراجع
+	Deleted the fill. {undo} to undo.	حُذفت التعبئة. {undo} للتراجع.
+	Deleted the guide. {undo} to undo.	حُذف الدليل. {undo} للتراجع.
+	Deleted the line. {undo} to undo.	حُذف الخط. {undo} للتراجع.
+	Deleted the preset “{name}”	حُذف الإعداد المسبق “{name}”
+	Deleted “{name}”	حُذف “{name}”
+	Delete…	حذف…
+	Deleting a preset can't be undone	لا يمكن التراجع عن حذف الإعداد المسبق
+	Depth	العمق
+	Depth key	مفتاح العمق
+	Depth of {layer}	عمق {layer}
+	Descending: click for ascending	تنازلي: انقر للترتيب التصاعدي
+	Deselected {name}	أُلغي تحديد {name}
+	Designer	المصمم
+	Desktop app (source)	تطبيق سطح المكتب (المصدر)
+	DirectX 12	DirectX 12
+	Direction	الاتجاه
+	Disable All	تعطيل الكل
+	Discard {name}…	تجاهل {name}…
+	Discarded the autosaved copy	تم تجاهل النسخة المحفوظة تلقائياً
+	Discard…	تجاهل…
+	Distort	تشويه
+	Dock	الحاضنة
+	Dock Above the Stage	إرساء فوق المسرح
+	Dock Below the Stage	إرساء تحت المسرح
+	Dock Left	إرساء لليسار
+	Dock Right	إرساء لليمين
+	Dock, float or close this panel	إرساء هذه اللوحة أو تعويمها أو إغلاقها
+	Document Settings	إعدادات المستند
+	Document class	صنف المستند
+	Documents	المستندات
+	Don't Save	عدم الحفظ
+	Don't ask again this session	عدم السؤال مجدداً في هذه الجلسة
+	Don't close gaps	عدم سد الفجوات
+	Dot spacing	تباعد النقاط
+	Drag	سحب
+	Draw onion frames as outlines only	رسم إطارات البصلة كمخططات فقط
+	Draw without this colour	الرسم بدون هذا اللون
+	Drawing	الرسم
+	Drawing Object	كائن رسم
+	Drawing, image or sound	رسم أو صورة أو صوت
+	Draws a regular polygon.	يرسم مضلعاً منتظماً.
+	Draws a star.	يرسم نجمة.
+	Drop at most {n} files at once	أفلت {n} ملفات كحد أقصى دفعة واحدة
+	Duplicate Swatch	تكرار عينة اللون
+	Duplicate Symbol	تكرار الرمز
+	Duplicate the selected swatch	تكرار عينة اللون المحددة
+	Dynamic text	نص ديناميكي
+	Each object's centre	مركز كل كائن
+	Each object's own point	نقطة كل كائن الخاصة
+	Earlier	أسبق
+	Earlier frames	الإطارات السابقة
+	Ease	تسهيل
+	Ease each property separately	تسهيل كل خاصية على حدة
+	Ease point	نقطة التسهيل
+	Eased separately: {groups}	تسهيل منفصل: {groups}
+	Easing	التسهيل
+	Edit Ease…	تحرير التسهيل…
+	Edit Envelope — {name}	تحرير المغلّف — {name}
+	Edit Envelope…	تحرير المغلّف…
+	Edit Grid	تحرير الشبكة
+	Edit Guides	تحرير الأدلة
+	Edit Motion Path	تحرير مسار الحركة
+	Edit Multiple Frames	تحرير إطارات متعددة
+	Edit Path	تحرير المسار
+	Edit Symbol	تحرير الرمز
+	Edit Text	تحرير النص
+	Edit actions	تحرير الإجراءات
+	Edit event	تحرير الحدث
+	Edit script	تحرير السكربت
+	Edit sound envelope	تحرير مغلّف الصوت
+	Edit the property curves	تحرير منحنيات الخصائص
+	Edit the property curves and eases	تحرير منحنيات الخصائص والتسهيلات
+	Edit this saved ease	تحرير هذا التسهيل المحفوظ
+	Effect	تأثير
+	Embed	تضمين
+	Embed characters	تضمين الأحرف
+	Empty text	نص فارغ
+	Enable	تمكين
+	Enable All	تمكين الكل
+	Enable guides for 9-slice scaling	تمكين الأدلة للتحجيم التساعي
+	Enable springs	تمكين النوابض
+	End angle	زاوية النهاية
+	Engine crates (source)	حزم المحرك (المصدر)
+	Enter confirms · Esc cancels	Enter للتأكيد · Esc للإلغاء
+	Enter saves · Esc cancels	Enter للحفظ · Esc للإلغاء
+	Entry	مُدخل
+	Entry point	نقطة الدخول
+	Envelope	المغلّف
+	Envelope Point	نقطة المغلّف
+	Erase Everything…	محو كل شيء…
+	Erase mode	وضع المحو
+	Erased. {undo} to undo.	تم المحو. {undo} للتراجع.
+	Eraser size	حجم الممحاة
+	Eraser size ({keys})	حجم الممحاة ({keys})
+	Eraser size {size} px	حجم الممحاة {size} px
+	Essentials	الأساسيات
+	Events	الأحداث
+	Every	كل
+	Every frame of the movie	كل إطار في الفيلم
+	Every frame of the timeline	كل إطار في الخط الزمني
+	Exit	خروج
+	Expand All Folders	توسيع كل المجلدات
+	Expand Fill	توسيع التعبئة
+	Expand the Dock	توسيع الحاضنة
+	Expand the dock	توسيع الحاضنة
+	Export Current Theme	تصدير السمة الحالية
+	Export HTML canvas (one web page)	تصدير HTML canvas (صفحة ويب واحدة)
+	Export PNG sequence to folder	تصدير تسلسل PNG إلى مجلد
+	Export Presets…	تصدير الإعدادات المسبقة…
+	Export SVG sequence to folder	تصدير تسلسل SVG إلى مجلد
+	Export Swatches…	تصدير عينات الألوان…
+	Export animated GIF	تصدير GIF متحرك
+	Export frame as PNG	تصدير الإطار بصيغة PNG
+	Export frame as SVG	تصدير الإطار بصيغة SVG
+	Export swatches (a swatch file)	تصدير عينات الألوان (ملف عينات)
+	Export the movie in this format	تصدير الفيلم بهذه الصيغة
+	Export {format}	تصدير {format}
+	Exported {path}	تم تصدير {path}
+	Exported {path} ({secs} s).	تم تصدير {path} ({secs} s).
+	Exported {path} ({size} KB)	تم تصدير {path} ({size} KB)
+	Exported {path} to your downloads	تم تصدير {path} إلى التنزيلات
+	Extend	تمديد
+	Extra start gap	فجوة بداية إضافية
+	Eyedropper	القطارة
+	Fade by Distance	تلاشٍ بحسب المسافة
+	Failed	فشل
+	Farther	أبعد
+	Faucet	صنبور
+	Few corners	زوايا قليلة
+	Fewest frames a mouth is held	أقل عدد إطارات يثبت فيها الفم
+	Field height	ارتفاع الحقل
+	Field size	حجم الحقل
+	Field width	عرض الحقل
+	File dialogs	نوافذ الملفات
+	File › Start Screen brings it back	ملف › شاشة البداية تعيدها
+	Files	الملفات
+	Fill alpha	ألفا التعبئة
+	Fill bitmap	صورة التعبئة النقطية
+	Fill colour	لون التعبئة
+	Fill colour picker	منتقي لون التعبئة
+	Fill on/off	التعبئة تشغيل/إيقاف
+	Fill type: {kind}	نوع التعبئة: {kind}
+	Filled the area. {undo} to undo.	تمت تعبئة المساحة. {undo} للتراجع.
+	Fills	التعبئات
+	Filter blur	تمويه التصفية
+	Filter by name or key…	تصفية بالاسم أو المفتاح…
+	Filter colour	لون التصفية
+	Filter colour keyframe	إطار مفتاحي للون التصفية
+	Filter fonts	تصفية الخطوط
+	Filter fonts…	تصفية الخطوط…
+	Filter offset	إزاحة التصفية
+	Filter options	خيارات التصفية
+	Filter preset file	ملف إعداد التصفية المسبق
+	Filter preset name	اسم إعداد التصفية المسبق
+	Filter quality	جودة التصفية
+	Filter shortcuts	تصفية الاختصارات
+	Filter strength	قوة التصفية
+	Filter type	نوع التصفية
+	Filters	التصفيات
+	Find	بحث
+	Find Next	بحث عن التالي
+	Find Previous	بحث عن السابق
+	Finish with the open dialog first.	أنهِ النافذة المفتوحة أولاً.
+	First frame	الإطار الأول
+	First frame of the span	أول إطار في المدى
+	First key of the span	أول مفتاح في المدى
+	First-line indent	إزاحة السطر الأول
+	Fit Stage in Window	ملاءمة المسرح للنافذة
+	Fit in Window	ملاءمة للنافذة
+	Fit in window	ملاءمة للنافذة
+	Fit stage in window	ملاءمة المسرح للنافذة
+	Flip	قلب
+	Float in a Window	تعويم في نافذة
+	Focal point	نقطة التركيز
+	Focused point	النقطة المركّز عليها
+	Fold Group	طي المجموعة
+	Fold this panel group	طي مجموعة اللوحات هذه
+	Fold {filter}	طي {filter}
+	Follow system	اتباع النظام
+	Follows	يتبع
+	Font to find	الخط المراد البحث عنه
+	Font to replace with	الخط البديل
+	Font: Hack (MIT, Bitstream Vera)	الخط: Hack (MIT, Bitstream Vera)
+	Font: Noto Emoji (SIL OFL 1.1)	الخط: Noto Emoji (SIL OFL 1.1)
+	Font: emoji-icon-font (MIT)	الخط: emoji-icon-font (MIT)
+	Formats	الصيغ
+	Frame	إطار
+	Frame Colour Effect	التأثير اللوني للإطار
+	Frame Picker	منتقي الإطارات
+	Frame Picker Panel	لوحة منتقي الإطارات
+	Frame for the {mouth} mouth	إطار الفم {mouth}
+	Frame label	تسمية الإطار
+	Frame labels	تسميات الإطارات
+	Frame number	رقم الإطار
+	Frame rate	معدل الإطارات
+	Frame script	سكربت الإطار
+	Frame script set — {undo} to undo	تم تعيين سكربت الإطار — {undo} للتراجع
+	Frame scripts and instance actions	سكربتات الإطارات وإجراءات النسخ
+	Frame shown	الإطار المعروض
+	Frame shown on the stage	الإطار المعروض على المسرح
+	Frame step	خطوة الإطار
+	Frame to publish	الإطار المراد نشره
+	Frame view	عرض الإطار
+	Frame zoom	تكبير الإطار
+	Frame {a}	الإطار {a}
+	Frame {done} of {total}	الإطار {done} من {total}
+	Frame {frame}	الإطار {frame}
+	Frame {frame} · {layer} · {what}	الإطار {frame} · {layer} · {what}
+	Frame {frame}: {label}	الإطار {frame}: {label}
+	Frame {n}	الإطار {n}
+	Frame {n}: {label}	الإطار {n}: {label}
+	Frames	الإطارات
+	Frames as pictures in a grid	الإطارات كصور في شبكة
+	Frames between keys	إطارات بين المفاتيح
+	Frames in the document	الإطارات في المستند
+	Frames in the span	الإطارات في المدى
+	Frames of {name}	إطارات {name}
+	Frames read	الإطارات المقروءة
+	Frames shown each second	الإطارات المعروضة في الثانية
+	Frames to show	الإطارات المراد عرضها
+	Frames {a}–{b}	الإطارات {a}–{b}
+	Free Transform	تحويل حر
+	From {file}	من {file}
+	Full HD video	فيديو Full HD
+	GPU starting	GPU قيد التشغيل
+	Gap length	طول الفجوة
+	Gap size	حجم الفجوة
+	Give it a key in Keyboard Shortcuts	عيّن له مفتاحاً في اختصارات لوحة المفاتيح
+	Give the workspace a name	سمِّ مساحة العمل
+	Glow options	خيارات التوهج
+	Go to	الانتقال إلى
+	Go to the next result	الانتقال إلى النتيجة التالية
+	Go to the previous result	الانتقال إلى النتيجة السابقة
+	Gradient Transform	تحويل التدرج
+	Gradient swatch: {name}	عينة تدرج: {name}
+	Gradient swatches	عينات التدرج
+	Gradient: add a colour stop	التدرج: إضافة محطة لون
+	Graphic: missing	رسم: مفقود
+	Graphic: {name}	رسم: {name}
+	Graphics card (GPU)	بطاقة الرسومات (GPU)
+	Green multiplier	مضاعف الأخضر
+	Green offset	إزاحة الأخضر
+	Grid	الشبكة
+	Grid colour	لون الشبكة
+	Guide	دليل
+	Guide colour	لون الدليل
+	Guide layer	طبقة الدليل
+	Guided	موجَّه
+	Guides	الأدلة
+	Guides in this scene	الأدلة في هذا المشهد
+	Guides x	أدلة x
+	Guides y	أدلة y
+	HD video	فيديو HD
+	HTML canvas	HTML canvas
+	Hand	اليد
+	Handles in line (S); off: a corner	المقابض على استقامة (S)؛ إيقاف: زاوية
+	Help for This	مساعدة حول هذا
+	Help for what you are pointing at	مساعدة حول ما تشير إليه
+	Hex colour	لون Hex
+	Hex colour: #rrggbb	لون Hex: #rrggbb
+	Hide Panels	إخفاء اللوحات
+	Hide Panels / Show Panels	إخفاء اللوحات / إظهار اللوحات
+	Hide all layers	إخفاء كل الطبقات
+	Hide object	إخفاء الكائن
+	High contrast	تباين عالٍ
+	Highlight	إبراز
+	History Panel	لوحة السجل
+	Hold each mouth	تثبيت كل فم
+	Horizontal ruler	المسطرة الأفقية
+	Horizontal spacing	التباعد الأفقي
+	Hue	تدرج اللون
+	Icons: Lucide (ISC)	الأيقونات: Lucide (ISC)
+	Image added to the Library	أُضيفت الصورة إلى المكتبة
+	Immediate	فوري
+	Import Again…	استيراد مجدداً…
+	Import Presets…	استيراد الإعدادات المسبقة…
+	Import Swatches…	استيراد عينات الألوان…
+	Import Video	استيراد فيديو
+	Import as	استيرا
+	Import brushes (a brush set file)	استيراد الفُرش (ملف مجموعة فُرش)
+	Import the sound track	استيراد المسار الصوتي
+	Imported	تم الاستيراد
+	Importing Video	جارٍ استيراد الفيديو
+	Import…	استيراد…
+	In	داخل
+	In point	نقطة الدخول
+	In silence	عند الصمت
+	In {folder}	في {folder}
+	Include sound	تضمين الصوت
+	Include sounds	تضمين الأصوات
+	Indent	إزاحة
+	Ink	حبر
+	Ink Bottle	زجاجة الحبر
+	Inner	داخلي
+	Inner radius	نصف القطر الداخلي
+	Input text	نص إدخال
+	Input text (unnamed)	نص إدخال (بلا اسم)
+	Input text “{name}”	نص الإدخال “{name}”
+	Insert blank keyframe	إدراج إطار مفتاحي فارغ
+	Insert frame	إدراج إطار
+	Insert keyframe	إدراج إطار مفتاحي
+	Inset	إزاحة للداخل
+	Inside and outside the edge	داخل الحافة وخارجها
+	Inside the artwork's edge	داخل حافة العمل الفني
+	Install Plug-in…	تثبيت إضافة…
+	Install plug-in (.wasm file)	تثبيت إضافة (ملف .wasm)
+	Instance	نسخة
+	Instance name	اسم النسخة
+	Instance names	أسماء النسخ
+	Inter + Hack (fallback)	Inter + Hack (احتياطي)
+	Interface font	خط الواجهة
+	Interface scale	مقياس الواجهة
+	It takes a firm press to paint wide	يلزم ضغط قوي للرسم عريضاً
+	Item to find	العنصر المراد البحث عنه
+	Item to replace with	العنصر البديل
+	Join Motion	دمج الحركة
+	Joint Limits	حدود المفصل
+	Joint Translation	إزاحة المفصل
+	Joint X translation	إزاحة المفصل X
+	Joint X translation maximum	الحد الأقصى لإزاحة المفصل X
+	Joint X translation minimum	الحد الأدنى لإزاحة المفصل X
+	Joint Y translation	إزاحة المفصل Y
+	Joint Y translation maximum	الحد الأقصى لإزاحة المفصل Y
+	Joint Y translation minimum	الحد الأدنى لإزاحة المفصل Y
+	Joint maximum angle	الزاوية القصوى للمفصل
+	Joint minimum angle	الزاوية الدنيا للمفصل
+	Joint slide X	انزلاق المفصل X
+	Joint slide Y	انزلاق المفصل Y
+	Keep	إبقاء
+	Keep area	إبقاء المساحة
+	Keep area: follows Scale X	إبقاء المساحة: يتبع التحجيم X
+	Keep area: follows Scale Y	إبقاء المساحة: يتبع التحجيم Y
+	Keep it at the top of the list	إبقاؤه في أعلى القائمة
+	Key	مفتاح
+	Key column	عمود المفتاح
+	Key every	مفتاح كل
+	Keyboard Shortcuts	اختصارات لوحة المفاتيح
+	Keyboard shortcuts (this editor)	اختصارات لوحة المفاتيح (هذا المحرر)
+	Keyframe	إطار مفتاحي
+	Keyframes	إطارات مفتاحية
+	Keyframes Only	إطارات مفتاحية فقط
+	Keyframes only	إطارات مفتاحية فقط
+	Keys	المفاتيح
+	Keys go to the movie	المفاتيح تذهب إلى الفيلم
+	Kind	النوع
+	Knockout	إقصاء
+	Large	كبير
+	Largest size	أكبر حجم
+	Largest size (pixels)	أكبر حجم (بكسل)
+	Lasso	لاسو
+	Last frame	الإطار الأخير
+	Last key of the span	آخر مفتاح في المدى
+	Later frames	الإطارات اللاحقة
+	Layer Colour Effect	التأثير اللوني للطبقة
+	Layer Depth	عمق الطبقة
+	Layer Depth Panel	لوحة عمق الطبقة
+	Layer Height	ارتفاع الطبقة
+	Layer Properties	خصائص الطبقة
+	Layer Volume	مستوى صوت الطبقة
+	Layer colour	لون الطبقة
+	Layer colour as hex	لون الطبقة بصيغة Hex
+	Layer colour {hex}	لون الطبقة {hex}
+	Layer depth	عمق الطبقة
+	Layer effects	تأثيرات الطبقة
+	Layer height	ارتفاع الطبقة
+	Layer name	اسم الطبقة
+	Layer names	أسماء الطبقات
+	Layer opacity	عتامة الطبقة
+	Layer opacity (percent)	عتامة الطبقة (نسبة مئوية)
+	Layer that gets the keys	الطبقة التي تستقبل المفاتيح
+	Layer volume	مستوى صوت الطبقة
+	Layer {layer}	الطبقة {layer}
+	Layers and frames	الطبقات والإطارات
+	Leaderboard banner	بانر Leaderboard
+	Left 9-slice guide	دليل التقطيع التساعي الأيسر
+	Left channel	القناة اليسرى
+	Left channel volume	مستوى صوت القناة اليسرى
+	Left margin	الهامش الأيسر
+	Left out {files}: {why}	استُبعد {files}: {why}
+	Legal compliance	الامتثال القانوني
+	Length (seconds, 0 for all)	المدة (بالثواني، 0 للكل)
+	Length of each dash	طول كل شرطة
+	Length of each gap	طول كل فجوة
+	Let it move down the list again	السماح له بالنزول في القائمة مجدداً
+	Letter spacing	تباعد الأحرف
+	Letters	الحروف
+	Library	المكتبة
+	Library (top level)	المكتبة (المستوى الأعلى)
+	Library Panel	لوحة المكتبة
+	Library folder	مجلد المكتبة
+	Library name	اسم المكتبة
+	Library options	خيارات المكتبة
+	Library…	المكتبة…
+	Licenses & Notices	التراخيص والإشعارات
+	Limits	الحدود
+	Limits X	حدود X
+	Limits Y	حدود Y
+	Line type	نوع الخط
+	Linear RGB	Linear RGB
+	Linear gradient	تدرج خطي
+	Linear gradient, {n} colours	تدرج خطي، {n} ألوان
+	Lines	الخطوط
+	Lines written	الأسطر المكتوبة
+	Linkage class	صنف الربط
+	Linux / BSD	Linux / BSD
+	Lip Sync…	مزامنة الشفاه…
+	Lip sync	مزامنة الشفاه
+	Lip-sync mouth chart	مخطط أفواه مزامنة الشفاه
+	Load Default Swatches	تحميل عينات الألوان الافتراضية
+	Lock all layers	قفل كل الطبقات
+	Lock fill	قفل التعبئة
+	Lock guides	قفل الأدلة
+	Lock scale	قفل التحجيم
+	Lock {name}	قفل {name}
+	Logs	السجلات
+	Look in	البحث في
+	Loop	تكرار
+	Loop Playback	تكرار التشغيل
+	Loop forever	تكرار دائم
+	Loop playback	تكرار التشغيل
+	Looping	التكرار
+	Looping of the selected instance	تكرار النسخة المحددة
+	Lottie	Lottie
+	Lottie animation	رسوم Lottie المتحركة
+	Lowercase (a–z)	أحرف صغيرة (a–z)
+	Luminance	اللمعان
+	Magic Wand	العصا السحرية
+	Main timeline frame	إطار الخط الزمني الرئيسي
+	Make Corner	جعلها زاوية
+	Make Smooth	جعلها ناعمة
+	Manage Saved Commands	إدارة الأوامر المحفوظة
+	Manage Workspaces	إدارة مساحات العمل
+	Manage Workspaces…	إدارة مساحات العمل…
+	Many corners	زوايا كثيرة
+	Markers	العلامات
+	Mask	قناع
+	Mask layer	طبقة القناع
+	Mask type	نوع القناع
+	Masked	مقنّع
+	Match Brush tip	مطابقة رأس الفرشاة
+	Match case	مطابقة حالة الأحرف
+	Max characters	أقصى عدد للأحرف
+	Mesh	شبكة
+	Mesh resolution	دقة الشبكة
+	Message	رسالة
+	Metal	Metal
+	Middle-drag	سحب بالزر الأوسط
+	Minimum area	أصغر مساحة
+	Missing	مفقود
+	Miter	مدبب
+	Miter limit	حد التدبيب
+	Mixer	الخلاط
+	Mode	الوضع
+	Mono	أحادي
+	More…	المزيد…
+	Morphs one shape into another	يحوّل شكلاً إلى آخر
+	Motion	الحركة
+	Motion Editor	محرر الحركة
+	Motion Editor Panel	لوحة محرر الحركة
+	Motion path start X	بداية مسار الحركة X
+	Motion path start Y	بداية مسار الحركة Y
+	Motion tween	تحريك بيني للحركة
+	Motion tween curve	منحنى التحريك البيني للحركة
+	Mouse	الفأرة
+	Move 9-Slice Guide	تحريك دليل التقطيع التساعي
+	Move Armature	تحريك الهيكل
+	Move Camera	تحريك الكاميرا
+	Move Down	تحريك لأسفل
+	Move Envelope Point	تحريك نقطة المغلّف
+	Move Guide	تحريك الدليل
+	Move Handle	تحريك المقبض
+	Move In Point	تحريك نقطة الدخول
+	Move Motion Path	تحريك مسار الحركة
+	Move Out Point	تحريك نقطة الخروج
+	Move Point	تحريك النقطة
+	Move Points	تحريك النقاط
+	Move Shape Hint	تحريك تلميح الشكل
+	Move Transformation Point	تحريك نقطة التحويل
+	Move Up	تحريك لأعلى
+	Move Warp Pin	تحريك دبوس الالتواء
+	Move colour stop	تحريك محطة اللون
+	Move down	تحريك لأسفل
+	Move layer down	تحريك الطبقة لأسفل
+	Move layer up	تحريك الطبقة لأعلى
+	Move property keyframes	تحريك الإطارات المفتاحية للخاصية
+	Move to	نقل إلى
+	Move up	تحريك لأعلى
+	Move “{name}” down	تحريك “{name}” لأسفل
+	Move “{name}” up	تحريك “{name}” لأعلى
+	Movie Explorer	مستكشف الفيلم
+	Movie clip	مقطع فيلم
+	Movie clip (unnamed)	مقطع فيلم (بلا اسم)
+	Movie clip “{name}”	مقطع الفيلم “{name}”
+	Movie clip: {name}	مقطع فيلم: {name}
+	Multiline	متعدد الأسطر
+	Multiline no wrap	متعدد الأسطر بلا التفاف
+	Multiple passes	تمريرات متعددة
+	Must be close	يجب أن تكون قريبة
+	Mute	كتم
+	Mute Sounds	كتم الأصوات
+	Mute layer	كتم الطبقة
+	Mute sounds	كتم الأصوات
+	Mute {name}	كتم {name}
+	My Templates	قوالبي
+	My templates	قوالبي
+	NOTICE	إشعار
+	Name for the brush	اسم الفرشاة
+	Nearer	أقرب
+	Never saved	لم يُحفظ قط
+	New Folder	مجلد جديد
+	New Symbol	رمز جديد
+	New Symbol…	رمز جديد…
+	New document	مستند جديد
+	New from template {name}	جديد من القالب {name}
+	New guide direction	اتجاه الدليل الجديد
+	New guide position	موضع الدليل الجديد
+	New layer	طبقة جديدة
+	New name for “{name}”	اسم جديد لـ “{name}”
+	New preset name	اسم الإعداد المسبق الجديد
+	New {name}, {size}	{name} جديد، {size}
+	Next Document	المستند التالي
+	Next Panel	اللوحة التالية
+	Next frame	الإطار التالي
+	No Ease	بلا تسهيل
+	No Parent	بلا أصل
+	No autosaved work to recover	لا يوجد عمل محفوظ تلقائياً للاسترداد
+	No colour	بلا لون
+	No ease: a steady speed	بلا تسهيل: سرعة ثابتة
+	No fill	بلا تعبئة
+	No fonts found on this computer	لم يُعثر على خطوط في هذا الكمبيوتر
+	No matching commands	لا توجد أوامر مطابقة
+	No panel to move to yet	لا توجد لوحة للانتقال إليها بعد
+	No plug-ins installed yet	لا توجد إضافات مثبتة بعد
+	No sound: {error}	لا صوت: {error}
+	No text uses a font yet	لا يستخدم أي نص خطاً بعد
+	Normal	عادي
+	Not Now	ليس الآن
+	Not made yet	لم يُنشأ بعد
+	Not saved yet	لم يُحفظ بعد
+	Nothing found	لم يُعثر على شيء
+	Nothing matches the search.	لا يوجد ما يطابق البحث.
+	Nudge selection 1 px	إزاحة التحديد 1 px
+	Nudge selection 10 px	إزاحة التحديد 10 px
+	Number of points	عدد النقاط
+	Number of sides	عدد الأضلاع
+	Number of steps	عدد الخطوات
+	Numerals (0–9)	الأرقام (0–9)
+	Object drawing	رسم الكائنات
+	Object that gets the keys	الكائن الذي يستقبل المفاتيح
+	Off: transparent	إيقاف: شفاف
+	Offset along the path	الإزاحة على امتداد المسار
+	Offset of the value	إزاحة القيمة
+	On change	عند التغيير
+	On click	عند النقر
+	On pointer out	عند خروج المؤشر
+	On pointer over	عند مرور المؤشر
+	On press	عند الضغط
+	On release	عند التحرير
+	On {event}: {actions}	عند {event}: {actions}
+	One PNG per frame, in a folder.	صورة PNG لكل إطار، في مجلد.
+	One frame as a PNG image.	إطار واحد كصورة PNG.
+	One frame as an SVG drawing.	إطار واحد كرسم SVG.
+	One play: {length} of {total}	تشغيلة واحدة: {length} من {total}
+	One radius for all corners	نصف قطر واحد لكل الزوايا
+	Onion All	بصلة للكل
+	Onion Skin	قشرة البصلة
+	Onion Skin On / Off	قشرة البصلة تشغيل / إيقاف
+	Onion Skin Options	خيارات قشرة البصلة
+	Onion end marker	علامة نهاية البصلة
+	Onion skin	قشرة البصلة
+	Onion skin on every layer again	قشرة البصلة على كل طبقة مجدداً
+	Onion skin options	خيارات قشرة البصلة
+	Onion skin this layer	قشرة البصلة لهذه الطبقة
+	Onion skin {name}	قشرة البصلة لـ {name}
+	Onion start marker	علامة بداية البصلة
+	Onion {n}	البصلة {n}
+	Open Themes Folder	فتح مجلد السمات
+	Open document	فتح مستند
+	Open documents	المستندات المفتوحة
+	Open folder	فتح مجلد
+	Open it as unsaved work	فتحه كعمل غير محفوظ
+	Open {label}	فتح {label}
+	Open {name}	فتح {name}
+	Open {name}, pinned	فتح {name}، مثبّت
+	OpenGL	OpenGL
+	Opened	تم الفتح
+	Opened document	المستند المفتوح
+	Opened in your system's file viewer	فُتح في عارض ملفات النظام
+	Opened the plug-ins folder	فُتح مجلد الإضافات
+	Opened the themes folder: {path}	فُتح مجلد السمات: {path}
+	Optimize Curves	تحسين المنحنيات
+	Or after	أو بعد
+	Orient to path	توجيه نحو المسار
+	Other	أخرى
+	Out	خارج
+	Out point	نقطة الخروج
+	Out point: the sound ends {time} in	نقطة الخروج: ينتهي الصوت عند {time}
+	Outline colour	لون المخطط
+	Outline {name}	مخطط {name}
+	Outlines	المخططات
+	Output Panel	لوحة المخرجات
+	Outside the artwork's edge	خارج حافة العمل الفني
+	Oval Primitive	شكل بيضاوي أولي
+	Oval options	خيارات الشكل البيضاوي
+	Overflow	فائض
+	PNG image	صورة PNG
+	PNG sequence	تسلسل PNG
+	PNG sprite sheet	ورقة سبرايت PNG
+	Padding	الحشوة
+	Page title	عنوان الصفحة
+	Paint Brush	فرشاة الرسم
+	Paint Bucket	دلو الطلاء
+	Paint Weights	رسم الأوزان
+	Paint mode	وضع الرسم
+	Pan with any tool	تحريك العرض بأي أداة
+	Parent	الأصل
+	Parent layer	الطبقة الأصل
+	Parent of {name}: none	أصل {name}: لا شيء
+	Parent of {name}: {parent}	أصل {name}: {parent}
+	Parenting View	عرض الارتباط
+	Parenting view	عرض الارتباط
+	Paste Ease	لصق التسهيل
+	Paste Filters	لصق التصفيات
+	Pasted image	صورة ملصوقة
+	Path start	بداية المسار
+	Pause	إيقاف مؤقت
+	Pen	القلم
+	Pencil	قلم الرصاص
+	Performance & budgets	الأداء والميزانيات
+	Pick any colour in Layer Properties	اختر أي لون في خصائص الطبقة
+	Pick for Save As Command	اختيار لحفظ كأمر
+	Picked the bitmap fill.	تم اختيار التعبئة النقطية.
+	Picked the fill {color}.	تم اختيار التعبئة {color}.
+	Picked the linear gradient.	تم اختيار التدرج الخطي.
+	Picked the radial gradient.	تم اختيار التدرج الشعاعي.
+	Picked {colour} from the stage.	تم اختيار {colour} من المسرح.
+	Picture size	حجم الصورة
+	Pictures	الصور
+	Pin	دبوس
+	Pin Here	تثبيت هنا
+	Pin removed. {undo} to undo.	أُزيل الدبوس. {undo} للتراجع.
+	Pin the motion path at this frame	تثبيت مسار الحركة عند هذا الإطار
+	Pin this symbol	تثبيت هذا الرمز
+	Pin to Frame {frame}	تثبيت عند الإطار {frame}
+	Pinned	مثبّت
+	Pinned files stay	الملفات المثبّتة تبقى
+	Pinned to Frame {frame}	مثبّت عند الإطار {frame}
+	Pins	الدبابيس
+	Pivot	نقطة المحور
+	Pixels	بكسل
+	Place on Stage	وضع على المسرح
+	Place on Timeline	وضع على الخط الزمني
+	Place on stage	وضع على المسرح
+	Place on timeline	وضع على الخط الزمني
+	Place on {layer}	وضع على {layer}
+	Play	تشغيل
+	Play / Stop	تشغيل / إيقاف
+	Play once	تشغيل مرة واحدة
+	Play the sound	تشغيل الصوت
+	Play the sound with this envelope	تشغيل الصوت بهذا المغلّف
+	Playback	التشغيل
+	Playback volume	مستوى صوت التشغيل
+	Playback volume: {pct} %	مستوى صوت التشغيل: {pct} %
+	Playhead	رأس التشغيل
+	Playhead (frame ruler)	رأس التشغيل (مسطرة الإطارات)
+	Playing without sound: {e}	التشغيل بلا صوت: {e}
+	Plays	مرات التشغيل
+	Plays the sound on its own	يشغّل الصوت منفرداً
+	Plug-in	إضافة
+	Plug-in eases	تسهيلات الإضافات
+	Plug-in · .{ext}	إضافة · .{ext}
+	Plug-in · {by}	إضافة · {by}
+	Plug-ins	الإضافات
+	Plug-ins: {error}	الإضافات: {error}
+	Point size	حجم النقطة
+	Point time	زمن النقطة
+	Point value	قيمة النقطة
+	Point {index} of {count}	النقطة {index} من {count}
+	Points	النقاط
+	PolyStar	نجمة متعددة
+	Pose Armature	وضعية الهيكل
+	Pose Bone	وضعية العظمة
+	Position X	الموضع X
+	Position Y	الموضع Y
+	Preset	إعداد مسبق
+	Press keys…	اضغط المفاتيح…
+	Pressure	الضغط
+	Pressure as the pen measures it	الضغط كما يقيسه القلم
+	Pressure curve	منحنى الضغط
+	Preview Through Camera	معاينة عبر الكاميرا
+	Preview is off	المعاينة متوقفة
+	Preview on the stage	المعاينة على المسرح
+	Preview through camera	معاينة عبر الكاميرا
+	Previous Document	المستند السابق
+	Previous Panel	اللوحة السابقة
+	Previous frame	الإطار السابق
+	Primitive Options	خيارات الشكل الأولي
+	Project Files	ملفات المشروع
+	Project Files & Docs	ملفات المشروع ووثائقه
+	Project Files & Docs…	ملفات المشروع ووثائقه…
+	Project folder	مجلد المشروع
+	Properties Panel	لوحة الخصائص
+	Properties…	الخصائص…
+	Property	خاصية
+	Property ease	تسهيل الخاصية
+	Property keyframe	إطار مفتاحي للخاصية
+	Property the sound drives	الخاصية التي يقودها الصوت
+	Publish	نشر
+	Publish Settings	إعدادات النشر
+	Publish Settings…	إعدادات النشر…
+	Publish report	تقرير النشر
+	Publish {format}	نشر {format}
+	Published	تم النشر
+	Publishing	النشر
+	Publishing is already running	النشر قيد التشغيل بالفعل
+	Publishing is running	النشر قيد التشغيل
+	Punctuation and space	علامات الترقيم والمسافة
+	Put on {layer} at frame {frame}	وضع على {layer} عند الإطار {frame}
+	Quit	خروج
+	Quit Shoot Motion	الخروج من Shoot Motion
+	Radial	شعاعي
+	Radial gradient	تدرج شعاعي
+	Radial gradient, {n} colours	تدرج شعاعي، {n} ألوان
+	Read times in frames	قراءة الأزمنة بالإطارات
+	Read times in seconds	قراءة الأزمنة بالثواني
+	Reading the sound…	جارٍ قراءة الصوت…
+	Reading the video with ffmpeg…	جارٍ قراءة الفيديو بواسطة ffmpeg…
+	Rebind All	إعادة ربط الكل
+	Rebind all points	إعادة ربط كل النقاط
+	Recover unsaved work	استرداد العمل غير المحفوظ
+	Rectangle Primitive	مستطيل أولي
+	Rectangle banner	بانر مستطيل
+	Rectangle options	خيارات المستطيل
+	Red multiplier	مضاعف الأحمر
+	Red offset	إزاحة الأحمر
+	Redid {action}	أُعيد {action}
+	Reference layer for tracing	طبقة مرجعية للتتبع
+	Reference video	فيديو مرجعي
+	Reflect	انعكاس
+	Regular expression	تعبير نمطي
+	Release	تحرير
+	Releases	الإصدارات
+	Relink…	إعادة ربط…
+	Remote control is off: {reason}	التحكم عن بُعد متوقف: {reason}
+	Remote control on (port {port})	التحكم عن بُعد يعمل (المنفذ {port})
+	Remove All	إزالة الكل
+	Remove Bone	إزالة العظمة
+	Remove Camera	إزالة الكاميرا
+	Remove Effects	إزالة التأثيرات
+	Remove Filter	إزالة التصفية
+	Remove Hint {letter}	إزالة التلميح {letter}
+	Remove Pin	إزالة الدبوس
+	Remove Tween	إزالة التحريك البيني
+	Remove Video	إزالة الفيديو
+	Remove Warp	إزالة الالتواء
+	Remove bone	إزالة العظمة
+	Remove camera	إزالة الكاميرا
+	Remove colour stop	إزالة محطة اللون
+	Remove event	إزالة الحدث
+	Remove script	إزالة السكربت
+	Remove the depth key on this frame	إزالة مفتاح العمق في هذا الإطار
+	Remove the {property} binding	إزالة ربط {property}
+	Remove this action	إزالة هذا الإجراء
+	Remove this colour stop	إزالة محطة اللون هذه
+	Remove tween	إزالة التحريك البيني
+	Remove warp	إزالة الالتواء
+	Remove warp pin	إزالة دبوس الالتواء
+	Remove {filter}	إزالة {filter}
+	Remove {filter} colour stop	إزالة محطة لون {filter}
+	Removed frame — {undo} to undo	أُزيل الإطار — {undo} للتراجع
+	Removed the plug-in	أُزيلت الإضافة
+	Removed the script — {undo} to undo	أُزيل السكربت — {undo} للتراجع
+	Removed {name}	أُزيل {name}
+	Remove…	إزالة…
+	Rename Preset	إعادة تسمية الإعداد المسبق
+	Rename layer	إعادة تسمية الطبقة
+	Rename scene	إعادة تسمية المشهد
+	Rename “{name}”	إعادة تسمية “{name}”
+	Rename…	إعادة تسمية…
+	Renderer	المصيّر
+	Rendering	التصيير
+	Repeat	تكرار
+	Repeat or loop	تكرار أو حلقة
+	Replace All	استبدال الكل
+	Replace with	استبدال بـ
+	Replacement text	نص الاستبدال
+	Requirements & technology	المتطلبات والتقنية
+	Reset	إعادة تعيين
+	Reset all	إعادة تعيين الكل
+	Reset all…	إعادة تعيين الكل…
+	Reset camera	إعادة تعيين الكاميرا
+	Reset transformation point	إعادة تعيين نقطة التحويل
+	Reset {action}	إعادة تعيين {action}
+	Reset “{name}”	إعادة تعيين “{name}”
+	Resize	تغيير الحجم
+	Resize the dock above the stage	تغيير حجم الحاضنة فوق المسرح
+	Resize the dock below the stage	تغيير حجم الحاضنة تحت المسرح
+	Resize the left dock	تغيير حجم الحاضنة اليسرى
+	Resize the right-hand panels	تغيير حجم اللوحات اليمنى
+	Resize {first} and {second}	تغيير حجم {first} و{second}
+	Rest	راحة
+	Restore {name}	استعادة {name}
+	Result {n} of {total}	النتيجة {n} من {total}
+	Right 9-slice guide	دليل التقطيع التساعي الأيمن
+	Right channel	القناة اليمنى
+	Right channel volume	مستوى صوت القناة اليمنى
+	Right margin	الهامش الأيمن
+	Right-click	نقر بزر الفأرة الأيمن
+	Roadmap	خارطة الطريق
+	Rotate Camera	تدوير الكاميرا
+	Rough	خشن
+	Rough edge	حافة خشنة
+	Round	مستدير
+	Rounded lips: oh, oo and w	شفاه مستديرة: oh وoo وw
+	Roundness	الاستدارة
+	Row number	رقم الصف
+	Run	تشغيل
+	Run a saved command (a .json file)	تشغيل أمر محفوظ (ملف .json)
+	Run “{name}”	تشغيل “{name}”
+	Run…	تشغيل…
+	Rust crates: licence inventory	حزم Rust: جرد التراخيص
+	SVG image	صورة SVG
+	Safety	الأمان
+	Same for all	نفسه للكل
+	Sample animation	رسوم متحركة نموذجية
+	Sample rate	معدل العينة
+	Saturation	التشبع
+	Save All	حفظ الكل
+	Save As Command	حفظ كأمر
+	Save As Command…	حفظ كأمر…
+	Save Brush	حفظ الفرشاة
+	Save Preset	حفظ الإعداد المسبق
+	Save Template	حفظ القالب
+	Save Workspace	حفظ مساحة العمل
+	Save Workspace…	حفظ مساحة العمل…
+	Save as	حفظ باسم
+	Save as Preset…	حفظ كإعداد مسبق…
+	Save as Template	حفظ كقالب
+	Save brush as preset	حفظ الفرشاة كإعداد مسبق
+	Save document as	حفظ المستند باسم
+	Save it in this category	حفظه في هذه الفئة
+	Saved command	أمر محفوظ
+	Saved command name	اسم الأمر المحفوظ
+	Saved commands	الأوامر المحفوظة
+	Saved ease name	اسم التسهيل المحفوظ
+	Saved ease “{name}”	التسهيل المحفوظ “{name}”
+	Saved eases	التسهيلات المحفوظة
+	Saved the preset “{name}”	حُفظ الإعداد المسبق “{name}”
+	Saved {path}	حُفظ {path}
+	Saved {path} to your downloads	حُفظ {path} في التنزيلات
+	Saved:	تم الحفظ:
+	Save…	حفظ…
+	Scale X	التحجيم X
+	Scale Y	التحجيم Y
+	Scale height	تحجيم الارتفاع
+	Scale of the value	مقياس القيمة
+	Scale to the browser window	تحجيم إلى نافذة المتصفح
+	Scale width	تحجيم العرض
+	Scaling	التحجيم
+	Scanning installed fonts…	جارٍ فحص الخطوط المثبتة…
+	Scatter	تبعثر
+	Scene	مشهد
+	Screenshots	لقطات الشاشة
+	Script	سكربت
+	Script language	لغة السكربت
+	Scroll the timeline	تمرير الخط الزمني
+	Search for	البحث عن
+	Search the Library	البحث في المكتبة
+	Search the Movie Explorer	البحث في مستكشف الفيلم
+	Search the User Guide	البحث في دليل المستخدم
+	Seconds	ثوانٍ
+	Seconds into the video to begin at	الثواني داخل الفيديو للبدء منها
+	Select All Frames	تحديد كل الإطارات
+	Select Unused Items	تحديد العناصر غير المستخدمة
+	Select an item to preview it	اختر عنصراً لمعاينته
+	Select some artwork first	حدد بعض الأعمال الفنية أولاً
+	Selectable	قابل للتحديد
+	Selected {name}	تم تحديد {name}
+	Selection edges hidden	حواف التحديد مخفية
+	Selection edges shown	حواف التحديد ظاهرة
+	Set Point Weight	تعيين وزن النقطة
+	Settings…	الإعدادات…
+	Shadow	ظل
+	Shadow offset	إزاحة الظل
+	Shadow options	خيارات الظل
+	Shape	شكل
+	Shape tween	تحريك بيني للشكل
+	Short	قصير
+	Shortcut for “{name}”	اختصار “{name}”
+	Shortcut…	اختصار…
+	Show Folder	إظهار المجلد
+	Show Panels	إظهار اللوحات
+	Show all again	إظهار الكل مجدداً
+	Show all layers	إظهار كل الطبقات
+	Show all layers as artwork	إظهار كل الطبقات كعمل فني
+	Show all layers as outlines	إظهار كل الطبقات كمخططات
+	Show border	إظهار الحافة
+	Show grid	إظهار الشبكة
+	Show guides	إظهار الأدلة
+	Show hit areas	إظهار مناطق التفاعل
+	Show in File Explorer	إظهار في File Explorer
+	Show in Folder	إظهار في المجلد
+	Show in the Movie Explorer	إظهار في مستكشف الفيلم
+	Show over objects	إظهار فوق الكائنات
+	Show the built-in preset {name}	إظهار الإعداد المسبق المدمج {name}
+	Show the whole sound	إظهار الصوت كاملاً
+	Show this line in the script	إظهار هذا السطر في السكربت
+	Show {name}	إظهار {name}
+	Shown	ظاهر
+	Shown in your system's file viewer	يظهر في عارض ملفات النظام
+	Shows its Up frame	يعرض إطار Up الخاص به
+	Side	جانب
+	Sides	الأضلاع
+	Silence below	الصمت تحت
+	Silence: the mouth at rest	الصمت: الفم في وضع الراحة
+	Single frame	إطار واحد
+	Single line	سطر واحد
+	Skipped	تم التخطي
+	Slide X	انزلاق X
+	Slide Y	انزلاق Y
+	Small	صغير
+	Smooth	تنعيم
+	Smooth angle above	زاوية التنعيم فوق
+	Smooth angle above, degrees	زاوية التنعيم فوق، بالدرجات
+	Smooth angle below	زاوية التنعيم تحت
+	Smooth angle below, degrees	زاوية التنعيم تحت، بالدرجات
+	Smoothing	التنعيم
+	Smoothing strength	قوة التنعيم
+	Snap accuracy	دقة الالتقاط
+	Snap to Objects	الالتقاط بالكائنات
+	Snap to grid	الالتقاط بالشبكة
+	Snap to guides	الالتقاط بالأدلة
+	Snap to objects	الالتقاط بالكائنات
+	Snapping	الالتقاط
+	Social	اجتماعي
+	Social square	مربع اجتماعي
+	Soften Fill Edges	تنعيم حواف التعبئة
+	Solid	متصل
+	Solid, dashed or dotted	متصل أو متقطع أو منقط
+	Sound	صوت
+	Sound effect	مؤثر صوتي
+	Sound repeat	تكرار الصوت
+	Sound sync	مزامنة الصوت
+	Sound · {seconds} s	صوت · {seconds} s
+	Sound, image or drawing	صوت أو صورة أو رسم
+	Sounds	الأصوات
+	Sounds and bitmaps	الأصوات والصور النقطية
+	Sounds on keyframes, and bitmaps	الأصوات على الإطارات المفتاحية، والصور النقطية
+	Space between the dots	المسافة بين النقاط
+	Spacing	التباعد
+	Spacing ↔	التباعد ↔
+	Spacing ↕	التباعد ↕
+	Speed as pressure	السرعة كضغط
+	Split Audio	تقسيم الصوت
+	Split Motion	تقسيم الحركة
+	Spring	نابض
+	Spring damping	تخميد النابض
+	Spring strength	قوة النابض
+	Springs	النوابض
+	Sprite sheet	ورقة سبرايت
+	Square corners.	زوايا مربعة.
+	Square post	عمود مربع
+	Stack With	تكديس مع
+	Stage	المسرح
+	Stage Rendering	تصيير المسرح
+	Stage colour	لون المسرح
+	Stage colour as background	لون المسرح كخلفية
+	Stage height	ارتفاع المسرح
+	Stage size	حجم المسرح
+	Stage width	عرض المسرح
+	Stage · {tool} tool · frame {frame}	المسرح · أداة {tool} · الإطار {frame}
+	Star point size	حجم رأس النجمة
+	Start Screen	شاشة البداية
+	Start angle	زاوية البداية
+	Start at	البدء عند
+	Start at (seconds)	البدء عند (بالثواني)
+	Starting the graphics card…	جارٍ تشغيل بطاقة الرسومات…
+	Static text	نص ثابت
+	Step	خطوة
+	Step one frame	التقدم إطاراً واحداً
+	Steps	الخطوات
+	Stereo	ستيريو
+	Stop	إيقاف
+	Stop the export; nothing is written	إيقاف التصدير؛ لن يُكتب شيء
+	Stop the preview	إيقاف المعاينة
+	Stop {n}	المحطة {n}
+	Stop {stop} at	المحطة {stop} عند
+	Stopping…	جارٍ الإيقاف…
+	Storyboard	لوحة قصصية
+	Storyboard 16:9	لوحة قصصية 16:9
+	Straight	مستقيم
+	Straighten	تقويم
+	Straighten Path	تقويم المسار
+	Straighten motion path	تقويم مسار الحركة
+	Straighten strength	قوة التقويم
+	Strength	القوة
+	Stroke	حد
+	Stroke cap	طرف الحد
+	Stroke colour	لون الحد
+	Stroke join	وصلة الحد
+	Stroke on/off	الحد تشغيل/إيقاف
+	Stroke style	نمط الحد
+	Stroke width	عرض الحد
+	Stroke width profile	ملف عرض الحد
+	Strokes	الحدود
+	Strokes are one colour	الحدود بلون واحد
+	Subscript	منخفض
+	Subselection	التحديد الجزئي
+	Superscript	مرتفع
+	Superscript and subscript	مرتفع ومنخفض
+	Swap	تبديل
+	Swap Bitmap	تبديل الصورة النقطية
+	Swap Colours	تبديل الألوان
+	Swap Symbol	تبديل الرمز
+	Swap the stroke and fill colours	تبديل لوني الحد والتعبئة
+	Swap…	تبديل…
+	Swatch file	ملف عينات
+	Swatch file or GIMP palette	ملف عينات أو لوحة GIMP
+	Swatch name	اسم عينة اللون
+	Swatch {n}: {name}	عينة اللون {n}: {name}
+	Swatches	عينات الألوان
+	Swatches Panel	لوحة عينات الألوان
+	Swatches set the	عينات الألوان تحدد
+	Symbol	رمز
+	Symbol definitions	تعريفات الرموز
+	Symbol instance	نسخة الرمز
+	Symbol name	اسم الرمز
+	Symbol type	نوع الرمز
+	Symbol: {name}	رمز: {name}
+	Symbols	الرموز
+	Sync	مزامنة
+	System language ({name})	لغة النظام ({name})
+	Take it off the list	إزالته من القائمة
+	Taper	تناقص
+	Taper at the end	تناقص عند النهاية
+	Taper at the start	تناقص عند البداية
+	Target	الهدف
+	Template category	فئة القالب
+	Template deleted	حُذف القالب
+	Template name	اسم القالب
+	Templates	القوالب
+	Test Movie	اختبار الفيلم
+	Test Movie — {name}	اختبار الفيلم — {name}
+	Text alignment	محاذاة النص
+	Text colour	لون النص
+	Text field	حقل نصي
+	Text fields	الحقول النصية
+	Text link	رابط نصي
+	Text on Path	نص على مسار
+	Text on the stage	النص على المسرح
+	Text to find	النص المراد البحث عنه
+	Text type	نوع النص
+	Text width	عرض النص
+	Text: at the caret	النص: عند المؤشر
+	Text: {text}	النص: {text}
+	Texture	ملمس
+	That autosaved copy is gone	النسخة المحفوظة تلقائياً لم تعد موجودة
+	That name is too long	هذا الاسم طويل جداً
+	The Library has none	لا يوجد في المكتبة
+	The Mac's own graphics.	رسومات جهاز Mac نفسه.
+	The characters in this text	الأحرف في هذا النص
+	The column's number times this	رقم العمود مضروباً في هذا
+	The export stopped unexpectedly	توقف التصدير بشكل غير متوقع
+	The file could not be read: {e}	تعذّرت قراءة الملف: {e}
+	The file dialog could not be shown	تعذّر عرض نافذة الملفات
+	The file is not valid JSON: {e}	الملف ليس JSON صالحاً: {e}
+	The file's name	اسم الملف
+	The frame the playhead is on	الإطار الذي يقف عليه رأس التشغيل
+	The frames after these	الإطارات بعد هذه
+	The frames before these	الإطارات قبل هذه
+	The movie's sounds play in the page	تُشغَّل أصوات الفيلم في الصفحة
+	The object doesn't move yet	الكائن لا يتحرك بعد
+	The stage's height, in pixels	ارتفاع المسرح بالبكسل
+	The stage's width, in pixels	عرض المسرح بالبكسل
+	The update failed: {error}	فشل التحديث: {error}
+	The video could not be read.	تعذّرت قراءة الفيديو.
+	The viewer changed the field's text	غيّر المشاهد نص الحقل
+	The whole document	المستند كاملاً
+	The whole selection	التحديد كاملاً
+	This cannot be undone.	لا يمكن التراجع عن هذا.
+	This copy	هذه النسخة
+	This keyframe	هذا الإطار المفتاحي
+	This scene	هذا المشهد
+	This symbol has no frames to show.	هذا الرمز لا يحتوي إطارات للعرض.
+	This table has no rows.	هذا الجدول لا يحتوي صفوفاً.
+	Threshold	الحد الفاصل
+	Tight	محكم
+	Tilt	ميل
+	Time at the playhead	الزمن عند رأس التشغيل
+	Timeline	الخط الزمني
+	Timeline Panel	لوحة الخط الزمني
+	Times it plays	عدد مرات التشغيل
+	Times it plays in a row	عدد مرات التشغيل المتتالية
+	Tint	تلوين
+	Tint amount	مقدار التلوين
+	Tint colour	لون التلوين
+	Tiny	صغير جداً
+	Tip	رأس
+	Title card	بطاقة العنوان
+	To Keyframes…	إلى إطارات مفتاحية…
+	To stage	إلى المسرح
+	Tools Panel	لوحة الأدوات
+	Tools panel menu	قائمة لوحة الأدوات
+	Top 9-slice guide	دليل التقطيع التساعي العلوي
+	Top corners	الزاويتان العلويتان
+	Top-left corner radius	نصف قطر الزاوية العلوية اليسرى
+	Top-right corner radius	نصف قطر الزاوية العلوية اليمنى
+	Trace Bitmap	تتبع الصورة النقطية
+	Trace message	رسالة التتبع
+	Transform	تحويل
+	Transform about	التحويل حول
+	Transformation origin: {mode}.	أصل التحويل: {mode}.
+	Transformation point X	نقطة التحويل X
+	Transformation point Y	نقطة التحويل Y
+	Turn Off	إيقاف
+	Turn On	تشغيل
+	Turn a format on first	فعّل صيغة أولاً
+	Turn {filter} on	تشغيل {filter}
+	Turns a flattened tip (clockwise)	يدير الرأس المسطح (باتجاه عقارب الساعة)
+	Tween	تحريك بيني
+	Tween kind	نوع التحريك البيني
+	Tween on {layer}, frames {a}–{b}	تحريك بيني على {layer}، الإطارات {a}–{b}
+	Tween to the next keyframe	تحريك بيني إلى الإطار المفتاحي التالي
+	Tween to the next keyframe instead	تحريك بيني إلى الإطار المفتاحي التالي بدلاً من ذلك
+	Type a command, tool or setting…	اكتب أمراً أو أداة أو إعداداً…
+	Type text	كتابة نص
+	Typefaces: {fonts}	الخطوط: {fonts}
+	Ubuntu (fallback) + JetBrains Mono	Ubuntu (احتياطي) + JetBrains Mono
+	Undid {action}	تم التراجع عن {action}
+	Unfold Group	فرد المجموعة
+	Unfold this panel group	فرد مجموعة اللوحات هذه
+	Unfold {filter}	فرد {filter}
+	Unlock all layers	فتح قفل كل الطبقات
+	Unmute sounds	إلغاء كتم الأصوات
+	Unmute this layer's sounds	إلغاء كتم أصوات هذه الطبقة
+	Unpick Step	إلغاء اختيار الخطوة
+	Unpick every step	إلغاء اختيار كل الخطوات
+	Unpin	إلغاء التثبيت
+	Unpin from Frame {frame}	إلغاء التثبيت من الإطار {frame}
+	Untitled	بلا عنوان
+	Untitled {n}	بلا عنوان {n}
+	Up: the button as it first shows	Up: الزر كما يظهر أول مرة
+	Update and restart	تحديث وإعادة تشغيل
+	Update ready. Restarting…	التحديث جاهز. جارٍ إعادة التشغيل…
+	Updated the preset “{name}”	تم تحديث الإعداد المسبق “{name}”
+	Updated to {version}.	تم التحديث إلى {version}.
+	Uppercase (A–Z)	أحرف كبيرة (A–Z)
+	Use	استخدام
+	Use This Copy	استخدام هذه النسخة
+	Use count	عدد الاستخدامات
+	Use it for {action}	استخدامه لـ {action}
+	Use the format's usual name: {name}	استخدام الاسم المعتاد للصيغة: {name}
+	User Guide	دليل المستخدم
+	User guide	دليل المستخدم
+	Uses	الاستخدامات
+	Value at the loudest frame	القيمة عند أعلى إطار صوتاً
+	Value in silence	القيمة عند الصمت
+	Variable	متغير
+	Version {version} · {stage}	الإصدار {version} · {stage}
+	Vertical ruler	المسطرة العمودية
+	Vertical spacing	التباعد العمودي
+	Vertical story	ستوري عمودي
+	Very Smooth	ناعم جداً
+	Very Tight	محكم جداً
+	Video	فيديو
+	Video (WebM or MP4)	فيديو (WebM أو MP4)
+	View Table	عرض الجدول
+	View action	عرض الإجراء
+	View layer as outlines	عرض الطبقة كمخططات
+	View only the active layer	عرض الطبقة النشطة فقط
+	Volume	مستوى الصوت
+	Vulkan	Vulkan
+	WAV sound	صوت WAV
+	Waiting	قيد الانتظار
+	Walk cycle	دورة المشي
+	Warp Mesh Resolution	دقة شبكة الالتواء
+	Web page	صفحة ويب
+	WebAssembly plug-in	إضافة WebAssembly
+	Weight	الوزن
+	Weight brush size	حجم فرشاة الوزن
+	Weight brush strength	قوة فرشاة الوزن
+	Weights	الأوزان
+	Went to {row}	تم الانتقال إلى {row}
+	What the Movie Explorer shows	ما يعرضه مستكشف الفيلم
+	What the span's first frame shows	ما يعرضه أول إطار في المدى
+	What to search for	ما المراد البحث عنه
+	Wheel	العجلة
+	Where in the sound each play ends	موضع انتهاء كل تشغيلة في الصوت
+	Where in the sound each play starts	موضع بدء كل تشغيلة في الصوت
+	Where to search	أين تبحث
+	Whole Sound	الصوت كاملاً
+	Whole layer	الطبقة كاملة
+	Whole word	كلمة كاملة
+	Wide	عريض
+	Window graphics	رسومات النافذة
+	Windows	Windows
+	Working…	جارٍ العمل…
+	Workspace	مساحة العمل
+	Workspace “{name}” deleted	حُذفت مساحة العمل “{name}”
+	Workspace “{name}” reset	أُعيد تعيين مساحة العمل “{name}”
+	Workspace “{name}” saved	حُفظت مساحة العمل “{name}”
+	Workspace “{old}” renamed “{new}”	أُعيدت تسمية مساحة العمل “{old}” إلى “{new}”
+	Wrap	التفاف
+	Write	كتابة
+	X offset	إزاحة X
+	X translation	انتقال X
+	Y offset	إزاحة Y
+	Y translation	انتقال Y
+	You have unsaved changes.	لديك تغييرات غير محفوظة.
+	You're up to date.	أنت على أحدث إصدار.
+	Your brushes	فُرشك
+	Your theme, from {file}.	سمتك، من {file}.
+	Yours	الخاصة بك
+	Zoom Camera	تكبير الكاميرا
+	Zoom at the cursor	التكبير عند المؤشر
+	Zoom in / out	تكبير / تصغير
+	Zoom presets	إعدادات التكبير المسبقة
+	Zoom to fit	تكبير للملاءمة
+	actions	الإجراءات
+	autosaved {when}	حُفظ تلقائياً {when}
+	blank keyframe	إطار مفتاحي فارغ
+	broken tween	تحريك بيني معطل
+	built in	مدمج
+	by {author} · {id} · {size} KB	بواسطة {author} · {id} · {size} KB
+	can't be kept: {why}	تعذّر الإبقاء عليه: {why}
+	cancelling	جارٍ الإلغاء
+	changes	تغييرات
+	characters	أحرف
+	classic tween	تحريك بيني كلاسيكي
+	could not open {path}: {e}	تعذّر فتح {path}: {e}
+	could not show {path}: {e}	تعذّر عرض {path}: {e}
+	could not start sound ({error})	تعذّر تشغيل الصوت ({error})
+	dots are round	النقاط مستديرة
+	early alpha	ألفا مبكر
+	fixed	ثابت
+	for	لـ
+	frame {number}	الإطار {number}
+	help for what you are pointing at	مساعدة حول ما تشير إليه
+	https://…	https://…
+	in	في
+	in use	قيد الاستخدام
+	instance name	اسم النسخة
+	it is larger than {size} MB	حجمه أكبر من {size} MB
+	keyed	مفتاحي
+	keyframe	إطار مفتاحي
+	keys stay (Shift)	المفاتيح تبقى (Shift)
+	keys stretch	المفاتيح تتمدد
+	label “{label}”	التسمية “{label}”
+	macOS	macOS
+	memory only	الذاكرة فقط
+	missing bitmap	صورة نقطية مفقودة
+	mixed	مختلط
+	motion tween	تحريك بيني للحركة
+	moving between fields	التنقل بين الحقول
+	no frame	بلا إطار
+	no limit	بلا حد
+	no name	بلا اسم
+	no settings folder on this system	لا يوجد مجلد إعدادات في هذا النظام
+	no sound	بلا صوت
+	no sound output device	لا يوجد جهاز إخراج صوت
+	no value	بلا قيمة
+	none	لا شيء
+	not saved yet (File › Save)	لم يُحفظ بعد (ملف › حفظ)
+	not selected	غير محدد
+	not used	غير مستخدم
+	nothing (not a key)	لا شيء (ليس مفتاحاً)
+	nothing to erase there	لا شيء لمحوه هناك
+	of {frames}	من {frames}
+	other	أخرى
+	panning with any tool	تحريك العرض بأي أداة
+	paused	متوقف مؤقتاً
+	play / stop	تشغيل / إيقاف
+	played once	عُرض مرة واحدة
+	playing	قيد التشغيل
+	quitting	جارٍ الخروج
+	selected	محدد
+	shape tween	تحريك بيني للشكل
+	sound	صوت
+	stopped	متوقف
+	the browser could not read it	تعذّر على المتصفح قراءته
+	the browser didn't open {url}	لم يفتح المتصفح {url}
+	the command palette	لوحة الأوامر
+	the shortcut editor	محرر الاختصارات
+	the sound device stopped working	توقف جهاز الصوت عن العمل
+	these files	هذه الملفات
+	this action	هذا الإجراء
+	this page has no window	هذه الصفحة بلا نافذة
+	to	إلى
+	to the end	إلى النهاية
+	undo {steps} · {size} MB	تراجع {steps} · {size} MB
+	web browser	متصفح الويب
+	with sound	مع الصوت
+	written to Output	كُتب في المخرجات
+	{action} shortcut {key}	اختصار {action} {key}
+	{action}: back to the default	{action}: العودة إلى الافتراضي
+	{action}: key removed	{action}: أُزيل المفتاح
+	{action}: {key}	{action}: {key}
+	{axis} guide {n} position	موضع دليل {axis} {n}
+	{bits}-bit	{bits} بت
+	{column} (missing)	{column} (مفقود)
+	{description} (plug-in · .{ext})	{description} (إضافة · .{ext})
+	{description} · {fps} fps	{description} · {fps} fps
+	{detail} · locked	{detail} · مقفل
+	{done}. Left out {file}: {why}	{done}. استُبعد {file}: {why}
+	{enter} converts · {esc} cancels	{enter} للتحويل · {esc} للإلغاء
+	{family} {direction}	{family} {direction}
+	{file} is not used. {why}	{file} غير مستخدم. {why}
+	{file} isn't a saved command: {why}	{file} ليس أمراً محفوظاً: {why}
+	{filter} (off)	{filter} (متوقف)
+	{filter} angle	زاوية {filter}
+	{filter} blur X	تمويه {filter} X
+	{filter} blur Y	تمويه {filter} Y
+	{filter} colour	لون {filter}
+	{filter} distance	مسافة {filter}
+	{filter} highlight colour	لون إبراز {filter}
+	{filter} knockout	إقصاء {filter}
+	{filter} quality {quality}	جودة {filter} {quality}
+	{filter} shadow colour	لون ظل {filter}
+	{filter} stop colour	لون محطة {filter}
+	{filter} stop position	موضع محطة {filter}
+	{filter} strength	قوة {filter}
+	{filter} type {kind}	نوع {filter} {kind}
+	{filter}: {colour}	{filter}: {colour}
+	{filter}: {colour} · {channel}	{filter}: {colour} · {channel}
+	{filter}: {property}	{filter}: {property}
+	{first}–{last} of {total}	{first}–{last} من {total}
+	{format} output name	اسم مخرجات {format}
+	{fps} fps	{fps} fps
+	{frames}: {what}	{frames}: {what}
+	{frame}: the instance's first frame	{frame}: أول إطار في النسخة
+	{frame}: {label}	{frame}: {label}
+	{from} s to {to} s	من {from} s إلى {to} s
+	{from} to {to}	من {from} إلى {to}
+	{hex}, a document swatch	{hex}، عينة لون في المستند
+	{instance} ({bitmap})	{instance} ({bitmap})
+	{instance} ({symbol})	{instance} ({symbol})
+	{key} could not be moved.	تعذّر نقل {key}.
+	{key} is already used by {action}.	{key} مستخدم بالفعل في {action}.
+	{kind} · {frames}	{kind} · {frames}
+	{kind}: {row}	{kind}: {row}
+	{kind}: {row}, closed	{kind}: {row}، مغلق
+	{kind}: {row}, open	{kind}: {row}، مفتوح
+	{kind}: {symbol}	{kind}: {symbol}
+	{name} (button)	{name} (زر)
+	{name} (graphic)	{name} (رسم)
+	{name} (imported)	{name} (مستورد)
+	{name} (keyframe)	{name} (إطار مفتاحي)
+	{name} (layer)	{name} (طبقة)
+	{name} (main timeline)	{name} (الخط الزمني الرئيسي)
+	{name} (missing)	{name} (مفقود)
+	{name} (movie clip)	{name} (مقطع فيلم)
+	{name} (refused)	{name} (مرفوض)
+	{name} (scene {number} of {count})	{name} (المشهد {number} من {count})
+	{name} ({hex}), a document swatch	{name} ({hex})، عينة لون في المستند
+	{name} ({kind})	{name} ({kind})
+	{name} ({number} of {count})	{name} ({number} من {count})
+	{name} brush	فرشاة {name}
+	{name} folder row	صف المجلد {name}
+	{name} · armature layer	{name} · طبقة هيكل
+	{name} · camera layer	{name} · طبقة كاميرا
+	{name} · folder	{name} · مجلد
+	{name} · guide layer	{name} · طبقة دليل
+	{name} · layer	{name} · طبقة
+	{name} · mask layer	{name} · طبقة قناع
+	{name} · masked layer	{name} · طبقة مقنّعة
+	{name} · {what}	{name} · {what}
+	{name} — {undo} to undo	{name} — {undo} للتراجع
+	{name}, imported	{name}، مستورد
+	{name}, imported, unsaved changes	{name}، مستورد، تغييرات غير محفوظة
+	{name}, missing	{name}، مفقود
+	{name}, unsaved changes	{name}، تغييرات غير محفوظة
+	{name}: {detail}	{name}: {detail}
+	{name}: {message} — {undo} to undo	{name}: {message} — {undo} للتراجع
+	{os} · settings stored in {place}	{os} · الإعدادات مخزنة في {place}
+	{panel} (floating)	{panel} (عائمة)
+	{panel} panel menu	قائمة لوحة {panel}
+	{panel} · {next} for the next panel	{panel} · {next} للوحة التالية
+	{path} is no longer there	{path} لم يعد موجوداً
+	{path} · button	{path} · زر
+	{path} · movie clip	{path} · مقطع فيلم
+	{place} › {layer}	{place} › {layer}
+	{place} › {layer}, frame {frame}	{place} › {layer}، الإطار {frame}
+	{plugin}: {reason}	{plugin}: {reason}
+	{property} ease	تسهيل {property}
+	{property} · keyed	{property} · مفتاحي
+	{row} · has selected artwork	{row} · يحتوي عملاً فنياً محدداً
+	{row} · {percent} % opacity	{row} · عتامة {percent} %
+	{shown} of {total}	{shown} من {total}
+	{sound} on {layer}, frame {frame}	{sound} على {layer}، الإطار {frame}
+	{tool} tool	أداة {tool}
+	{undo} to undo.	{undo} للتراجع.
+	{version} is available.	{version} متاح.
+	{what}, {field}, {place}	{what}، {field}، {place}
+	“{name}” is already open.	“{name}” مفتوح بالفعل.

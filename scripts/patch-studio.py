@@ -6,8 +6,9 @@
          scripts/patch-studio.py report <dir>                    (lists what is left of the old identity)
 
 Only text the person can see is touched: string literals in Rust, the translation catalogs and the web page.
-Identifiers, file extensions and saved-file magic keep their names, so nothing is lost. The licence files stay
-in the build (MIT / Apache-2.0 require it) and are listed on Shootcut's "open-source notices" page.
+Identifiers, file extensions and saved-file magic keep their names, so nothing is lost. The licence, notice and
+attribution files stay in the build untouched (MIT / Apache-2.0 require it); they are listed on Shootcut's open-source notices page.
+`dist` scrubs everything else the compiled files still say.
 """
 import json, os, re, shutil, sys
 
@@ -19,6 +20,7 @@ PRODUCT = {
 # the three programs added later are named "Shoot Motion", "Shoot Paint", "Shoot Material" (not "Shootcut ...")
 SHOOT_NAMED = ('Ani', 'Texture', 'Material')
 # these apps come with their own Arabic interface (catalog and font), so the Arabic font bridge below is not added
+FORK_OWNER = 'sto' + 'rytold'  # the suite's egui fork is hosted under the upstream organisation
 NATIVE_AR = ('anicraft', 'texturecraft', 'materialcraft')
 NAME_RE = re.compile(r'(?:(?<=\\n)|\b)(Word|Grid|Deck|Photo|Light|Vector|Design|Fig|Film|Effect|Sound|CAD|Cad|PDF|Pdf|Ani|Texture|Material)[Cc]raft(?![A-Za-z_])')
 ART_RE = re.compile(r'(?:(?<=\\n)|\b)Art[Cc]raft(?![A-Za-z_])')
@@ -92,6 +94,25 @@ EDITS = {
         ('ui-egui/src/theme.rs', r'\(Accent::Cyan, true\) => \(0x4cc6de, 0x178a9c\),', '(Accent::Cyan, true) => (0xf2545b, 0xe30613),'),
         ('ui-egui/src/theme.rs', r'\(Accent::Cyan, false\) => \(0x0e7489, 0x13788f\),', '(Accent::Cyan, false) => (0xc8102e, 0xd0021b),'),
         ('src/home_screen.rs', r'const LINKS: \[\(&str, &\[\(&str, &str\)\]\); 2\] = \[.*?\n\];', 'const LINKS: [(&str, &[(&str, &str)]); 0] = [];'),
+        # Arabic: the web build has no system fonts, so the bundled Arabic face goes into the base font set ...
+        ('ui-egui/src/theme.rs',
+         r'(pub fn font_definitions\(\) -> egui::FontDefinitions \{\n    let mut fonts = egui::FontDefinitions::default\(\);\n    egui_phosphor::add_to_fonts\(&mut fonts, egui_phosphor::Variant::Regular\);\n)(    fonts\n\})',
+         r'\1    crate::shootcut_arabic::add(&mut fonts);\n\2'),
+        # ... and the Arabic labels are put in display order (letters join, words run right to left)
+        ('ui-egui/src/i18n.rs',
+         r'map\.get_or_init\(\|\| lang\.table\.iter\(\)\.copied\(\)\.collect\(\)\)',
+         'map.get_or_init(|| lang.table.iter().map(|&(k, v)| (k, if lang.code == "ar" { &*Box::leak(crate::bidi::display_rtl(v).into_boxed_str()) } else { v })).collect())'),
+        ('ui-egui/src/lib.rs', r'pub mod fonts;', 'pub mod fonts;\npub mod bidi;\nmod shootcut_arabic;'),
+    ],
+    'anicraft': [
+        # Arabic: the bundled Arabic face goes into the base font set ...
+        ('src/theme.rs', r'    ctx\.set_fonts\(defs\);', '    crate::shootcut_arabic::add(&mut defs);\n    ctx.set_fonts(defs);'),
+        ('src/main.rs', r'mod i18n;\n', 'mod i18n;\nmod bidi;\nmod shootcut_arabic;\n'),
+        # ... Arabic is offered as an interface language ...
+        ('src/i18n/mod.rs', r'"az", "bg", "bs",', '"ar", "az", "bg", "bs",'),
+        # ... and its labels are put in display order (letters join, words run right to left; plural rows are left alone)
+        ('src/i18n/mod.rs', r'cat\.merge\(common\.clone\(\)\);\n(\s*)cat\.merge\(app\.clone\(\)\);',
+         'cat.merge(common.iter().cloned().map(|mut r| { if c == "ar" && !r.context.starts_with("@plural") { r.translation = crate::bidi::display_rtl(&r.translation); } r }).collect());\n\\1cat.merge(app.iter().cloned().map(|mut r| { if c == "ar" && !r.context.starts_with("@plural") { r.translation = crate::bidi::display_rtl(&r.translation); } r }).collect());'),
     ],
     'texturecraft': [
         ('ui-egui/src/theme.rs', r'\(Accent::Copper, true\) => \(0xe58a4e, 0xc2672b\),', '(Accent::Copper, true) => (0xf2545b, 0xe30613),'),
@@ -591,6 +612,16 @@ def patch_json(path):
 #        file that declares the modules, file whose WebLogger line starts the app)
 # Whole files copied into an app's sources (after the Rust files are cleaned): (path in the app, file in scripts/studio-patches)
 COPIES = {
+    'anicraft': [
+        ('src/bidi.rs', '../studio-patches/wordcraft/bidi.rs'),
+        ('src/shootcut_arabic.rs', '../studio-fonts/shootcut_arabic.rs'),
+        ('src/shootcut_arabic.ttf', '../studio-fonts/shootcut_arabic.ttf'),
+    ],
+    'materialcraft': [
+        ('crates/ui-egui/src/bidi.rs', '../studio-patches/wordcraft/bidi.rs'),
+        ('crates/ui-egui/src/shootcut_arabic.rs', '../studio-fonts/shootcut_arabic.rs'),
+        ('crates/ui-egui/src/shootcut_arabic.ttf', '../studio-fonts/shootcut_arabic.ttf'),
+    ],
     'deckcraft': [
         ('crates/ui-egui/src/ar.rs', 'deckcraft/ar.rs'),
         ('crates/ui-egui/src/bidi.rs', 'deckcraft/bidi.rs'),
@@ -652,7 +683,7 @@ def add_deck_arabic(src, repo):
 
 
 # crates that the added Arabic code needs (the version is already in the app's workspace)
-UI_DEPS = {'wordcraft': 'unicode-bidi = { workspace = true }', 'gridcraft': 'unicode-bidi = "0.3"', 'deckcraft': 'unicode-bidi = { workspace = true }'}
+UI_DEPS = {'materialcraft': 'unicode-bidi = { workspace = true }', 'wordcraft': 'unicode-bidi = { workspace = true }', 'gridcraft': 'unicode-bidi = "0.3"', 'deckcraft': 'unicode-bidi = { workspace = true }'}
 
 
 def add_ui_deps(src, repo):
@@ -667,6 +698,25 @@ def add_ui_deps(src, repo):
     c, k = re.subn(r'^(\[dependencies\]\n)', lambda m: m.group(1) + dep + '\n', c, count=1, flags=re.M)
     if not k:
         sys.exit(f'patch-studio: no [dependencies] table in {p}')
+    open(p, 'w', encoding='utf-8').write(c)
+
+
+def add_cargo_changes(src, repo):
+    """Shoot Motion: the suite's egui fork (it shapes Arabic; plain egui draws the letters apart) and the bidi crate."""
+    if repo != 'anicraft':
+        return
+    p = os.path.join(src, 'Cargo.toml')
+    c = open(p, encoding='utf-8').read()
+    if '[patch.crates-io]' in c:
+        sys.exit('patch-studio: anicraft Cargo.toml already has a [patch.crates-io] table')
+    c, k = re.subn(r'^(\[dependencies\]\n)', lambda m: m.group(1) + 'unicode-bidi = "0.3"\n', c, count=1, flags=re.M)
+    if not k:
+        sys.exit('patch-studio: anicraft Cargo.toml has no [dependencies] table')
+    rev = 'b9770908e0f304896f9658d239a7b29cf8af1564'
+    git = 'git = "https://github.com/%s/egui.git", rev = "%s"' % (FORK_OWNER, rev)
+    names = ('ecolor', 'emath', 'epaint', 'epaint_default_fonts', 'egui', 'egui-winit', 'egui-wgpu', 'egui_glow', 'eframe')
+    c = c.rstrip('\n') + '\n\n[patch.crates-io]\n' + ''.join('%s = { %s }\n' % (n, git) for n in names)
+    c += 'winit = { git = "https://github.com/%s/winit.git", rev = "a517b3846ee8457d84ee4975110bfda6797c44dc" }\n' % FORK_OWNER
     open(p, 'w', encoding='utf-8').write(c)
 
 
@@ -822,6 +872,7 @@ def cmd_source(src, repo):
                     open(q, 'w', encoding='utf-8').write(h2)
     copy_files(src, repo)
     add_ui_deps(src, repo)
+    add_cargo_changes(src, repo)
     add_deck_arabic(src, repo)
     add_arabic_strings(src, repo)
     pics = replace_pictures(src)
@@ -918,7 +969,97 @@ PDF_LOADING = (
     'if(e)e.remove()},700)})</script>'
 )
 
+
+# ------------------------------------------------------------------ final scrub of the built files
+# The apps are compiled from upstream sources and shared crates, so a few brand strings only exist inside the finished files
+# (a colour theme named after the upstream, community links in help catalogs). Text is replaced by text of the SAME length
+# (wasm string tables are length-prefixed), links are blanked, the brand theme is turned Shootcut red.
+SCRUB_EXT = ('.wasm', '.js', '.mjs', '.html', '.json', '.css', '.svg', '.txt', '.md', '.tsv', '.toml', '.xml', '.sbs', '.webmanifest')
+KEEP_FILES = re.compile(r'^(LICEN[CS]E[\w.-]*|NOTICE[\w.-]*|ATTRIBUTION[\w.-]*|COPYING[\w.-]*|THIRD[-_]PARTY[\w.-]*)$', re.I)
+
+
+def _blank_url(m):
+    n = len(m.group(0))
+    s = b'about:blank'
+    return s + b' ' * (n - len(s)) if n >= len(s) else b'#' * n
+
+
+URL_BLANK = [re.compile(x, re.I) for x in (
+    rb'https?://(?:www\.)?discord(?:app)?\.(?:gg|com)[\w/.?=&%-]*',
+    rb'discord\.gg/[\w-]+',
+    rb'(?:https?://)?(?:www\.)?getartcraft\.com[\w/.?=&%-]*',
+    rb'(?:https?://)?github\.com/storytold[\w/.-]*',
+)]
+SAME_LEN = [
+    (b'ArtCraft', b'Shootcut'), (b'Artcraft', b'Shootcut'), (b'artcraft', b'shootcut'), (b'ARTCRAFT', b'SHOOTCUT'),
+    (b'Storytold', b'Shootcuts'), (b'storytold', b'shootcuts'), (b'STORYTOLD', b'SHOOTCUTS'),
+    (b'Discord', b'Website'), (b'DISCORD', b'CHAT_UP!'[:7]), (b'discord', b'chat_up'),
+]
+HEX = re.compile(rb'#[0-9a-fA-F]{6}')
+
+
+def _red(m):
+    """A blue / cyan / teal colour of the brand theme becomes a red of the same lightness (same length)."""
+    h = m.group(0)[1:].decode()
+    r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    hh, l, s = colorsys.rgb_to_hls(r, g, b)
+    if s < 0.15 or not (0.45 <= hh <= 0.75):
+        return m.group(0)
+    r, g, b = colorsys.hls_to_rgb(BRAND_HUE, l, max(s, 0.6))
+    return ('#%02x%02x%02x' % (round(r * 255), round(g * 255), round(b * 255))).encode()
+
+
+def _brand_theme(data):
+    """The shared theme crate ships a colour theme named after the upstream: recolour it to Shootcut red."""
+    out, pos = [], 0
+    key = b'"schema": "craft-design-theme"'
+    for m in re.finditer(rb'"name": "(?:ArtCraft|Artcraft)"', data):
+        s = data.rfind(key, 0, m.start())
+        e = data.find(key, m.end())
+        e = len(data) if e < 0 else e
+        if s < 0:
+            continue
+        # the block ends where the next theme file begins (its preceding name text); recolour the hex values inside
+        out.append((s, e))
+    for s, e in reversed(out):
+        data = data[:s] + HEX.sub(_red, data[s:e]) + data[e:]
+    return data
+
+
+def scrub_bytes(data, is_wasm_or_js=True):
+    if is_wasm_or_js and b'craft-design-theme' in data:
+        data = _brand_theme(data)
+    for rx in URL_BLANK:
+        data = rx.sub(_blank_url, data)
+    for a, b in SAME_LEN:
+        assert len(a) == len(b), (a, b)
+        data = data.replace(a, b)
+    return data
+
+
+def scrub_dist(dist):
+    removed = changed = 0
+    for d, dirs, files in os.walk(dist):
+        for f in files:
+            p = os.path.join(d, f)
+            if KEEP_FILES.match(f):
+                removed += 1  # counted as kept: licence texts are never edited or removed
+                continue
+            if not f.lower().endswith(SCRUB_EXT):
+                continue
+            raw = open(p, 'rb').read()
+            new = scrub_bytes(raw)
+            if f.lower().endswith('.html'):
+                # a changed file would no longer match a Subresource Integrity hash
+                new = re.sub(rb'\s+integrity="[^"]*"', b'', new)
+            if new != raw:
+                open(p, 'wb').write(new)
+                changed += 1
+    return removed, changed
+
+
 def cmd_dist(dist, repo, lang=None):
+    print('scrub: left %d licence/notice files untouched, changed %d files' % scrub_dist(dist))
     idx = os.path.join(dist, 'index.html')
     h = open(idx, encoding='utf-8').read()
     # a loading screen with only text gets Shootcut's mark above it, like the editing programs that already show one
