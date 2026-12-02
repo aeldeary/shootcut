@@ -7,7 +7,7 @@ import { holdFile } from './lib/handoff';
 import { saveFile } from './lib/persist';
 import { notify, useToast } from './lib/toast';
 import { SectionStudios, StudioPage, StudioLauncher } from './components/Studios';
-import { Landing } from './landing/Landing';
+import { Landing, appsLabel } from './landing/Landing';
 import { parseStudioRoute, studiosOfSection } from './lib/studios';
 
 // pages few people open are loaded on demand
@@ -177,7 +177,7 @@ function Home() {
 }
 
 function SectionPage({ section }: { section: SectionId }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const sec = SECTIONS.find((x) => x.id === section)!;
   return (
     <>
@@ -191,7 +191,7 @@ function SectionPage({ section }: { section: SectionId }) {
             <p className="lead">{t(sec.desc)}</p>
           </div>
           <span className="section-count section-head-count">
-            {readyCount(section) > 0 ? `${readyCount(section)} ${t('toolsUnit')}` : `${appCount(section)} ${t('appsUnit')}`}
+            {readyCount(section) > 0 ? `${readyCount(section)} ${t('toolsUnit')}` : appsLabel(appCount(section), lang === 'ar')}
           </span>
         </div>
       </header>
