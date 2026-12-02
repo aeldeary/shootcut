@@ -181,11 +181,11 @@ const hordeTier: Tier = {
   },
 };
 
-/** Strongest first. */
+/** Tried in this order. Cloudflare (fast, no sign-in) first; Puter can hang for a long time, so it comes after. */
 export const TIERS: Tier[] = [
-  puterTier,
   workerTier('cf-klein9', 'Cloudflare FLUX.2 klein 9B', 'klein9', ['generate', 'edit']),
   workerTier('cf-klein4', 'Cloudflare FLUX.2 klein 4B', 'klein4', ['generate', 'edit']),
   workerTier('cf-schnell', 'Cloudflare FLUX.1 schnell', 'schnell', ['generate'], true),
+  puterTier,
   hordeTier,
 ];
