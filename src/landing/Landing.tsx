@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useI18n } from '../i18n';
 import { cats, tools, studios, t, type Cat } from './data';
+import { TOOLS } from '../lib/tools';
 import './landing.css';
 
 const logo = './logo.svg';
@@ -12,18 +13,31 @@ function scrollToId(id: string) {
 const col: Record<Cat, string> = { pdf: '#d71920', img: '#e8590c', vid: '#7048e8', aud: '#7048e8', doc: '#1c7ed6', eng: '#0ca678' };
 const icon: Record<Cat, string> = { pdf: '▤', img: '◩', vid: '▶', aud: '♪', doc: '▦', eng: '△' };
 const sCol = ['#7048e8', '#d71920', '#e8590c', '#1c7ed6', '#d71920', '#0ca678'];
+const FEATURED = ['optimize', 'merge', 'fill-sign', 'img-compress', 'img-transparent', 'vid-compress', 'vid-trim', 'vid-gif'];
+const PREVIEW = 4;
+const catOf = (c: Cat): Cat => (c === 'aud' ? 'vid' : c);
 const clips: [number, number, string][] = [[2, 30, '#d71920'], [34, 22, '#e8590c'], [58, 38, '#7048e8'], [8, 40, '#1c7ed6'], [52, 30, '#0ca678'], [0, 18, '#d71920'], [24, 44, '#7048e8']];
 
 export function Landing() {
     const { lang } = useI18n();
     const [q, setQ] = useState('');
-    const [cat, setCat] = useState<'all' | Cat>('all');
+    const [openCat, setOpenCat] = useState<Cat | null>('pdf');
+    const [more, setMore] = useState<Record<string, boolean>>({});
     const [open, setOpen] = useState<number | null>(0);
     const [prog, setProg] = useState(0);
     const L = t[lang];
     const ar = lang === 'ar';
     useEffect(() => { const i = setInterval(() => setProg((p) => (p >= 100 ? 0 : p + 2)), 90); return () => clearInterval(i); }, []);
-    const list = useMemo(() => tools.filter((x) => (cat === 'all' || x.c === cat || (cat === 'vid' && x.c === 'aud')) && (q === '' || (x.en + x.ar + x.d + x.da).toLowerCase().includes(q.toLowerCase()))), [q, cat]);
+    const list = useMemo(() => tools.filter((x) => q !== '' && (x.en + x.ar + x.d + x.da).toLowerCase().includes(q.toLowerCase())), [q]);
+    const S = ar
+        ? { top: 'الأكثر استخدامًا', of: 'من 58', bySec: 'كل الأدوات حسب القسم', n: (k: number) => (k === 1 ? 'أداة واحدة' : k === 2 ? 'أداتان' : k <= 10 ? `${k} أدوات` : `${k} أداة`), rest: (k: number) => `عرض الـ${k} الباقية`, less: 'عرض أقل' }
+        : { top: 'Most used', of: 'of 58', bySec: 'All tools by section', n: (k: number) => (k === 1 ? '1 tool' : `${k} tools`), rest: (k: number) => `Show the other ${k}`, less: 'Show less' };
+    const Row = ({ x }: { x: (typeof tools)[number] }) => {
+        const Icon = TOOLS.find((d) => d.id === x.id)?.icon;
+        return <a href={'#/' + x.id} className="sc-lrow" style={{ '--c': col[x.c] } as React.CSSProperties}>
+            <span className="sc-li">{Icon ? <Icon size={18} aria-hidden /> : icon[x.c]}</span><b>{ar ? x.ar : x.en}</b><em>{ar ? '←' : '→'}</em>
+        </a>;
+    };
     const ticker = tools.map((x) => (ar ? x.ar : x.en));
     return <div className="sc" dir={ar ? 'rtl' : 'ltr'} lang={lang}>
         <section className="sc-hero" id="top">
@@ -73,16 +87,37 @@ export function Landing() {
         <section className="sc-sec" id="tools">
             <div className="sc-head"><h2>{L.toolsH}</h2><p>{L.toolsS}</p></div>
             <label className="sc-search"><span>⌕</span><input id="tool-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={L.searchPh} aria-label={L.searchPh} /></label>
-            <div className="sc-tabs" role="tablist">
-                <button type="button" className={cat === 'all' ? 'on' : ''} onClick={() => setCat('all')} style={{ '--c': '#14110f' } as React.CSSProperties}>{L.all}</button>
-                {cats.map((c) => <button type="button" key={c.id} className={cat === c.id ? 'on' : ''} onClick={() => setCat(c.id)} style={{ '--c': col[c.id] } as React.CSSProperties}><i />{ar ? c.ar : c.en}<small>{c.count}</small></button>)}
-            </div>
-            <div className="sc-grid">
-                {list.map((x) => <a href={'#/' + x.id} className="sc-tool" key={x.id} style={{ '--c': col[x.c] } as React.CSSProperties}>
-                    <span className="sc-ico">{icon[x.c]}</span><div><b>{ar ? x.ar : x.en}</b><p>{ar ? x.da : x.d}</p></div><em>{ar ? '←' : '→'}</em>
-                </a>)}
+            {q !== '' ? <div className="sc-lgrid">
+                {list.map((x) => <Row key={x.id} x={x} />)}
                 {list.length === 0 && <p className="sc-none">{L.none}</p>}
-            </div>
+            </div> : <>
+                <h3 className="sc-sub">{S.top}<small>{FEATURED.length} {S.of}</small></h3>
+                <div className="sc-feat">
+                    {FEATURED.map((id) => {
+                        const x = tools.find((y) => y.id === id)!;
+                        const Icon = TOOLS.find((d) => d.id === id)?.icon;
+                        return <a href={'#/' + id} className="sc-ft" key={id} style={{ '--c': col[x.c] } as React.CSSProperties}>
+                            <span className="sc-li">{Icon ? <Icon size={20} aria-hidden /> : icon[x.c]}</span><b>{ar ? x.ar : x.en}</b>
+                        </a>;
+                    })}
+                </div>
+                <h3 className="sc-sub">{S.bySec}</h3>
+                <div className="sc-accs">
+                    {cats.map((c) => {
+                        const all = tools.filter((x) => catOf(x.c) === c.id).sort((p, q2) => Number(FEATURED.includes(q2.id)) - Number(FEATURED.includes(p.id)));
+                        const isOpen = openCat === c.id;
+                        const full = !!more[c.id];
+                        const shown = full ? all : all.slice(0, PREVIEW);
+                        return <div className={'sc-ac' + (isOpen ? ' open' : '')} key={c.id} style={{ '--c': col[c.id] } as React.CSSProperties}>
+                            <button type="button" aria-expanded={isOpen} onClick={() => setOpenCat(isOpen ? null : c.id)}><i />{ar ? c.ar : c.en}<small>{S.n(all.length)}</small><span>{isOpen ? '−' : '+'}</span></button>
+                            {isOpen && <div className="sc-ac-body">
+                                {shown.map((x) => <Row key={x.id} x={x} />)}
+                                {all.length > PREVIEW && <button type="button" className="sc-more" onClick={() => setMore({ ...more, [c.id]: !full })}>{full ? S.less : `${S.rest(all.length - PREVIEW)} +`}</button>}
+                            </div>}
+                        </div>;
+                    })}
+                </div>
+            </>}
         </section>
 
         <section className="sc-band sc-yellow" id="studios">
