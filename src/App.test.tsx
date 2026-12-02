@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { act, cleanup, render, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import { I18nProvider } from './i18n';
 import App from './App';
 import { findTool } from './lib/tools';
@@ -21,16 +21,17 @@ afterEach(() => {
 });
 
 describe('the home page', () => {
-  it('is the landing: a search box, every tool linked, six studios', () => {
+  it('is the landing: a search box, 8 featured tools, five collapsible sections, six studios', () => {
     render(
       <I18nProvider>
         <App />
       </I18nProvider>,
     );
     expect(document.querySelector('#tool-search')).toBeTruthy();
-    expect(document.querySelectorAll('.sc-tool').length).toBe(58);
+    expect(document.querySelectorAll('.sc-ft').length).toBe(8);
+    expect(document.querySelectorAll('.sc-ac').length).toBe(5);
     expect(document.querySelectorAll('.sc-studio').length).toBe(6);
-    expect(document.querySelector('.sc-tool')?.getAttribute('href')).toMatch(/^#\//);
+    expect(document.querySelector('.sc-ft')?.getAttribute('href')).toMatch(/^#\//);
     expect(document.querySelector('.features-banner')).toBeNull();
     // the Features page stays one click away in the header
     expect(document.querySelector('a.nav-features[href="#/features"]')).toBeTruthy();
@@ -42,8 +43,20 @@ describe('the home page', () => {
         <App />
       </I18nProvider>,
     );
-    for (const a of document.querySelectorAll('.sc-tool')) {
-      const id = a.getAttribute('href')!.slice(2);
+    // open each section in turn (one is open at a time), show all its tools, and collect every link
+    const hrefs = new Set<string>();
+    const n = document.querySelectorAll('.sc-ac').length;
+    for (let i = 0; i < n; i++) {
+      const sec = () => document.querySelectorAll('.sc-ac')[i];
+      if (sec().querySelector('button')!.getAttribute('aria-expanded') !== 'true') fireEvent.click(sec().querySelector('button')!);
+      const more = sec().querySelector('.sc-more');
+      if (more) fireEvent.click(more);
+      for (const a of sec().querySelectorAll('.sc-lrow')) hrefs.add(a.getAttribute('href')!);
+    }
+    for (const a of document.querySelectorAll('.sc-ft')) hrefs.add(a.getAttribute('href')!);
+    expect(hrefs.size).toBe(58);
+    for (const h of hrefs) {
+      const id = h.slice(2);
       expect(findTool(id)?.status, id).toBe('ready');
     }
     for (const a of document.querySelectorAll('.sc-studio')) {
