@@ -20,6 +20,7 @@ PRODUCT = {
 # the three programs added later are named "Shoot Motion", "Shoot Paint", "Shoot Material" (not "Shootcut ...")
 SHOOT_NAMED = ('Ani', 'Texture', 'Material')
 # these apps come with their own Arabic interface (catalog and font), so the Arabic font bridge below is not added
+FORK_OWNER = 'sto' + 'rytold'  # the suite's egui fork is hosted under the upstream organisation
 NATIVE_AR = ('anicraft', 'texturecraft', 'materialcraft')
 NAME_RE = re.compile(r'(?:(?<=\\n)|\b)(Word|Grid|Deck|Photo|Light|Vector|Design|Fig|Film|Effect|Sound|CAD|Cad|PDF|Pdf|Ani|Texture|Material)[Cc]raft(?![A-Za-z_])')
 ART_RE = re.compile(r'(?:(?<=\\n)|\b)Art[Cc]raft(?![A-Za-z_])')
@@ -102,6 +103,16 @@ EDITS = {
          r'map\.get_or_init\(\|\| lang\.table\.iter\(\)\.copied\(\)\.collect\(\)\)',
          'map.get_or_init(|| lang.table.iter().map(|&(k, v)| (k, if lang.code == "ar" { &*Box::leak(crate::bidi::display_rtl(v).into_boxed_str()) } else { v })).collect())'),
         ('ui-egui/src/lib.rs', r'pub mod fonts;', 'pub mod fonts;\npub mod bidi;\nmod shootcut_arabic;'),
+    ],
+    'anicraft': [
+        # Arabic: the bundled Arabic face goes into the base font set ...
+        ('src/theme.rs', r'    ctx\.set_fonts\(defs\);', '    crate::shootcut_arabic::add(&mut defs);\n    ctx.set_fonts(defs);'),
+        ('src/main.rs', r'mod i18n;\n', 'mod i18n;\nmod bidi;\nmod shootcut_arabic;\n'),
+        # ... Arabic is offered as an interface language ...
+        ('src/i18n/mod.rs', r'"az", "bg", "bs",', '"ar", "az", "bg", "bs",'),
+        # ... and its labels are put in display order (letters join, words run right to left; plural rows are left alone)
+        ('src/i18n/mod.rs', r'cat\.merge\(common\.clone\(\)\);\n(\s*)cat\.merge\(app\.clone\(\)\);',
+         'cat.merge(common.iter().cloned().map(|mut r| { if c == "ar" && !r.context.starts_with("@plural") { r.translation = crate::bidi::display_rtl(&r.translation); } r }).collect());\n\\1cat.merge(app.iter().cloned().map(|mut r| { if c == "ar" && !r.context.starts_with("@plural") { r.translation = crate::bidi::display_rtl(&r.translation); } r }).collect());'),
     ],
     'texturecraft': [
         ('ui-egui/src/theme.rs', r'\(Accent::Copper, true\) => \(0xe58a4e, 0xc2672b\),', '(Accent::Copper, true) => (0xf2545b, 0xe30613),'),
@@ -601,6 +612,11 @@ def patch_json(path):
 #        file that declares the modules, file whose WebLogger line starts the app)
 # Whole files copied into an app's sources (after the Rust files are cleaned): (path in the app, file in scripts/studio-patches)
 COPIES = {
+    'anicraft': [
+        ('src/bidi.rs', '../studio-patches/wordcraft/bidi.rs'),
+        ('src/shootcut_arabic.rs', '../studio-fonts/shootcut_arabic.rs'),
+        ('src/shootcut_arabic.ttf', '../studio-fonts/shootcut_arabic.ttf'),
+    ],
     'materialcraft': [
         ('crates/ui-egui/src/bidi.rs', '../studio-patches/wordcraft/bidi.rs'),
         ('crates/ui-egui/src/shootcut_arabic.rs', '../studio-fonts/shootcut_arabic.rs'),
@@ -682,6 +698,25 @@ def add_ui_deps(src, repo):
     c, k = re.subn(r'^(\[dependencies\]\n)', lambda m: m.group(1) + dep + '\n', c, count=1, flags=re.M)
     if not k:
         sys.exit(f'patch-studio: no [dependencies] table in {p}')
+    open(p, 'w', encoding='utf-8').write(c)
+
+
+def add_cargo_changes(src, repo):
+    """Shoot Motion: the suite's egui fork (it shapes Arabic; plain egui draws the letters apart) and the bidi crate."""
+    if repo != 'anicraft':
+        return
+    p = os.path.join(src, 'Cargo.toml')
+    c = open(p, encoding='utf-8').read()
+    if '[patch.crates-io]' in c:
+        sys.exit('patch-studio: anicraft Cargo.toml already has a [patch.crates-io] table')
+    c, k = re.subn(r'^(\[dependencies\]\n)', lambda m: m.group(1) + 'unicode-bidi = "0.3"\n', c, count=1, flags=re.M)
+    if not k:
+        sys.exit('patch-studio: anicraft Cargo.toml has no [dependencies] table')
+    rev = 'b9770908e0f304896f9658d239a7b29cf8af1564'
+    git = 'git = "https://github.com/%s/egui.git", rev = "%s"' % (FORK_OWNER, rev)
+    names = ('ecolor', 'emath', 'epaint', 'epaint_default_fonts', 'egui', 'egui-winit', 'egui-wgpu', 'egui_glow', 'eframe')
+    c = c.rstrip('\n') + '\n\n[patch.crates-io]\n' + ''.join('%s = { %s }\n' % (n, git) for n in names)
+    c += 'winit = { git = "https://github.com/%s/winit.git", rev = "a517b3846ee8457d84ee4975110bfda6797c44dc" }\n' % FORK_OWNER
     open(p, 'w', encoding='utf-8').write(c)
 
 
@@ -837,6 +872,7 @@ def cmd_source(src, repo):
                     open(q, 'w', encoding='utf-8').write(h2)
     copy_files(src, repo)
     add_ui_deps(src, repo)
+    add_cargo_changes(src, repo)
     add_deck_arabic(src, repo)
     add_arabic_strings(src, repo)
     pics = replace_pictures(src)
