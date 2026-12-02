@@ -29,7 +29,7 @@ describe('the home page', () => {
     );
     expect(document.querySelector('#tool-search')).toBeTruthy();
     expect(document.querySelectorAll('.sc-ft').length).toBe(8);
-    expect(document.querySelectorAll('.sc-ac').length).toBe(5);
+    expect(document.querySelectorAll('.sc-ac').length).toBe(7);
     expect(document.querySelectorAll('.sc-studio').length).toBe(8);
     expect(document.querySelector('.sc-ft')?.getAttribute('href')).toMatch(/^#\//);
     expect(document.querySelector('.features-banner')).toBeNull();
