@@ -49,6 +49,7 @@ const COMPONENTS: Record<string, ReturnType<typeof lazy>> = {
   'vid-gif': lazy(() => import('./tools/VideoTools').then((m) => ({ default: m.VidGifTool }))),
   'vid-thumb': lazy(() => import('./tools/VideoExtraTools').then((m) => ({ default: m.VidThumbTool }))),
   'vid-info': lazy(() => import('./tools/VideoExtraTools').then((m) => ({ default: m.VidInfoTool }))),
+  'shootcut-ai': lazy(() => import('./tools/ShootCutAi').then((m) => ({ default: m.ShootCutAiTool }))),
   'img-meme': lazy(() => import('./tools/ImageEditTools').then((m) => ({ default: m.ImgMemeTool }))),
   'img-transparent': lazy(() => import('./tools/ImageEditTools').then((m) => ({ default: m.ImgTransparentTool }))),
   merge: lazy(() => import('./tools/Merge').then((m) => ({ default: m.MergeTool }))),

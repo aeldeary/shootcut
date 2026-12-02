@@ -11,6 +11,13 @@ export interface Text {
 
 /** a tool id (see lib/tools.ts) -> what it can do, one line each */
 export const TOOL_FEATURES: Record<string, Text[]> = {
+  'shootcut-ai': [
+    { en: 'Make a picture from a written description, in Arabic or English', ar: 'أنشئ صورة من وصف مكتوب، بالعربية أو الإنجليزية' },
+    { en: 'Add a picture and describe the change you want', ar: 'أضف صورة وصِف التغيير الذي تريده' },
+    { en: 'Free AI services work as a chain, strongest first: when one reaches its free limit or is busy, the next takes over by itself and the page says which one is working and why it changed', ar: 'تعمل خدمات ذكاء اصطناعي مجانية كسلسلة، من الأقوى: عندما تبلغ إحداها حدّها المجاني أو تنشغل تتولى التالية تلقائياً، وتذكر الصفحة أيها تعمل ولماذا تغيّرت' },
+    { en: 'Choose the shape (square, wide, tall, landscape, portrait), stop at any time, and download the result as PNG', ar: 'اختر الشكل (مربع أو عريض أو طولي أو أفقي أو عمودي)، وأوقف في أي وقت، ونزّل الناتج بصيغة PNG' },
+    { en: 'Unlike the other tools, this one sends your description and any picture you add to outside AI services', ar: 'على خلاف بقية الأدوات، ترسل هذه الأداة وصفك وأي صورة تضيفها إلى خدمات ذكاء اصطناعي خارجية' },
+  ],
   'img-compress': [
     { en: 'Make many pictures lighter at once, and see how much smaller each one became', ar: 'اجعل عدة صور أخفّ حجماً دفعة واحدة، وشاهد مقدار ما صغُر حجم كل صورة' },
     { en: 'Choose JPG or WebP and the quality, and optionally limit the longest side', ar: 'اختر JPG أو WebP والجودة، ويمكنك تحديد أطول ضلع' },

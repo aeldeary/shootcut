@@ -28,7 +28,7 @@ describe('the home page', () => {
       </I18nProvider>,
     );
     expect(document.querySelector('#tool-search')).toBeTruthy();
-    expect(document.querySelectorAll('.sc-tool').length).toBe(57);
+    expect(document.querySelectorAll('.sc-tool').length).toBe(58);
     expect(document.querySelectorAll('.sc-studio').length).toBe(6);
     expect(document.querySelector('.sc-tool')?.getAttribute('href')).toMatch(/^#\//);
     expect(document.querySelector('.features-banner')).toBeNull();

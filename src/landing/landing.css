@@ -174,3 +174,21 @@
 .sc-bar div{background:repeating-linear-gradient(45deg,#1c7ed6 0 10px,#e8f1fb 10px 20px)}
 .sc-marq i{color:#d71920}.sc-end h2{color:var(--ink)}
 .sc-tool,.sc-stats div,.sc-acc>div{box-shadow:4px 4px 0 var(--ink)!important}.sc-tool:hover{box-shadow:6px 8px 0 var(--ink)!important}.sc-stats b{color:var(--ink)}
+/* ShootCut AI: featured band and button */
+.sc-btn-ai{background:linear-gradient(135deg,#d71920,#7048e8);color:#fff!important}
+.sc-ai{padding-block:8px 0}
+.sc-ai-card{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;max-width:1160px;margin:0 auto;padding:36px;border:3px solid var(--ink);border-radius:28px;background:#fff;box-shadow:var(--sx) 8px 0 var(--ink);color:var(--ink)!important;transition:transform .15s,box-shadow .15s;text-decoration:none}
+.sc-ai-card:hover{transform:translate(calc(var(--sx)/-3),-3px);box-shadow:calc(var(--sx)*1.4) 11px 0 var(--ink)}
+.sc-ai-tag{display:inline-block;padding:4px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--yel);font-weight:700;font-size:14px}
+.sc-ai-card h2{margin:12px 0 8px}
+.sc-ai-card p{font-size:18px;line-height:1.6;margin:0 0 14px}
+.sc-ai-card ul{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:600}
+.sc-ai-card li i{font-style:normal;color:#d71920;margin-inline-end:6px}
+.sc-ai-art{position:relative;min-height:220px;border:3px solid var(--ink);border-radius:22px;background:linear-gradient(135deg,#ffe066,#ff8787 55%,#9775fa);display:grid;place-items:center;overflow:hidden}
+.sc-ai-art span{font-size:72px;font-weight:800;color:#fff;-webkit-text-stroke:3px var(--ink);letter-spacing:2px}
+.sc-ai-art b{position:absolute;top:14px;inset-inline-start:20px;font-size:38px;color:var(--ink)}
+.sc-ai-art i{position:absolute;width:46px;height:46px;border:3px solid var(--ink);border-radius:50%;background:#fff;opacity:.85}
+.sc-ai-art i:nth-of-type(1){bottom:16px;inset-inline-start:24px}
+.sc-ai-art i:nth-of-type(2){top:30px;inset-inline-end:26px;width:30px;height:30px}
+.sc-ai-art i:nth-of-type(3){bottom:34px;inset-inline-end:60px;width:22px;height:22px}
+@media(max-width:900px){.sc-ai-card{grid-template-columns:1fr;padding:24px}.sc-ai-art{min-height:140px}}
