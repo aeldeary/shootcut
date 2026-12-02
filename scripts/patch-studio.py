@@ -105,6 +105,12 @@ EDITS = {
         ('ui-egui/src/lib.rs', r'pub mod fonts;', 'pub mod fonts;\npub mod bidi;\nmod shootcut_arabic;'),
     ],
     'anicraft': [
+        # the document's default name and file type are Shootcut's (old .anicraft files still open)
+        ('src/app.rs', r'"animation\.anicraft"', '"animation.shootcut"', 'all'),
+        ('src/platform.rs', r'&\["anicraft", "fla", "xfl"\]', '&["shootcut", "anicraft", "fla", "xfl"]'),
+        ('src/platform.rs', r'(_ => \(tr_noop!\("[^"]*"\), )&\["anicraft"\]\)', r'\1&["shootcut", "anicraft"])'),
+        ('crates/engine/src/cmds_drop.rs', r'Some\("anicraft"\) =>', 'Some("anicraft" | "shootcut") =>'),
+        ('crates/engine/src/cmds_file.rs', r'format!\("\{name\}\.anicraft"\)', 'format!("{name}.shootcut")'),
         # Arabic: the bundled Arabic face goes into the base font set ...
         ('src/theme.rs', r'    ctx\.set_fonts\(defs\);', '    crate::shootcut_arabic::add(&mut defs);\n    ctx.set_fonts(defs);'),
         ('src/main.rs', r'mod i18n;\n', 'mod i18n;\nmod bidi;\nmod shootcut_arabic;\n'),
@@ -748,6 +754,7 @@ def add_font_bridge(src, repo):
     web = os.path.join(src, 'apps', f'{repo}-web')
     tpl = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'studio-fonts', 'bridge.rs'), encoding='utf-8').read()
     open(os.path.join(web, 'src', 'shootcut_fonts.rs'), 'w', encoding='utf-8').write(tpl.replace('__ADD__', expr))
+    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'studio-fonts', 'shootcut_arabic.ttf'), os.path.join(web, 'src', 'shootcut_arabic_face.ttf'))
     main = os.path.join(web, 'src', mods)
     m = open(main, encoding='utf-8').read()
     decl = '#[cfg(target_arch = "wasm32")]\nmod shootcut_fonts;\n'
@@ -1060,6 +1067,19 @@ def scrub_dist(dist):
     return removed, changed
 
 
+# On a phone-sized screen the programs are cramped (menus are cut off): say so once, in the person's language, with a way to close it.
+MOBILE_NOTE = ('<script>(function(){try{if(innerWidth>760)return;var q=new URLSearchParams(location.search).get("lang")||navigator.language||"en";'
+               'var ar=/^ar/i.test(q);var d=document.createElement("div");'
+               'd.setAttribute("role","status");d.dir=ar?"rtl":"ltr";'
+               'd.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:2147483647;display:flex;gap:10px;align-items:center;justify-content:space-between;'
+               'padding:10px 14px;background:#111827;color:#fff;font:14px/1.5 system-ui,sans-serif";'
+               'var t=document.createElement("span");t.textContent=ar?"\\u0627\\u0644\\u0623\\u0641\\u0636\\u0644 \\u0627\\u0633\\u062a\\u062e\\u062f\\u0627\\u0645 \\u0647\\u0630\\u0627 \\u0627\\u0644\\u0628\\u0631\\u0646\\u0627\\u0645\\u062c \\u0639\\u0644\\u0649 \\u0627\\u0644\\u0643\\u0645\\u0628\\u064a\\u0648\\u062a\\u0631":"Best used on a computer";'
+               'var b=document.createElement("button");b.textContent=ar?"\\u062d\\u0633\\u0646\\u0627\\u064b":"OK";b.setAttribute("aria-label",ar?"\\u0625\\u063a\\u0644\\u0627\\u0642":"Close");'
+               'b.style.cssText="min-width:44px;min-height:36px;border:0;border-radius:8px;padding:0 14px;background:#fff;color:#111827;font:inherit;font-weight:600;cursor:pointer";'
+               'b.onclick=function(){d.remove()};d.append(t,b);'
+               'addEventListener("DOMContentLoaded",function(){document.body.appendChild(d)})}catch(e){}})()</script>')
+
+
 # Keys the browser would act on while a program has focus. The listener only cancels the browser's default; it does not stop the
 # program from getting the key. F5 and Ctrl/Cmd+R (reload) are left alone on purpose. Ctrl/Cmd + W, T, N and Tab are reserved by browsers and cannot be cancelled by any page.
 KEYGUARD = ('<script>(function(){var L="sopfghdujke",F={F1:1,F3:1,F6:1,F7:1};'
@@ -1097,6 +1117,7 @@ def cmd_dist(dist, repo, lang=None):
                lambda m: '"Shootcut Program could not start.\\nIt needs a browser with graphics acceleration. Tick \\u201cCompatibility mode (WebGL)\\u201d above the program and reload the page.\\n\\nDetails:\\n"', h)
     # the program takes its own shortcuts: the browser's reaction (save page, print, find, reload...) is stopped, the program still sees the key
     h = h.replace('<head>', '<head>\n  ' + KEYGUARD, 1)
+    h = h.replace('<head>', '<head>\n  ' + MOBILE_NOTE, 1)
     h = re.sub(r'<link rel="icon"[^>]*>\s*', '', h)
     h = h.replace('<head>', '<head>\n  <link rel="icon" type="image/svg+xml" href="./shootcut-icon.svg">\n'
                   '  <script>try{var q=new URLSearchParams(location.search).get("lang");if(q){var l=[q];'
