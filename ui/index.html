@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>window.__sw=function(u){var g=u.replace(/\.wasm(\?|$)/,".wasm.gz$1"),el=document.querySelector('[id$="_loading"] p'),base=el&&el.textContent;function plain(){return fetch(u)}if(typeof DecompressionStream==="undefined")return plain();return fetch(g).then(function(r){if(!r.ok||!r.body)return plain();var t=+r.headers.get("content-length")||0,n=0,rd=r.body.getReader();var s=new ReadableStream({pull:function(c){return rd.read().then(function(x){if(x.done){c.close();return}n+=x.value.length;if(el&&t)el.textContent=base+" "+Math.min(99,Math.round(n*100/t))+"%";c.enqueue(x.value)})},cancel:function(e){return rd.cancel(e)}});return new Response(s.pipeThrough(new DecompressionStream("gzip")),{headers:{"content-type":"application/wasm"}})}).catch(plain)};</script>
+  <link rel="icon" type="image/svg+xml" href="./shootcut-icon.svg">
+  <script>try{var q=new URLSearchParams(location.search).get("lang");if(q){var l=[q];Object.defineProperty(navigator,"language",{get:function(){return q}});Object.defineProperty(navigator,"languages",{get:function(){return l}});document.documentElement.lang=q;if(q==="ar")document.documentElement.dir="rtl"}}catch(e){}</script>
+  <script>try{if(new URLSearchParams(location.search).has("webgl")){Object.defineProperty(navigator,"gpu",{get:function(){return undefined}});var P=Worker.prototype.postMessage;Worker.prototype.postMessage=function(m,t){if(m&&m.type==="init"&&m.gpu)m=Object.assign({},m,{gpu:false});return P.call(this,m,t)}}}catch(e){}</script>
+  <script>try{var d=parseFloat(new URLSearchParams(location.search).get("dpr"));if(d>0)Object.defineProperty(window,"devicePixelRatio",{get:function(){return d}})}catch(e){}</script>
+  <script>try{var g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,o){if(t==="webgl"||t==="webgl2"||t==="experimental-webgl")o=Object.assign({},o,{powerPreference:"high-performance"});return g.call(this,t,o)}}catch(e){}</script>
+  <script>(function(){try{if(innerWidth>760)return;var q=new URLSearchParams(location.search).get("lang")||navigator.language||"en";var ar=/^ar/i.test(q);var d=document.createElement("div");d.setAttribute("role","status");d.dir=ar?"rtl":"ltr";d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:2147483647;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;background:#111827;color:#fff;font:14px/1.5 system-ui,sans-serif";var t=document.createElement("span");t.textContent=ar?"\u0627\u0644\u0623\u0641\u0636\u0644 \u0627\u0633\u062a\u062e\u062f\u0627\u0645 \u0647\u0630\u0627 \u0627\u0644\u0628\u0631\u0646\u0627\u0645\u062c \u0639\u0644\u0649 \u0627\u0644\u0643\u0645\u0628\u064a\u0648\u062a\u0631":"Best used on a computer";var b=document.createElement("button");b.textContent=ar?"\u062d\u0633\u0646\u0627\u064b":"OK";b.setAttribute("aria-label",ar?"\u0625\u063a\u0644\u0627\u0642":"Close");b.style.cssText="min-width:44px;min-height:36px;border:0;border-radius:8px;padding:0 14px;background:#fff;color:#111827;font:inherit;font-weight:600;cursor:pointer";b.onclick=function(){d.remove()};d.append(t,b);addEventListener("DOMContentLoaded",function(){document.body.appendChild(d)})}catch(e){}})()</script>
+  <script>(function(){var L="sopfghdujke",F={F1:1,F3:1,F6:1,F7:1};addEventListener("keydown",function(e){var k=e.key||"",m=(e.ctrlKey||e.metaKey)&&!e.altKey;if(m&&!e.shiftKey&&k.length===1&&L.indexOf(k.toLowerCase())>=0||F[k]&&!m)e.preventDefault()},true)})()</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Shootcut</title>
+  
+<script type="module">
+import init, * as bindings from './figcraft-web-9d513f4a1811d44a.js';
+
+const wasm = await init({ module_or_path: __sw('./figcraft-web-5b801fc7874a98ea_bg.wasm') });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #f5f5f5; }
+    #figcraft_canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #figcraft_loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #6b6b6b; font: 14px system-ui, sans-serif; pointer-events: none; }
+    @media (prefers-color-scheme: dark) {
+      html, body { background: #2c2c2c; }
+      #figcraft_loading { color: #b8b8b8; }
+    }
+  </style>
+<link rel="modulepreload" href="./figcraft-web-9d513f4a1811d44a.js" crossorigin="anonymous"><link rel="preload" href="./figcraft-web-5b801fc7874a98ea_bg.wasm.gz" as="fetch" crossorigin="anonymous">  <style>[id$="_loading"]{flex-direction:column;align-items:center;text-align:center}[id$="_loading"] img.sc-mark{display:block;width:88px;height:88px;margin:0 auto 14px}</style>
+  <script>addEventListener("keydown",function(e){try{if((e.ctrlKey||e.metaKey)&&!e.altKey&&/^(Key[BDEFGHIJKLOPSU]|Digit[0-9]|Equal|Minus|NumpadAdd|NumpadSubtract|BracketLeft|BracketRight|Comma|Period|Slash|Quote|Backslash|Semicolon)$/.test(e.code))e.preventDefault()}catch(x){}},true)</script>
+</head>
+<body>
+  <canvas id="figcraft_canvas"></canvas>
+  <div id="figcraft_loading"><img class="sc-mark" src="./shootcut-icon.svg" alt="">Loading Shootcut Program&hellip;</div>
+</body>
+</html>
