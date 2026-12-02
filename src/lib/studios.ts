@@ -53,6 +53,8 @@ export const STUDIOS: Studio[] = [
       { id: 'vector', repo: 'vectorcraft', name: 'appVector', desc: 'appVectorDesc' },
       { id: 'design', repo: 'designcraft', name: 'appDesign', desc: 'appDesignDesc' },
       { id: 'ui', repo: 'figcraft', name: 'appUi', desc: 'appUiDesc' },
+      { id: 'paint', repo: 'texturecraft', name: 'appPaint', desc: 'appPaintDesc' },
+      { id: 'material', repo: 'materialcraft', name: 'appMaterial', desc: 'appMaterialDesc' },
     ],
     light: ['img-crop', 'img-resize', 'img-adjust', 'img-transparent', 'img-convert', 'img-social', 'img-watermark', 'img-blur'],
   },
@@ -65,6 +67,7 @@ export const STUDIOS: Studio[] = [
     apps: [
       { id: 'film', repo: 'filmcraft', name: 'appFilm', desc: 'appFilmDesc' },
       { id: 'effect', repo: 'effectcraft', name: 'appEffect', desc: 'appEffectDesc' },
+      { id: 'motion', repo: 'anicraft', name: 'appMotion', desc: 'appMotionDesc' },
     ],
     light: ['vid-trim', 'vid-merge', 'vid-crop', 'vid-speed', 'vid-compress', 'vid-convert', 'vid-gif'],
   },
