@@ -429,8 +429,8 @@ export function StudioLauncher({
   const keys = t(KEYS_BY_APP[app.id] ?? "studioKeysDefault");
   const lockHint = t("studioLockHint").replace("{keys}", keys);
   // the program opens in the chosen language (?lang=), else Shootcut's, with WebGL compatibility unless switched off
-  // only Documents (and the PDF editor) are translated; the Design, Video editing, Audio and Engineering programs stay in English
-  const translated = studio.id === "docs" || studio.id === "pdf";
+  // Documents, the PDF editor and Shoot Motion / Paint / Material (which ship an Arabic interface) are translated; the other Design, Video editing, Audio and Engineering programs stay in English
+  const translated = studio.id === "docs" || studio.id === "pdf" || ["motion", "paint", "material"].includes(app.id);
   const programLang = !translated ? "en" : choice === "site" ? lang : choice;
   const src = `${studioBase(app.id)}index.html?lang=${programLang}${webgl ? "&webgl" : ""}${app.id === "film" ? "&empty" : ""}${dpr ? `&dpr=${dpr}` : ""}`;
 
