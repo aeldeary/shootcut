@@ -21,7 +21,7 @@ const clips: [number, number, string][] = [[2, 30, '#d71920'], [34, 22, '#e8590c
 export function Landing() {
     const { lang } = useI18n();
     const [q, setQ] = useState('');
-    const [openCat, setOpenCat] = useState<Cat | null>('pdf');
+    const [openCat, setOpenCat] = useState<Cat | null>(null);
     const [more, setMore] = useState<Record<string, boolean>>({});
     const [open, setOpen] = useState<number | null>(0);
     const [prog, setProg] = useState(0);
@@ -103,7 +103,7 @@ export function Landing() {
                 </div>
                 <h3 className="sc-sub">{S.bySec}</h3>
                 <div className="sc-accs">
-                    {cats.map((c) => {
+                    {[0, 1].map((col2) => <div className="sc-accol" key={col2}>{cats.filter((_, ci) => ci % 2 === col2).map((c) => {
                         const all = tools.filter((x) => catOf(x.c) === c.id).sort((p, q2) => Number(FEATURED.includes(q2.id)) - Number(FEATURED.includes(p.id)));
                         const isOpen = openCat === c.id;
                         const full = !!more[c.id];
@@ -115,7 +115,7 @@ export function Landing() {
                                 {all.length > PREVIEW && <button type="button" className="sc-more" onClick={() => setMore({ ...more, [c.id]: !full })}>{full ? S.less : `${S.rest(all.length - PREVIEW)} +`}</button>}
                             </div>}
                         </div>;
-                    })}
+                    })}</div>)}
                 </div>
             </>}
         </section>
