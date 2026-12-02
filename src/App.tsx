@@ -8,7 +8,7 @@ import { saveFile } from './lib/persist';
 import { notify, useToast } from './lib/toast';
 import { SectionStudios, StudioPage, StudioLauncher } from './components/Studios';
 import { Landing } from './landing/Landing';
-import { parseStudioRoute } from './lib/studios';
+import { parseStudioRoute, studiosOfSection } from './lib/studios';
 
 // pages few people open are loaded on demand
 const FeaturesPage = lazy(() => import('./components/FeaturesPage').then((m) => ({ default: m.FeaturesPage })));
@@ -167,6 +167,10 @@ function readyCount(section: SectionId): number {
   return TOOLS.filter((x) => x.status === 'ready' && groups.has(x.group)).length;
 }
 
+function appCount(section: SectionId): number {
+  return studiosOfSection(section).reduce((n, s) => n + s.apps.length, 0);
+}
+
 /** The home page: the Shootcut landing (hero, every tool, studios, privacy, questions). */
 function Home() {
   return <Landing />;
@@ -187,7 +191,7 @@ function SectionPage({ section }: { section: SectionId }) {
             <p className="lead">{t(sec.desc)}</p>
           </div>
           <span className="section-count section-head-count">
-            {readyCount(section)} {t('toolsUnit')}
+            {readyCount(section) > 0 ? `${readyCount(section)} ${t('toolsUnit')}` : `${appCount(section)} ${t('appsUnit')}`}
           </span>
         </div>
       </header>
@@ -267,7 +271,7 @@ export default function App() {
   const studioRoute = parseStudioRoute(route === 'pdf' ? 'studio/pdf' : route);
   // a studio belongs to a section, so the bar under the header keeps showing where the person is
   const section = studioRoute ? studioRoute.studio.section : sectionOfRoute(route);
-  const sectionPage = route === 'image' || route === 'video' || route === 'office' || route === 'eng' ? route : null;
+  const sectionPage = route === 'image' || route === 'video' || route === 'motion' || route === 'paint' || route === 'office' || route === 'eng' ? route : null;
   const active = tool && tool.status === 'ready' ? tool.id : null;
   const Active = active ? COMPONENTS[active] : undefined;
 
