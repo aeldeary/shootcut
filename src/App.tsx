@@ -7,7 +7,7 @@ import { holdFile } from './lib/handoff';
 import { saveFile } from './lib/persist';
 import { notify, useToast } from './lib/toast';
 import { SectionStudios, StudioPage, StudioLauncher } from './components/Studios';
-import { Landing, appsLabel } from './landing/Landing';
+import { Landing, programsLabel } from './landing/Landing';
 import { parseStudioRoute, studiosOfSection } from './lib/studios';
 
 // pages few people open are loaded on demand
@@ -167,10 +167,6 @@ function readyCount(section: SectionId): number {
   return TOOLS.filter((x) => x.status === 'ready' && groups.has(x.group)).length;
 }
 
-function appCount(section: SectionId): number {
-  return studiosOfSection(section).reduce((n, s) => n + s.apps.length, 0);
-}
-
 /** The home page: the Shootcut landing (hero, every tool, studios, privacy, questions). */
 function Home() {
   return <Landing />;
@@ -191,7 +187,7 @@ function SectionPage({ section }: { section: SectionId }) {
             <p className="lead">{t(sec.desc)}</p>
           </div>
           <span className="section-count section-head-count">
-            {readyCount(section) > 0 ? `${readyCount(section)} ${t('toolsUnit')}` : appsLabel(appCount(section), lang === 'ar')}
+            {readyCount(section) > 0 ? `${readyCount(section)} ${t('toolsUnit')}` : programsLabel(studiosOfSection(section).length, lang === 'ar')}
           </span>
         </div>
       </header>
