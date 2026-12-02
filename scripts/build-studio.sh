@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds one of the storytold web apps (WebAssembly) into a static folder.
+# Builds one of the open-source web apps (WebAssembly) into a static folder.
 #   usage: scripts/build-studio.sh <source-dir> <repo-name> <out-dir>
 # Used by .github/workflows/studios.yml. The apps use either Trunk (apps/<repo>-web/Trunk.toml)
 # or their own `cargo xtask web`; both end in a plain static folder.
