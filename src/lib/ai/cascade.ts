@@ -166,15 +166,23 @@ export async function runCascade(
         translated = true;
       }
     }
+    if (opts.signal.aborted) throw new AiError('cancelled');
     opts.hooks?.onTry?.(tier, translated);
     try {
-      const blob = await tier.run({ ...req, prompt }, { signal: opts.signal, englishPrompt: async () => english ?? null });
+      const blob = await tier.run({ ...req, prompt }, {
+          signal: opts.signal,
+          englishPrompt: async () => {
+            if (english === undefined && opts.translate && hasArabic(req.prompt)) english = await opts.translate(req.prompt).catch(() => null);
+            return english ?? null;
+          },
+        });
       return { blob, tier, translated };
     } catch (e) {
       if (opts.signal.aborted) throw new AiError('cancelled');
       const err = e instanceof AiError ? e : new AiError('unavailable', e instanceof Error ? e.message : String(e));
       if (err.kind === 'cancelled' || err.kind === 'refused') throw err;
-      opts.cooldowns.set(tier.id, cooldownUntil(err.kind, now(), err.retryAfter));
+      // a closed or blocked sign-in window is not a reason to leave the service alone for 10 minutes: the person can try again
+      if (err.kind !== 'signin') opts.cooldowns.set(tier.id, cooldownUntil(err.kind, now(), err.retryAfter));
       tried.push({ tier, kind: err.kind });
       pendingReason = err.kind;
     }
