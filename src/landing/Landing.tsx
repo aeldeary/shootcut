@@ -140,7 +140,7 @@ export function Landing() {
                             </div>}
                         </div>;
                     })}{col2 === 1 && studios.filter((s) => s.id === 'motion' || s.id === 'paint').map((s) => <div className="sc-ac" key={s.id} style={{ '--c': s.id === 'motion' ? '#c2255c' : '#f08c00' } as React.CSSProperties}>
-                        <button type="button" onClick={() => { window.location.hash = '#/' + s.id; }}><i />{ar ? s.ar : s.en}<small>{s.n} {L.apps}</small><span aria-hidden="true">{ar ? '←' : '→'}</span></button>
+                        <button type="button" onClick={() => { window.location.hash = '#/' + s.id; }}><i />{ar ? s.ar : s.en}<small>{appsLabel(s.n, ar)}</small><span aria-hidden="true">{ar ? '←' : '→'}</span></button>
                     </div>)}</div>)}
                 </div>
             </>}
@@ -151,7 +151,7 @@ export function Landing() {
                 <div className="sc-head"><h2>{L.studiosH}</h2><p>{L.studiosS}</p></div>
                 <div className="sc-studios">
                     {studios.map((s, i) => <a href={'#/studio/' + s.id} className="sc-studio" key={s.en} style={{ '--c': sCol[i] } as React.CSSProperties}>
-                        <span className="sc-num">0{i + 1}</span><h3>{ar ? s.ar : s.en}</h3><p>{ar ? s.da : s.d}</p><small>{s.n} {L.apps}</small>
+                        <span className="sc-num">0{i + 1}</span><h3>{ar ? s.ar : s.en}</h3><p>{ar ? s.da : s.d}</p><small>{appsLabel(s.n, ar)}</small>
                     </a>)}
                 </div>
             </div>
@@ -180,4 +180,12 @@ export function Landing() {
         <section className="sc-end"><img src={logo} alt="" width={84} height={84} loading="lazy" decoding="async" /><h2>{L.endH}</h2><button type="button" className="sc-btn sc-btn-lg" onClick={() => scrollToId('tools')}>{L.cta2}</button></section>
 
     </div>;
+}
+
+/** "1 app" / "تطبيق واحد": the unit follows the number in both languages. */
+export function appsLabel(n: number, ar: boolean): string {
+    if (!ar) return n === 1 ? '1 app' : `${n} apps`;
+    if (n === 1) return 'تطبيق واحد';
+    if (n === 2) return 'تطبيقان';
+    return n >= 3 && n <= 10 ? `${n} تطبيقات` : `${n} تطبيقًا`;
 }
