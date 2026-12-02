@@ -139,7 +139,9 @@ export function Landing() {
                                 {all.length > PREVIEW && <button type="button" className="sc-more" onClick={() => setMore({ ...more, [c.id]: !full })}>{full ? S.less : S.rest(all.length - PREVIEW)}</button>}
                             </div>}
                         </div>;
-                    })}</div>)}
+                    })}{col2 === 1 && studios.filter((s) => s.id === 'motion' || s.id === 'paint').map((s) => <div className="sc-ac" key={s.id} style={{ '--c': s.id === 'motion' ? '#c2255c' : '#f08c00' } as React.CSSProperties}>
+                        <button type="button" onClick={() => { window.location.hash = '#/' + s.id; }}><i />{ar ? s.ar : s.en}<small>{s.n} {L.apps}</small><span aria-hidden="true">{ar ? '←' : '→'}</span></button>
+                    </div>)}</div>)}
                 </div>
             </>}
         </section>
