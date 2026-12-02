@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useI18n } from '../i18n';
 import { cats, tools, studios, t, type Cat } from './data';
-import { TOOLS } from '../lib/tools';
+import { TOOLS, type SectionId } from '../lib/tools';
+import { studiosOfSection } from '../lib/studios';
 import './landing.css';
 
 const logo = './logo.svg';
@@ -140,7 +141,7 @@ export function Landing() {
                             </div>}
                         </div>;
                     })}{col2 === 1 && studios.filter((s) => s.id === 'motion' || s.id === 'paint').map((s) => <div className="sc-ac" key={s.id} style={{ '--c': s.id === 'motion' ? '#c2255c' : '#f08c00' } as React.CSSProperties}>
-                        <button type="button" onClick={() => { window.location.hash = '#/' + s.id; }}><i />{ar ? s.ar : s.en}<small>{appsLabel(s.n, ar)}</small><span aria-hidden="true">{ar ? '←' : '→'}</span></button>
+                        <button type="button" onClick={() => { window.location.hash = '#/' + s.id; }}><i />{ar ? s.ar : s.en}<small>{programsLabel(studiosOfSection(s.id as SectionId).length, ar)}</small><span aria-hidden="true">{ar ? '←' : '→'}</span></button>
                     </div>)}</div>)}
                 </div>
             </>}
@@ -188,4 +189,12 @@ export function appsLabel(n: number, ar: boolean): string {
     if (n === 1) return 'تطبيق واحد';
     if (n === 2) return 'تطبيقان';
     return n >= 3 && n <= 10 ? `${n} تطبيقات` : `${n} تطبيقًا`;
+}
+
+/** "1 program" / "برنامج واحد": counts the program cards a section page shows. */
+export function programsLabel(n: number, ar: boolean): string {
+    if (!ar) return n === 1 ? '1 program' : `${n} programs`;
+    if (n === 1) return 'برنامج واحد';
+    if (n === 2) return 'برنامجان';
+    return n >= 3 && n <= 10 ? `${n} برامج` : `${n} برنامجًا`;
 }
