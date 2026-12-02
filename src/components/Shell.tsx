@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { ArrowLeft, ChevronDown, Languages, Redo2, ShieldCheck, Sparkles, Undo2, WandSparkles, type LucideIcon } from 'lucide-react';
+import { ArrowLeft, ChevronDown, Menu, X, Languages, Redo2, ShieldCheck, Sparkles, Undo2, WandSparkles, type LucideIcon } from 'lucide-react';
 import { historyStore } from '../lib/history';
 import { useI18n } from '../i18n';
 import { GROUPS, SECTIONS, TOOLS, sectionOfRoute, type SectionId } from '../lib/tools';
@@ -7,6 +7,13 @@ import { studiosOfSection } from '../lib/studios';
 
 export function Header({ showBack, activeId, section }: { showBack: boolean; activeId?: string | null; section?: SectionId | null }) {
   const { t, toggle } = useI18n();
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+    const close = () => setMenuOpen(false);
+    window.addEventListener('hashchange', close);
+    return () => window.removeEventListener('hashchange', close);
+  }, []);
+  const current = SECTIONS.find((x) => x.id === section);
   return (
     <header className="header">
       <div className="container header-row">
@@ -31,7 +38,14 @@ export function Header({ showBack, activeId, section }: { showBack: boolean; act
           </button>
         </div>
       </div>
-      <nav className="main-tabs" aria-label={t('sectionTabsNav')}>
+      <nav className={`main-tabs${menuOpen ? ' is-open' : ''}`} aria-label={t('sectionTabsNav')}>
+        <div className="container">
+          <button type="button" className="sections-btn" aria-expanded={menuOpen} onClick={() => setMenuOpen((v) => !v)}>
+            {menuOpen ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
+            <span>{current ? t(current.title) : activeId === 'shootcut-ai' ? t('toolShootAi') : t('sectionsMenu')}</span>
+            <ChevronDown size={16} className="sections-chev" aria-hidden />
+          </button>
+        </div>
         <div className="container main-tabs-row">
           {SECTIONS.map((sec) => {
             const Icon = sec.icon;
