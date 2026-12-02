@@ -24,7 +24,9 @@ const WHY: Record<FailKind | 'job', Key> = {
   cancelled: 'aiWhyUnavailable',
 };
 
-const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k: string) => v[k] ?? '');
+// a Latin service name inside an Arabic sentence must not pull the punctuation next to it the wrong way
+const iso = (s: string) => `\u2068${s}\u2069`;
+const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k: string) => (v[k] ? iso(v[k]) : ''));
 
 export function ShootCutAiTool({ tiers = TIERS }: { tiers?: Tier[] } = {}) {
   const { t } = useI18n();
@@ -42,10 +44,11 @@ export function ShootCutAiTool({ tiers = TIERS }: { tiers?: Tier[] } = {}) {
   const abort = useRef<AbortController | null>(null);
   const cooldowns = useMemo(() => storedCooldowns(), []);
 
-  // load the first service early so its sign-in window can open straight from the button press
-  useEffect(() => {
-    void loadPuter().catch(() => undefined);
-  }, []);
+  const outRef = useRef<HTMLDivElement>(null);
+  const promptRef = useRef<HTMLTextAreaElement>(null);
+  // The first service's script is loaded when the person shows intent (typing, a sample, the button), not on page open,
+  // so its sign-in window can still open straight from the button press and nothing is fetched from a third party before.
+  const warm = () => void loadPuter().catch(() => undefined);
   useEffect(
     () => () => {
       abort.current?.abort();
@@ -58,12 +61,18 @@ export function ShootCutAiTool({ tiers = TIERS }: { tiers?: Tier[] } = {}) {
   const examples = [t('aiExample1'), t('aiExample2'), t('aiExample3')];
 
   async function go() {
+    if (abort.current) return; // a run is already in progress
     setError(null);
-    if (!prompt.trim()) return setError('aiNeedPrompt');
+    if (!prompt.trim()) {
+      promptRef.current?.focus();
+      return setError('aiNeedPrompt');
+    }
     if (job === 'edit' && !source) return setError('aiNeedPicture');
     setBusy(true);
+    outRef.current?.scrollIntoView({ block: 'nearest' });
     setBanners([]);
     setResult(null);
+    setActive(null);
     setTranslated(false);
     const ac = new AbortController();
     abort.current = ac;
@@ -104,7 +113,9 @@ export function ShootCutAiTool({ tiers = TIERS }: { tiers?: Tier[] } = {}) {
   async function save() {
     if (!result) return;
     const bytes = new Uint8Array(await result.blob.arrayBuffer());
-    downloadBytes(bytes, 'shootcut-ai.png', result.blob.type || 'image/png');
+    const type = result.blob.type || 'image/png';
+    const ext = ({ 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/png': 'png' } as Record<string, string>)[type] ?? 'png';
+    downloadBytes(bytes, `shootcut-ai.${ext}`, type);
   }
 
   function useResultAsSource() {
@@ -133,8 +144,8 @@ export function ShootCutAiTool({ tiers = TIERS }: { tiers?: Tier[] } = {}) {
             (source ? (
               <div className="ai-source">
                 <img src={source.url} alt="" />
-                <button type="button" className="btn" onClick={() => setSource(null)} disabled={busy}>
-                  ×
+                <button type="button" className="btn" onClick={() => setSource(null)} disabled={busy} aria-label={t('aiRemovePicture')} title={t('aiRemovePicture')}>
+                  <span aria-hidden="true">×</span>
                 </button>
               </div>
             ) : (
@@ -143,13 +154,33 @@ export function ShootCutAiTool({ tiers = TIERS }: { tiers?: Tier[] } = {}) {
 
           <Field label={t(job === 'edit' ? 'aiPromptEdit' : 'aiPrompt')}>
             {(id) => (
-              <textarea id={id} className="input ai-prompt" dir="auto" rows={4} value={prompt} placeholder={t(job === 'edit' ? 'aiPromptPhEdit' : 'aiPromptPh')} onChange={(e) => setPrompt(e.target.value)} disabled={busy} />
+              <textarea
+                id={id}
+                ref={promptRef}
+                aria-invalid={error === 'aiNeedPrompt'}
+                className="input ai-prompt"
+                dir="auto"
+                rows={4}
+                value={prompt}
+                placeholder={t(job === 'edit' ? 'aiPromptPhEdit' : 'aiPromptPh')}
+                onFocus={warm}
+                onChange={(e) => {
+                  setPrompt(e.target.value);
+                  if (error === 'aiNeedPrompt') setError(null);
+                }}
+                disabled={busy}
+              />
             )}
           </Field>
           {job === 'generate' && (
             <div className="chips ai-examples">
               {examples.map((x) => (
-                <button key={x} type="button" className="chip" onClick={() => setPrompt(x)} disabled={busy}>
+                <button key={x} type="button" className="chip" onClick={() => {
+                    warm();
+                    setPrompt(x);
+                  }}
+                  disabled={busy}
+                >
                   {x}
                 </button>
               ))}
@@ -168,7 +199,7 @@ export function ShootCutAiTool({ tiers = TIERS }: { tiers?: Tier[] } = {}) {
           </Field>
           <div className="actions">
             {!busy ? (
-              <button type="button" className="btn btn-primary" onClick={() => void go()}>
+              <button type="button" className="btn btn-primary" onPointerEnter={warm} onFocus={warm} onClick={() => void go()}>
                 {t(job === 'edit' ? 'aiGoEdit' : 'aiGo')}
               </button>
             ) : (
@@ -187,33 +218,51 @@ export function ShootCutAiTool({ tiers = TIERS }: { tiers?: Tier[] } = {}) {
                 const state = !tier.available() ? t('aiStateSetup') : paused ? t('aiStatePaused') : t('aiStateReady');
                 return (
                   <li key={tier.id} className={!tier.available() || paused ? 'is-off' : ''}>
-                    <b>{tier.name}</b> <span>{tier.jobs.includes('edit') ? `${t('aiCanMake')} + ${t('aiCanEdit')}` : t('aiCanMake')}</span> <em>{state}</em>
+                    <b><bdi>{tier.name}</bdi></b> <span>{tier.jobs.includes('edit') ? `${t('aiCanMake')} + ${t('aiCanEdit')}` : t('aiCanMake')}</span> <em>{state}</em>
                   </li>
                 );
               })}
             </ol>
+            {tiers.some((x) => cooldowns.get(x.id) > now) && (
+              <button
+                type="button"
+                className="btn"
+                onClick={() => {
+                  tiers.forEach((x) => cooldowns.set(x.id, 0));
+                  setTick((n) => n + 1);
+                }}
+              >
+                {t('aiRetryPaused')}
+              </button>
+            )}
           </details>
         </div>
 
-        <div className="preview-box ai-out" aria-live="polite">
-          {busy && active && (
-            <p className="ai-working">
-              <span className="ai-dot" aria-hidden /> {fill(t('aiTrying'), { name: active.name })}
-            </p>
-          )}
+        <div ref={outRef} className="preview-box ai-out" aria-busy={busy}>
+          <div role="status">
+            {busy && (
+              <p className="ai-working">
+                <span className="ai-dot" aria-hidden /> {active ? fill(t('aiTrying'), { name: active.name }) : t('loading')}
+              </p>
+            )}
+            {banners.map((b, i) => (
+              <Notice key={i} kind="info">
+                {b}
+              </Notice>
+            ))}
+            {translated && <Notice kind="info">{t('aiTranslated')}</Notice>}
+          </div>
           {!busy && !result && !error && <p className="hint">{t('toolShootAiDesc')}</p>}
-          {banners.map((b, i) => (
-            <Notice key={i} kind="info">
-              {b}
-            </Notice>
-          ))}
-          {translated && <Notice kind="info">{t('aiTranslated')}</Notice>}
-          {error && <Notice kind="error">{t(error)}</Notice>}
+          {error && (
+            <div role="alert">
+              <Notice kind="error">{t(error)}</Notice>
+            </div>
+          )}
           {result && (
             <>
               <img className="ai-result" src={result.url} alt={t('aiResultAlt')} />
               <div className="ai-badge">
-                <span>{t('aiActive')}</span> <b>{result.name}</b>
+                <span>{t('aiActive')}</span> <b><bdi>{result.name}</bdi></b>
               </div>
               <div className="actions">
                 <button type="button" className="btn btn-primary" onClick={() => void save()}>
@@ -227,7 +276,7 @@ export function ShootCutAiTool({ tiers = TIERS }: { tiers?: Tier[] } = {}) {
           )}
           {busy && active && (
             <div className="ai-badge ai-badge-live">
-              <span>{t('aiActive')}</span> <b>{active.name}</b>
+              <span>{t('aiActive')}</span> <b><bdi>{active.name}</bdi></b>
             </div>
           )}
         </div>
