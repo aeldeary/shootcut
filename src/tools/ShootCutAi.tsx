@@ -172,6 +172,7 @@ export function ShootCutAiTool({ tiers = TIERS }: { tiers?: Tier[] } = {}) {
               />
             )}
           </Field>
+          <p className="hint ai-privacy">{t('aiPrivacyNote')}</p>
           {job === 'generate' && (
             <div className="chips ai-examples">
               {examples.map((x) => (
