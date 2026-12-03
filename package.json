@@ -6,6 +6,7 @@
     "dev": "vite",
     "predev": "node scripts/copy-assets.mjs",
     "build": "tsc --noEmit && vite build",
+    "vercel-build": "node scripts/copy-assets.mjs && node scripts/fetch-studios.mjs && tsc --noEmit && vite build",
     "prebuild": "node scripts/copy-assets.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
