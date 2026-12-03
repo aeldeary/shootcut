@@ -81,7 +81,7 @@ export const t = {
   en: {
     nav: ['Tools', 'Studios', 'Privacy', 'Premiere'], open: 'Open Shootcut', lang: 'العربية',
     pill: 'Free · No sign-up · No upload',
-    h1a: 'Pro tools for your files.', h1b: 'Nothing leaves your device.',
+    h1a: 'Pro tools for your files.', h1b: 'The regular tools never upload a file.',
     sub: 'PDF, images, video, audio, sheets and slides in one place. Everything runs in your browser, so your files are never uploaded anywhere.',
     aiTag: 'New · Free AI', aiH: 'ShootCut AI', aiS: 'Type what you imagine, or add a picture and say what to change. Several free AI services work as a chain: if one reaches its limit, the next takes over by itself and you are told which one is working.', aiCta: 'Try ShootCut AI', aiPts: ['Make a picture from words', 'Change a picture you add', 'Arabic and English', 'Free, no sign-up to us'],
     cta2: 'Browse 58 tools', searchPh: 'Search a tool: compress, merge, trim…', none: 'No tool matches. Try another word.',
@@ -97,7 +97,7 @@ export const t = {
   ar: {
     nav: ['الأدوات', 'الاستوديوهات', 'الخصوصية', 'بريميير'], open: 'افتح شوت كت', lang: 'English',
     pill: 'مجاني · بدون تسجيل · بدون رفع',
-    h1a: 'أدوات احترافية لملفاتك.', h1b: 'ولا ملف يغادر جهازك.',
+    h1a: 'أدوات احترافية لملفاتك.', h1b: 'الأدوات العادية لا ترفع أي ملف.',
     sub: 'PDF وصور وفيديو وصوت وجداول وعروض في مكان واحد. كل شيء يعمل داخل المتصفح، فلا يُرفع أي ملف إلى أي مكان.',
     aiTag: 'جديد · ذكاء اصطناعي مجاني', aiH: 'ShootCut AI', aiS: 'اكتب ما تتخيله، أو أضف صورة وقل ما تريد تغييره. عدة خدمات ذكاء اصطناعي مجانية تعمل كسلسلة: إن بلغت إحداها حدّها تتولى التالية تلقائياً ويظهر لك أيها تعمل.', aiCta: 'جرّب ShootCut AI', aiPts: ['أنشئ صورة من الكلمات', 'عدّل صورة تضيفها', 'عربي وإنجليزي', 'مجاني ولا تسجيل لدينا'],
     cta2: 'تصفح 58 أداة', searchPh: 'ابحث عن أداة: ضغط، دمج، قص…', none: 'لا توجد أداة مطابقة. جرّب كلمة أخرى.',
