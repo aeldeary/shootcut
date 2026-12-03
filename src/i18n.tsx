@@ -5,6 +5,7 @@ export type Lang = 'ar' | 'en';
 const en = {
   appName: 'Shootcut',
   footerCredit: 'Created and developed by Shootcut',
+  noticesLink: 'Open-source notices',
   noticesTitle: 'Open-source notices',
   noticesIntro: 'Shootcut is free software. The full apps in the Studios are open-source programs under the MIT or Apache-2.0 licences; the licence texts are kept with each app and listed here.',
   footerNote: 'Everything runs in your browser',
@@ -111,6 +112,7 @@ const en = {
   aiServices: 'Services, in the order they are tried',
   aiServicesHint: 'If one reaches its free limit or is busy, the next one takes over by itself.',
   aiPrivacyNote: 'These AI tools send your prompt and any picture you add to free external models. Do not use them with confidential files.',
+  aiNotePollinations: 'Pictures from this service carry a small Pollinations logo.',
   aiStateReady: 'Ready',
   aiStatePaused: 'Paused, will retry later',
   aiStateSetup: 'Not set up yet',
@@ -1250,6 +1252,7 @@ export type Key = keyof typeof en;
 const ar: Record<Key, string> = {
   appName: 'Shootcut',
   footerCredit: 'تم الإنشاء والتطوير بواسطة شوت كت',
+  noticesLink: 'إشعارات المصادر المفتوحة',
   noticesTitle: 'إشعارات المصادر المفتوحة',
   noticesIntro: 'شوت كت برنامج حر. والتطبيقات الكاملة في الاستوديوهات برامج مفتوحة المصدر برخصتَي MIT أو Apache-2.0؛ وتبقى نصوص التراخيص مع كل تطبيق وتُعرض هنا.',
   footerNote: 'كل شيء يعمل داخل متصفحك',
@@ -1356,6 +1359,7 @@ const ar: Record<Key, string> = {
   aiServices: 'الخدمات، بترتيب التجربة',
   aiServicesHint: 'إن بلغت خدمة حدّها المجاني أو انشغلت، تتولى التالية العمل تلقائياً.',
   aiPrivacyNote: 'ترسل أدوات الذكاء الاصطناعي الوصف وأي صورة تضيفها إلى نماذج خارجية مجانية. لا تستخدمها مع ملفات سرية.',
+  aiNotePollinations: 'تحمل الصور من هذه الخدمة شعار Pollinations صغيراً.',
   aiStateReady: 'جاهزة',
   aiStatePaused: 'متوقفة مؤقتاً وسيُعاد المحاولة لاحقاً',
   aiStateSetup: 'لم تُجهَّز بعد',
@@ -2543,4 +2547,4 @@ export function useI18n(): I18n {
   const v = useContext(Ctx);
   if (!v) throw new Error('useI18n must be used inside I18nProvider');
   return v;
-    }
+  }
