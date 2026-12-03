@@ -50,6 +50,8 @@ export interface Tier {
   englishOnly: boolean;
   /** false when this build has no way to reach it (for example no Worker address set) */
   available: () => boolean;
+  /** i18n key of a short caveat shown next to this service and with its result (for example a logo on the picture) */
+  note?: string;
   run: (req: AiRequest, ctx: RunContext) => Promise<Blob>;
 }
 

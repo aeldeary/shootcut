@@ -129,6 +129,39 @@ export async function translateToEnglish(text: string): Promise<string | null> {
   }
 }
 
+// ---- Pollinations: free, no sign-in, no key; every visitor gets their own small allowance (one picture every 45 s).
+// Pictures are at most 768 px and carry a small Pollinations logo, so it sits after Puter and before the volunteer queue.
+const POLLINATIONS_SIZES: Record<Ratio, [number, number]> = { '1:1': [768, 768], '4:3': [768, 576], '3:4': [576, 768], '16:9': [768, 432], '9:16': [432, 768] };
+
+export function pollinationsUrl(prompt: string, ratio: Ratio, seed: number): string {
+  const [width, height] = POLLINATIONS_SIZES[ratio];
+  return `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=${width}&height=${height}&seed=${seed}&safe=true`;
+}
+
+const pollinationsTier: Tier = {
+  id: 'pollinations',
+  name: 'Pollinations (free for each visitor)',
+  jobs: ['generate'],
+  englishOnly: true,
+  note: 'aiNotePollinations',
+  available: () => true,
+  async run(req, ctx) {
+    const url = pollinationsUrl(req.prompt, req.ratio, Math.floor(Math.random() * 1_000_000));
+    let res: Response;
+    try {
+      res = await fetch(url, { signal: ctx.signal });
+    } catch (e) {
+      if (ctx.signal.aborted) aborted(ctx.signal);
+      throw new AiError('unavailable', e instanceof Error ? e.message : 'network');
+    }
+    if (res.ok && (res.headers.get('content-type') || '').startsWith('image/')) return res.blob();
+    const retry = Number(res.headers.get('retry-after')) || undefined;
+    // 402 and 429 both mean the visitor's own free slot is used for now; Retry-After says when it is ready
+    if (res.status === 402 || res.status === 429) throw new AiError('limit', String(res.status), retry);
+    throw new AiError('unavailable', String(res.status));
+  },
+};
+
 // ---- AI Horde: volunteer computers, anonymous, lowest priority; often busy ----
 const HORDE = 'https://aihorde.net/api/v2';
 const hordeTier: Tier = {
@@ -187,5 +220,6 @@ export const TIERS: Tier[] = [
   workerTier('cf-klein4', 'Cloudflare FLUX.2 klein 4B', 'klein4', ['generate', 'edit']),
   workerTier('cf-schnell', 'Cloudflare FLUX.1 schnell', 'schnell', ['generate'], true),
   puterTier,
+  pollinationsTier,
   hordeTier,
 ];
