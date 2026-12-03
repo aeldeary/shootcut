@@ -79,12 +79,13 @@ export function VidCompressTool() {
     <VideoTool
       title="toolVidCompress"
       desc="toolVidCompressDesc"
-      job={() => ({
+      job={({ files }) => ({
         ext: 'mp4',
         mime: 'video/mp4',
         suffix: '-compressed',
+        mustShrink: true,
         args: (i, o, probes) =>
-          compressArgs(i[0], o, { crf: custom ? crf : preset.crf, maxHeight: custom ? maxHeight : preset.maxHeight, audioKbps: preset.audioKbps, mute, targetMb }, probes[0]),
+          compressArgs(i[0], o, { crf: custom ? crf : preset.crf, maxHeight: custom ? maxHeight : preset.maxHeight, audioKbps: preset.audioKbps, mute, targetMb, sourceMb: files[0].size / 1048576 }, probes[0]),
       })}
       options={() => (
         <>

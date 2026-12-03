@@ -3,7 +3,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite
 import { I18nProvider } from '../i18n';
 import { initNodeEnv } from '../test/node';
 import { stubBrowserBits } from '../test/dom';
-import { VidConvertTool, VidMergeTool, VidTrimTool } from './VideoTools';
+import { VidCompressTool, VidConvertTool, VidMergeTool, VidTrimTool } from './VideoTools';
 import { VidInfoTool } from './VideoExtraTools';
 
 const downloads: { bytes: Uint8Array; name: string }[] = [];
@@ -44,6 +44,18 @@ const clip = (name = 'clip.mp4') => new File([new Uint8Array(100)], name, { type
 const pick = (files: File[]) => fireEvent.change(document.querySelector('input[type=file]')!, { target: { files } });
 
 describe('video tools', () => {
+  it('does not aim a small file up at the limit, and offers no result that is not smaller', async () => {
+    wrap(<VidCompressTool />);
+    pick([new File([new Uint8Array(2)], 'small.mp4', { type: 'video/mp4' })]); // the mock returns 4 bytes
+    await screen.findByText(/640×360/);
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+    await screen.findByText(/as small as these settings/);
+    expect(runs[0].args).toContain('-crf');
+    expect(runs[0].args).not.toContain('-b:v');
+    expect(runs[0].args[runs[0].args.indexOf('-maxrate') + 1]).toBe('938k');
+    expect(screen.queryByRole('button', { name: 'Download' })).toBeNull();
+  });
+
   it('converts a video and offers the download', async () => {
     wrap(<VidConvertTool />);
     expect(await screen.findByText(/downloads the media engine/)).toBeTruthy(); // said before the first job

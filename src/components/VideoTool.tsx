@@ -6,7 +6,7 @@ import { MediaKeepBar } from './Fields';
 import { useKeptMedia } from '../hooks/useKeptMedia';
 import { Notice, ToolPage } from './Shell';
 import { baseName, downloadBytes, formatBytes } from '../lib/pdf';
-import { cancelEngine, engineCached, probeFile, readAudioMeta, readMeta, runFfmpeg } from '../lib/video/engine';
+import { engineCached, probeFile, readAudioMeta, readMeta, runFfmpeg } from '../lib/video/engine';
 import { formatTime, type VideoInfo } from '../lib/video/args';
 
 export interface VideoCtx {
@@ -25,6 +25,8 @@ export interface VideoJob {
   ext: string;
   mime: string;
   suffix: string;
+  /** a compression job: a result that is not smaller than the source is not offered */
+  mustShrink?: boolean;
 }
 
 interface Props {
@@ -62,6 +64,8 @@ export function VideoTool({ title, desc, multiple = false, options, job, action 
   const [out, setOut] = useState<{ bytes: Uint8Array; name: string; url: string; mime: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [skipped, setSkipped] = useState(false);
+  const [noGain, setNoGain] = useState<number | null>(null);
+  const active = useRef<AbortController | null>(null);
   const started = useRef(0);
   const [eta, setEta] = useState<number | null>(null);
   const outUrl = useRef<string | null>(null);
@@ -76,8 +80,16 @@ export function VideoTool({ title, desc, multiple = false, options, job, action 
     outUrl.current = null;
     setOut(null);
     setError(null);
+    setNoGain(null);
   };
-  useEffect(() => () => forget(), []);
+  useEffect(
+    () => () => {
+      // leaving the page stops its job, so the next tool does not wait behind it
+      active.current?.abort();
+      forget();
+    },
+    [],
+  );
 
   // the first file: object URL for the preview and the browser's own reading of its size
   const first = files[0];
@@ -125,6 +137,8 @@ export function VideoTool({ title, desc, multiple = false, options, job, action 
   const run = async () => {
     if (!j || busy) return;
     forget();
+    const control = new AbortController();
+    active.current = control;
     setProgress(0);
     started.current = Date.now();
     setEta(null);
@@ -132,6 +146,7 @@ export function VideoTool({ title, desc, multiple = false, options, job, action 
       const probes: VideoInfo[] = [];
       for (const f of files) probes.push(await probeFile(f, (x) => setEngine(x)));
       setEngine(null);
+      if (control.signal.aborted) return;
       const bytes = await runFfmpeg(
         files,
         (inputs, output) => j.args(inputs, output, probes),
@@ -143,22 +158,34 @@ export function VideoTool({ title, desc, multiple = false, options, job, action 
           setEta(p > 0.05 ? Math.round((spent / p) * (1 - p)) : null);
         },
         (f) => setEngine(f),
+        control.signal,
       );
+      if (control.signal.aborted) return;
+      if (j.mustShrink && bytes.length >= files[0].size) {
+        setNoGain(bytes.length);
+        setStored(true);
+        return;
+      }
       const blobUrl = URL.createObjectURL(new Blob([bytes as unknown as BlobPart], { type: j.mime }));
       outUrl.current = blobUrl;
       setOut({ bytes, name: `${baseName(files[0].name) || media}${j.suffix}.${j.ext}`, url: blobUrl, mime: j.mime });
       setStored(true);
     } catch (e) {
+      if (control.signal.aborted) return;
       console.error('[shootcut] video job failed', e instanceof Error ? `${e.message}\n${e.stack ?? ''}` : e);
       if (!(e instanceof Error && /terminate|called FFmpeg\.terminate/i.test(e.message))) setError(files.some((f) => f.size > LARGE) ? 'vidFailedLarge' : 'vidFailed');
     } finally {
-      setEngine(null);
-      setProgress(null);
+      if (active.current === control) {
+        active.current = null;
+        setEngine(null);
+        setProgress(null);
+      }
     }
   };
 
   const cancel = () => {
-    cancelEngine();
+    active.current?.abort();
+    active.current = null;
     setEngine(null);
     setProgress(null);
   };
@@ -215,6 +242,11 @@ export function VideoTool({ title, desc, multiple = false, options, job, action 
             )}
             {eta !== null && progress !== null && <p className="hint"><bdi>{formatTime(eta)}</bdi> {t('vidRemaining')}</p>}
             {error && <Notice kind="error">{t(error as Key)}</Notice>}
+            {noGain !== null && (
+              <Notice kind="info">
+                {t('vidNoGain')} <bdi>{formatBytes(total)} → {formatBytes(noGain)}</bdi>
+              </Notice>
+            )}
           </div>
           <div className="preview-box">
             {out ? (
