@@ -130,8 +130,10 @@ export async function runFfmpeg(
   outExt: string,
   onProgress?: (fraction: number) => void,
   onEngine?: (fraction: number) => void,
+  signal?: AbortSignal,
 ): Promise<Uint8Array> {
   const ff = await loadEngine(onEngine);
+  signal?.throwIfAborted();
   const inputs = files.map((f, i) => `in${i}.${extOf(f.name)}`);
   const output = `out.${outExt}`;
   const progress = ({ progress: p }: { progress: number }) => onProgress?.(Math.max(0, Math.min(1, p)));
@@ -142,14 +144,19 @@ export async function runFfmpeg(
   };
   ff.on('progress', progress);
   ff.on('log', keep);
+  // stopping a command that is already running means stopping the engine; it reloads from storage next time
+  const stop = () => cancelEngine();
   try {
     for (const [i, f] of files.entries()) await ff.writeFile(inputs[i], new Uint8Array(await f.arrayBuffer()));
+    signal?.throwIfAborted();
+    signal?.addEventListener('abort', stop, { once: true });
     const code = await ff.exec(makeArgs(inputs, output));
     if (code !== 0) throw new Error(`ffmpeg exited with ${code}\n${tail.join('\n')}`);
     const data = await ff.readFile(output);
     if (typeof data === 'string') throw new Error('unexpected text output');
     return data.slice(); // copy: the engine's memory is reused by the next job
   } finally {
+    signal?.removeEventListener('abort', stop);
     ff.off('progress', progress);
     ff.off('log', keep);
     for (const n of [...inputs, output]) {

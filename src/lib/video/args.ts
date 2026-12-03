@@ -67,17 +67,26 @@ export interface CompressOptions {
   mute: boolean;
   /** when set, aim for this size instead of a fixed quality */
   targetMb: number | null;
+  /** size of the source file, MB; a file already under the target is not pushed up to it */
+  sourceMb?: number;
 }
+/** Keeps a fixed-quality encode below the source's own bitrate, so a small file is not made bigger. */
+function capArgs(info: VideoInfo): string[] {
+  if (!info.bitrateKbps) return [];
+  const cap = Math.max(50, Math.floor((info.bitrateKbps - (info.hasAudio === false ? 0 : 96)) * 0.85));
+  return ['-maxrate', `${cap}k`, '-bufsize', `${cap * 2}k`];
+}
+
 export function compressArgs(input: string, output: string, o: CompressOptions, info: VideoInfo): string[] {
   const vf = o.maxHeight && info.height > o.maxHeight ? ['-vf', `scale=-2:${o.maxHeight}`] : [];
   const audio = o.mute || info.hasAudio === false ? ['-an'] : ['-c:a', 'aac', '-b:a', `${o.audioKbps}k`];
-  const quality =
-    o.targetMb && info.duration > 0
-      ? (() => {
-          const v = targetBitrateKbps(o.targetMb, info.duration, o.audioKbps, !o.mute && info.hasAudio !== false);
-          return ['-b:v', `${v}k`, '-maxrate', `${Math.round(v * 1.5)}k`, '-bufsize', `${v * 2}k`];
-        })()
-      : ['-crf', String(o.crf)];
+  const needsTarget = o.targetMb !== null && info.duration > 0 && (o.sourceMb === undefined || o.sourceMb > o.targetMb);
+  const quality = needsTarget
+    ? (() => {
+        const v = targetBitrateKbps(o.targetMb!, info.duration, o.audioKbps, !o.mute && info.hasAudio !== false);
+        return ['-b:v', `${v}k`, '-maxrate', `${Math.round(v * 1.5)}k`, '-bufsize', `${v * 2}k`];
+      })()
+    : ['-crf', String(o.crf), ...capArgs(info)];
   return ['-i', input, ...vf, '-c:v', 'libx264', '-preset', 'veryfast', ...quality, '-pix_fmt', 'yuv420p', ...audio, '-movflags', '+faststart', output];
 }
 
