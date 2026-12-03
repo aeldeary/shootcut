@@ -307,9 +307,6 @@ export default function App() {
         <p>
           <strong>{t('footerCredit')}</strong>
         </p>
-        <p className="muted">
-          <a href="#/noticesssssshotcuts">{t('noticesLink')}</a>
-        </p>
       </footer>
       <div role="status" aria-live="polite">
         {toastText && <div className="toast">{toastText}</div>}
