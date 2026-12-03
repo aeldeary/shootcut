@@ -5,7 +5,6 @@ export type Lang = 'ar' | 'en';
 const en = {
   appName: 'Shootcut',
   footerCredit: 'Created and developed by Shootcut',
-  noticesLink: 'Open-source notices',
   noticesTitle: 'Open-source notices',
   noticesIntro: 'Shootcut is free software. The full apps in the Studios are open-source programs under the MIT or Apache-2.0 licences; the licence texts are kept with each app and listed here.',
   footerNote: 'Everything runs in your browser',
@@ -1251,7 +1250,6 @@ export type Key = keyof typeof en;
 const ar: Record<Key, string> = {
   appName: 'Shootcut',
   footerCredit: 'تم الإنشاء والتطوير بواسطة شوت كت',
-  noticesLink: 'إشعارات المصادر المفتوحة',
   noticesTitle: 'إشعارات المصادر المفتوحة',
   noticesIntro: 'شوت كت برنامج حر. والتطبيقات الكاملة في الاستوديوهات برامج مفتوحة المصدر برخصتَي MIT أو Apache-2.0؛ وتبقى نصوص التراخيص مع كل تطبيق وتُعرض هنا.',
   footerNote: 'كل شيء يعمل داخل متصفحك',
