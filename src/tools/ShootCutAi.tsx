@@ -39,7 +39,7 @@ export function ShootCutAiTool({ tiers = TIERS }: { tiers?: Tier[] } = {}) {
   const [translated, setTranslated] = useState(false);
   const [banners, setBanners] = useState<string[]>([]);
   const [error, setError] = useState<Key | null>(null);
-  const [result, setResult] = useState<{ blob: Blob; url: string; name: string } | null>(null);
+  const [result, setResult] = useState<{ blob: Blob; url: string; name: string; note?: string } | null>(null);
   const [tick, setTick] = useState(0);
   const abort = useRef<AbortController | null>(null);
   const cooldowns = useMemo(() => storedCooldowns(), []);
@@ -94,7 +94,7 @@ export function ShootCutAiTool({ tiers = TIERS }: { tiers?: Tier[] } = {}) {
         },
       );
       const png = r.blob;
-      setResult({ blob: png, url: URL.createObjectURL(png), name: r.tier.name });
+      setResult({ blob: png, url: URL.createObjectURL(png), name: r.tier.name, note: r.tier.note });
       setActive(r.tier);
     } catch (e) {
       if (e instanceof AiError && e.kind === 'cancelled') {
@@ -220,6 +220,7 @@ export function ShootCutAiTool({ tiers = TIERS }: { tiers?: Tier[] } = {}) {
                 return (
                   <li key={tier.id} className={!tier.available() || paused ? 'is-off' : ''}>
                     <b><bdi>{tier.name}</bdi></b> <span>{tier.jobs.includes('edit') ? `${t('aiCanMake')} + ${t('aiCanEdit')}` : t('aiCanMake')}</span> <em>{state}</em>
+                    {tier.note && <small className="hint ai-tier-note">{t(tier.note as Key)}</small>}
                   </li>
                 );
               })}
@@ -265,6 +266,7 @@ export function ShootCutAiTool({ tiers = TIERS }: { tiers?: Tier[] } = {}) {
               <div className="ai-badge">
                 <span>{t('aiActive')}</span> <b><bdi>{result.name}</bdi></b>
               </div>
+              {result.note && <Notice kind="info">{t(result.note as Key)}</Notice>}
               <div className="actions">
                 <button type="button" className="btn btn-primary" onClick={() => void save()}>
                   {t('aiDownload')}
