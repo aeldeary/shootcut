@@ -126,6 +126,7 @@
 .sc-acc p{margin:0;padding:0 22px 20px;font-size:17px;font-weight:500}
 .sc-end{text-align:center;padding:80px 24px 90px;background:var(--red);color:#fff;border-top:3px solid var(--line)}
 .sc-end img{width:84px;height:84px;border-radius:24px;border:3px solid var(--line);animation:scwig 4s ease-in-out infinite}
+.sc-end img{padding:12px;background:#fff}
 .sc-end h2{margin:20px 0 28px}
 .sc-end .sc-btn{background:#d71920;color:#fff!important}
 .sc-foot{padding:20px;text-align:center;font-weight:700;background:#fff;border-top:3px solid var(--line)}
