@@ -2,6 +2,7 @@
 // Routes: POST /image  {model, prompt, width, height, image?(base64)}  ->  image bytes
 //         POST /translate {text} -> {text}
 const ORIGINS = ['https://aeldeary.github.io'];
+ORIGINS.push('https://shootcut.vercel.app');
 const MODELS = {
   klein9: '@cf/black-forest-labs/flux-2-klein-9b',
   klein4: '@cf/black-forest-labs/flux-2-klein-4b',
